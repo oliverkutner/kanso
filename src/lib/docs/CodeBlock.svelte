@@ -81,7 +81,7 @@
 		>
 			<pre class="m-0"><code class="grid grid-cols-[auto_1fr] gap-x-5"
 					>{#each visibleLines as line, idx (idx)}<span
-							class="text-right text-muted-foreground/50 select-none">{idx + 1}</span
+							class="text-right text-muted-foreground select-none">{idx + 1}</span
 						><span class="text-foreground">{line || ' '}</span>{/each}</code
 				></pre>
 		</div>

@@ -61,7 +61,7 @@ export const COMPONENTS: ComponentDoc[] = [
 			'alert/alert-description.svelte',
 			'alert/index.ts'
 		],
-		variants: ['default', 'destructive'],
+		variants: [...SLOT_CONTRACT.alert.variants],
 		usage: `<script lang="ts">
   import * as Alert from '#lib/components/ui/alert/index.js';
 </script>
@@ -131,7 +131,7 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Displays a badge or a component that looks like a badge.',
 		kind: 'presentational',
 		files: ['badge/badge.css', 'badge/badge.svelte', 'badge/index.ts'],
-		variants: ['default', 'secondary', 'destructive', 'outline', 'ghost'],
+		variants: [...SLOT_CONTRACT.badge.variants],
 		usage: `<script lang="ts">
   import { Badge } from '#lib/components/ui/badge/index.js';
 </script>

@@ -93,13 +93,18 @@
 		}
 
 		&[data-type='error'] {
-			border-color: var(--destructive);
+			border-color: var(--destructive-text);
 			border-inline-start-width: 3px;
 		}
 
 		&[data-type='success'] {
 			border-inline-start-width: 3px;
-			border-inline-start-color: var(--primary);
+			border-inline-start-color: var(--success-text);
+		}
+
+		&[data-type='warning'] {
+			border-inline-start-width: 3px;
+			border-inline-start-color: var(--warning-text);
 		}
 	}
 

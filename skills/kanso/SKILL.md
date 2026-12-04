@@ -27,13 +27,14 @@ Kanso is a CSS-first, zero-radius monochrome UI kit for Svelte 5, SvelteKit 3, a
 - Do NOT write `<Card.Root size="sm">` → write `<Card.Root data-size="sm">`.
 - Do NOT write `<Dialog.Header>` or `<Dialog.Footer>` → compose directly with flex utilities inside `<Dialog.Content>`.
 - Do NOT write `<Button asChild>` or `child` snippets → use `{#snippet render({ props })}<a {...props} href="...">...</a>{/snippet}`.
+- Do NOT write `text-destructive` or `text-green-600` for colored text → write `text-destructive-text`, `text-success-text`, `text-warning-text` (they pass AA in both themes). Do NOT fade text with `/70`-style opacity; `text-muted-foreground` is the quietest readable step.
 - Do NOT wrap classes in `cn(...)` → pass plain strings or Svelte 5 class arrays `class={['...', active && '...']}`.
 
 ## Component Cheat Sheet
 
 - **Button**: `data-variant`: `default | outline | secondary | ghost | destructive | link`; `data-size`: `default | sm | lg | icon | icon-sm | icon-lg`
-- **Badge**: `data-variant`: `default | secondary | destructive | outline | ghost`
-- **Alert**: `Alert.Root`, `Alert.Title`, `Alert.Description`; `data-variant`: `default | destructive`
+- **Badge**: `data-variant`: `default | secondary | destructive | success | warning | outline | ghost`
+- **Alert**: `Alert.Root`, `Alert.Title`, `Alert.Description`; `data-variant`: `default | destructive | success | warning`
 - **Card**: `Card.Root`, `Card.Header`, `Card.Title`, `Card.Description`, `Card.Content`, `Card.Footer`; `data-size`: `default | sm`
 - **Dialog / AlertDialog**: `Root`, `Trigger`, `Backdrop`, `Content`, `Title`, `Description`, `Close`
 - **Button-like parts** — `Dialog.Trigger`/`Close`, `AlertDialog.Trigger`/`Close`, `Popover.Trigger`/`Close`, `Toast.Action`/`Close` — take exactly `Button`'s `data-variant` and `data-size`. With no `data-variant` they are the filled default, like `<Button>`; write `data-variant="outline"` for a secondary action such as Cancel.

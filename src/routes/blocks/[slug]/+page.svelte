@@ -27,7 +27,7 @@
 			>
 				Blocks
 			</a>
-			<span class="text-muted-foreground/60">/</span>
+			<span class="text-muted-foreground">/</span>
 			<span class="font-medium text-foreground" aria-current="page">{data.block.category}</span>
 		</nav>
 

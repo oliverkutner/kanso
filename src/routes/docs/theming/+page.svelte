@@ -4,13 +4,14 @@
 	import RadiusPicker from '#lib/docs/RadiusPicker.svelte';
 	import DocsPageActions from '#lib/docs/DocsPageActions.svelte';
 	import DocsToc from '#lib/docs/DocsToc.svelte';
+	import { Badge } from '#lib/components/ui/badge/index.js';
 
 	const tocItems = [
 		{ id: 'convention', label: 'Convention' },
 		{ id: 'variables', label: 'All variables' },
 		{ id: 'radius', label: 'Corner radius' },
 		{ id: 'charts', label: 'Chart tokens' },
-		{ id: 'custom-colors', label: 'Adding new colors' }
+		{ id: 'status', label: 'Status colors' }
 	];
 
 	const tokens = [
@@ -30,6 +31,17 @@
 			bg: 'bg-destructive',
 			fg: 'text-destructive-foreground',
 			label: 'Destructive'
+		},
+		{ name: '--success', bg: 'bg-success', fg: 'text-success-foreground', label: 'Success' },
+		{ name: '--warning', bg: 'bg-warning', fg: 'text-warning-foreground', label: 'Warning' }
+	];
+
+	const statusRoles = [
+		{ name: '--destructive', text: 'The solid fill: buttons and the edge of a toast.' },
+		{ name: '--destructive-foreground', text: 'Text and icons on that fill.' },
+		{
+			name: '--destructive-text',
+			text: 'The tone on any surface: text, icons, invalid field outlines, tinted badges and alerts.'
 		}
 	];
 
@@ -47,7 +59,11 @@
 		return start === -1 ? '' : layoutCss.slice(start, layoutCss.indexOf('\n}', start) + 2);
 	}
 
-	const cssVariablesSnippet = [block(':root {'), block(".dark,\n[data-theme='dark'] {")]
+	const cssVariablesSnippet = [
+		block(':root {'),
+		block("[data-theme='light'] {"),
+		block(".dark,\n[data-theme='dark'] {")
+	]
 		.filter(Boolean)
 		.join('\n\n')
 		.replaceAll('\t', '  ');
@@ -56,13 +72,15 @@
 <html data-radius="sm"> <!-- none = 0px (default), sm = 4px, md = 8px -->`;
 
 	const customColorSnippet = `:root {
-  --warning: oklch(0.75 0.16 70);
-  --warning-foreground: oklch(0.145 0 0);
+  --info: oklch(0.488 0.243 264.376); /* blue-700 */
+  --info-foreground: oklch(0.985 0 0);
+  --info-text: light-dark(oklch(0.488 0.243 264.376), oklch(0.707 0.165 254.624)); /* blue-700 / blue-400 */
 }
 
 @theme inline {
-  --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-text: var(--info-text);
 }`;
 	const pageMarkdown = `# Theming — Kanso UI
 
@@ -125,9 +143,12 @@ ${cssVariablesSnippet}
 				All theme tokens live in <code class="font-mono text-foreground">
 					src/routes/layout.css
 				</code>
-				and respond to both <code class="font-mono text-foreground">.dark</code> and
-				<code class="font-mono text-foreground">[data-theme='dark']</code> via
-				<code class="font-mono text-foreground">@custom-variant dark</code>.
+				Each color is written once, as
+				<code class="font-mono text-foreground">light-dark(&lt;light&gt;, &lt;dark&gt;)</code>. The
+				system setting picks one; <code class="font-mono text-foreground">data-theme</code> on
+				<code class="font-mono text-foreground">&lt;html&gt;</code> or a
+				<code class="font-mono text-foreground">.dark</code> class forces it. Every pair meets WCAG AA
+				in both themes: 4.5:1 for text, 3:1 for field outlines, focus rings and chart marks.
 			</p>
 			<CodeBlock title="src/routes/layout.css" code={cssVariablesSnippet} />
 		</section>
@@ -153,7 +174,8 @@ ${cssVariablesSnippet}
 				Five gray steps, <code class="font-mono text-foreground">--chart-1</code> to
 				<code class="font-mono text-foreground">--chart-5</code>, for chart series. They're Tailwind
 				utilities too (<code class="font-mono text-foreground">bg-chart-1</code>), and the blocks
-				use them with LayerChart.
+				use them with LayerChart. Each step is at least 3:1 against the card, so a series stays
+				visible even next to the lightest one.
 			</p>
 			<div class="grid grid-cols-5 gap-2">
 				{#each chartTokens as chart (chart.name)}
@@ -165,17 +187,32 @@ ${cssVariablesSnippet}
 			</div>
 		</section>
 
-		<section id="custom-colors" class="gap-heading flex flex-col">
-			<h2 class="text-xl font-semibold tracking-tight">Adding new colors</h2>
+		<section id="status" class="gap-heading flex flex-col">
+			<h2 class="text-xl font-semibold tracking-tight">Status colors</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
-				Kanso has no success or warning colors on purpose. If you need one, declare it on
-				<code class="font-mono text-foreground">:root</code> and register it in
-				<code class="font-mono text-foreground">@theme inline</code> to get Tailwind utilities (<code
-					class="font-mono text-foreground"
-				>
-					bg-warning
-				</code>,
-				<code class="font-mono text-foreground">text-warning-foreground</code>).
+				Everything else is gray. Three tones carry meaning: destructive, success and warning, taken
+				from Tailwind's palette. Each comes as three tokens:
+			</p>
+			<dl class="flex flex-col divide-y divide-border border-y border-border text-sm">
+				{#each statusRoles as role (role.name)}
+					<div class="flex flex-col gap-1 py-3 sm:flex-row sm:gap-6">
+						<dt class="shrink-0 font-mono sm:w-44">{role.name}</dt>
+						<dd class="text-muted-foreground">{role.text}</dd>
+					</div>
+				{/each}
+			</dl>
+			<div class="flex flex-wrap gap-2 pt-1">
+				<Badge data-variant="destructive">Failed</Badge>
+				<Badge data-variant="success">Deployed</Badge>
+				<Badge data-variant="warning">Degraded</Badge>
+			</div>
+			<p class="text-sm leading-relaxed text-muted-foreground">
+				Use <code class="font-mono text-foreground">text-destructive-text</code>, not
+				<code class="font-mono text-foreground">text-destructive</code>, for red text: the fill is
+				too dark to read on a dark background. Don't fade text with opacity either;
+				<code class="font-mono text-foreground">text-muted-foreground</code> is already the quietest
+				readable step. To add a tone, declare the same three tokens and register them in
+				<code class="font-mono text-foreground">@theme inline</code>:
 			</p>
 			<CodeBlock title="src/routes/layout.css" code={customColorSnippet} />
 		</section>

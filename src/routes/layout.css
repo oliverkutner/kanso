@@ -12,53 +12,86 @@
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
 
+/*
+ * Every color is written once as light-dark(<light>, <dark>). Which one applies
+ * follows color-scheme: the system setting by default, or data-theme / .dark.
+ * Each pair is checked for WCAG 2.1 AA in both themes: 4.5:1 for text,
+ * 3:1 for field outlines, focus rings and chart marks.
+ */
 :root {
-	color-scheme: light;
+	color-scheme: light dark;
 
-	/* Monochrome OKLCH tokens aligned with shadcn-svelte */
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.145 0 0);
+	/* Monochrome surfaces, aligned with shadcn-svelte's neutral scale */
+	--background: light-dark(oklch(1 0 0), oklch(0.155 0 0));
+	--foreground: light-dark(oklch(0.145 0 0), oklch(0.97 0 0));
 
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
+	--card: light-dark(oklch(1 0 0), oklch(0.185 0 0));
+	--card-foreground: var(--foreground);
 
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
+	--popover: light-dark(oklch(1 0 0), oklch(0.185 0 0));
+	--popover-foreground: var(--foreground);
 
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
+	--primary: light-dark(oklch(0.205 0 0), oklch(0.922 0 0));
+	--primary-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
 
-	--secondary: oklch(0.967 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
+	--secondary: light-dark(oklch(0.967 0 0), oklch(0.24 0 0));
+	--secondary-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
 
-	--muted: oklch(0.967 0 0);
-	--muted-foreground: oklch(0.45 0 0);
+	--muted: light-dark(oklch(0.967 0 0), oklch(0.225 0 0));
+	/* The quietest text color. Don't fade it with opacity: at 70% it drops below 4.5:1. */
+	--muted-foreground: light-dark(oklch(0.45 0 0), oklch(0.708 0 0));
 
-	--accent: oklch(0.95 0 0);
-	--accent-foreground: oklch(0.205 0 0);
+	--accent: light-dark(oklch(0.95 0 0), oklch(0.269 0 0));
+	--accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
 
-	--destructive: oklch(0.505 0.213 27.5);
+	/*
+	 * Status tones, from Tailwind's palette. Each has three tokens:
+	 *   --x             solid fill (buttons, the toast edge)
+	 *   --x-foreground  text on that fill
+	 *   --x-text        the tone on ordinary surfaces: text, icons, invalid outlines, tinted badges
+	 */
+	--destructive: oklch(0.505 0.213 27.518); /* red-700 */
 	--destructive-foreground: oklch(0.985 0 0);
-	--destructive-text: oklch(0.505 0.213 27.5);
+	--destructive-text: light-dark(
+		oklch(0.505 0.213 27.518),
+		oklch(0.704 0.191 22.216)
+	); /* red-700 / red-400 */
 
-	--border: oklch(0.91 0 0);
+	--success: oklch(0.527 0.154 150.069); /* green-700 */
+	--success-foreground: oklch(0.985 0 0);
+	--success-text: light-dark(
+		oklch(0.448 0.119 151.328),
+		oklch(0.792 0.209 151.711)
+	); /* green-800 / green-400 */
+
+	--warning: oklch(0.828 0.189 84.429); /* amber-400 */
+	--warning-foreground: oklch(0.145 0 0);
+	--warning-text: light-dark(
+		oklch(0.473 0.137 46.201),
+		oklch(0.828 0.189 84.429)
+	); /* amber-800 / amber-400 */
+
+	--border: light-dark(oklch(0.91 0 0), oklch(0.285 0 0));
 	/* Form-field outlines only: at least 3:1 against background, card and muted (WCAG 1.4.11). Buttons use --border. */
-	--input: oklch(0.64 0 0);
-	--ring: oklch(0.205 0 0);
-	--surface-outline: var(--background);
+	--input: light-dark(oklch(0.64 0 0), oklch(0.52 0 0));
+	--ring: light-dark(oklch(0.205 0 0), oklch(0.87 0 0));
+	--surface-outline: light-dark(oklch(1 0 0), oklch(0.21 0 0));
 
-	--chart-1: oklch(0.205 0 0);
-	--chart-2: oklch(0.38 0 0);
-	--chart-3: oklch(0.55 0 0);
-	--chart-4: oklch(0.7 0 0);
-	--chart-5: oklch(0.84 0 0);
+	/* Every step is at least 3:1 against the card, so each series reads on its own. */
+	--chart-1: light-dark(oklch(0.205 0 0), oklch(0.96 0 0));
+	--chart-2: light-dark(oklch(0.33 0 0), oklch(0.84 0 0));
+	--chart-3: light-dark(oklch(0.45 0 0), oklch(0.72 0 0));
+	--chart-4: light-dark(oklch(0.56 0 0), oklch(0.61 0 0));
+	--chart-5: light-dark(oklch(0.66 0 0), oklch(0.5 0 0));
 
-	--sidebar: oklch(0.985 0 0);
-	--sidebar-foreground: oklch(0.145 0 0);
-	--sidebar-border: oklch(0.91 0 0);
+	--sidebar: light-dark(oklch(0.985 0 0), oklch(0.105 0 0));
+	--sidebar-foreground: var(--foreground);
+	--sidebar-border: light-dark(oklch(0.91 0 0), oklch(0.22 0 0));
 
-	--overlay: oklch(0.145 0 0 / 0.45);
-	--shadow-popover: 0 1px 2px oklch(0 0 0 / 0.06), 0 8px 24px -8px oklch(0 0 0 / 0.14);
+	--overlay: light-dark(oklch(0.145 0 0 / 0.45), oklch(0 0 0 / 0.72));
+	--shadow-popover:
+		0 1px 2px light-dark(oklch(0 0 0 / 0.06), oklch(0 0 0 / 0.4)),
+		0 8px 24px -8px light-dark(oklch(0 0 0 / 0.14), oklch(0 0 0 / 0.6));
 
 	/* Geometry dials: sharp zero-radius default */
 	--radius: 0px;
@@ -72,90 +105,14 @@
 	--font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
+/* Force a theme. Without either, the system setting decides. */
+[data-theme='light'] {
+	color-scheme: light;
+}
+
 .dark,
 [data-theme='dark'] {
 	color-scheme: dark;
-
-	--background: oklch(0.155 0 0);
-	--foreground: oklch(0.97 0 0);
-
-	--card: oklch(0.185 0 0);
-	--card-foreground: oklch(0.97 0 0);
-
-	--popover: oklch(0.185 0 0);
-	--popover-foreground: oklch(0.97 0 0);
-
-	--primary: oklch(0.922 0 0);
-	--primary-foreground: oklch(0.145 0 0);
-
-	--secondary: oklch(0.24 0 0);
-	--secondary-foreground: oklch(0.985 0 0);
-
-	--muted: oklch(0.225 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-
-	--accent: oklch(0.269 0 0);
-	--accent-foreground: oklch(0.985 0 0);
-
-	--destructive: oklch(0.505 0.213 27.5);
-	--destructive-foreground: oklch(0.985 0 0);
-	--destructive-text: oklch(0.712 0.181 22.8);
-
-	--border: oklch(0.285 0 0);
-	--input: oklch(0.52 0 0);
-	--ring: oklch(0.87 0 0);
-	--surface-outline: oklch(0.21 0 0);
-
-	--chart-1: oklch(0.96 0 0);
-	--chart-2: oklch(0.78 0 0);
-	--chart-3: oklch(0.62 0 0);
-	--chart-4: oklch(0.46 0 0);
-	--chart-5: oklch(0.32 0 0);
-
-	--sidebar: oklch(0.105 0 0);
-	--sidebar-foreground: oklch(0.97 0 0);
-	--sidebar-border: oklch(0.22 0 0);
-
-	--overlay: oklch(0 0 0 / 0.72);
-	--shadow-popover: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px -8px oklch(0 0 0 / 0.6);
-}
-
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme='light']) {
-		color-scheme: dark;
-
-		--background: oklch(0.155 0 0);
-		--foreground: oklch(0.97 0 0);
-		--card: oklch(0.185 0 0);
-		--card-foreground: oklch(0.97 0 0);
-		--popover: oklch(0.185 0 0);
-		--popover-foreground: oklch(0.97 0 0);
-		--primary: oklch(0.922 0 0);
-		--primary-foreground: oklch(0.145 0 0);
-		--secondary: oklch(0.24 0 0);
-		--secondary-foreground: oklch(0.985 0 0);
-		--muted: oklch(0.225 0 0);
-		--muted-foreground: oklch(0.708 0 0);
-		--accent: oklch(0.269 0 0);
-		--accent-foreground: oklch(0.985 0 0);
-		--destructive: oklch(0.505 0.213 27.5);
-		--destructive-foreground: oklch(0.985 0 0);
-		--destructive-text: oklch(0.712 0.181 22.8);
-		--border: oklch(0.285 0 0);
-		--input: oklch(0.52 0 0);
-		--ring: oklch(0.87 0 0);
-		--surface-outline: oklch(0.21 0 0);
-		--chart-1: oklch(0.96 0 0);
-		--chart-2: oklch(0.78 0 0);
-		--chart-3: oklch(0.62 0 0);
-		--chart-4: oklch(0.46 0 0);
-		--chart-5: oklch(0.32 0 0);
-		--sidebar: oklch(0.105 0 0);
-		--sidebar-foreground: oklch(0.97 0 0);
-		--sidebar-border: oklch(0.22 0 0);
-		--overlay: oklch(0 0 0 / 0.72);
-		--shadow-popover: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px -8px oklch(0 0 0 / 0.6);
-	}
 }
 
 [data-radius='none'] {
@@ -187,6 +144,13 @@
 	--color-accent-foreground: var(--accent-foreground);
 	--color-destructive: var(--destructive);
 	--color-destructive-foreground: var(--destructive-foreground);
+	--color-destructive-text: var(--destructive-text);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-success-text: var(--success-text);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-warning-text: var(--warning-text);
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
@@ -235,7 +199,7 @@
 
 /* Set only by the dev guard (dev-guard.ts), never in production. */
 [data-kanso-invalid] {
-	outline: 2px dashed var(--destructive) !important;
+	outline: 2px dashed var(--destructive-text) !important;
 	outline-offset: 2px;
 }
 

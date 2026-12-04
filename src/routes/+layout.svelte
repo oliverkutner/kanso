@@ -148,14 +148,14 @@
 								href={resolve(link.href)}
 								onclick={() => (menuOpen = false)}
 								aria-current={page.url.pathname === link.href ? 'page' : undefined}
-								class="py-2 text-[22px] leading-snug text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+								class="py-2 text-[22px] leading-snug text-foreground transition-opacity hover:opacity-70 aria-[current=page]:font-semibold"
 							>
 								{link.label}
 							</a>
 						{/each}
 
 						<p
-							class="pt-8 pb-2 text-[11px] font-medium tracking-wider text-muted-foreground/70 uppercase"
+							class="pt-8 pb-2 text-[11px] font-medium tracking-wider text-muted-foreground uppercase"
 						>
 							Guides
 						</p>
@@ -164,7 +164,7 @@
 								href={resolve(link.href)}
 								onclick={() => (menuOpen = false)}
 								aria-current={page.url.pathname === link.href ? 'page' : undefined}
-								class="py-2 text-[22px] leading-snug text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+								class="py-2 text-[22px] leading-snug text-foreground transition-opacity hover:opacity-70 aria-[current=page]:font-semibold"
 							>
 								{link.label}
 							</a>
@@ -181,7 +181,7 @@
 						href="https://github.com/oliverkutner/kanso"
 						target="_blank"
 						rel="external noreferrer"
-						class="py-2 text-[22px] leading-snug text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+						class="py-2 text-[22px] leading-snug text-foreground transition-opacity hover:opacity-70 aria-[current=page]:font-semibold"
 					>
 						GitHub
 					</a>
@@ -297,9 +297,7 @@
 							</div>
 
 							<div class="flex flex-col gap-2">
-								<p
-									class="text-[11px] font-medium tracking-wider text-muted-foreground/70 uppercase"
-								>
+								<p class="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
 									Guides
 								</p>
 								<div class="flex flex-col gap-1.5">
@@ -321,9 +319,7 @@
 							</div>
 
 							<div class="flex flex-col gap-2">
-								<p
-									class="text-[11px] font-medium tracking-wider text-muted-foreground/70 uppercase"
-								>
+								<p class="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
 									Components
 								</p>
 								<div class="flex flex-col gap-1.5">

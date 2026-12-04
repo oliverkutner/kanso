@@ -27,7 +27,7 @@
 		}
 
 		&[data-invalid] {
-			border-color: var(--destructive);
+			border-color: var(--destructive-text);
 		}
 
 		&[data-disabled] {

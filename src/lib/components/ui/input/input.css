@@ -27,10 +27,10 @@
 		}
 
 		&:is([data-invalid], [aria-invalid='true']) {
-			border-color: var(--destructive);
+			border-color: var(--destructive-text);
 
 			&:focus-visible {
-				outline-color: var(--destructive);
+				outline-color: var(--destructive-text);
 			}
 		}
 
@@ -84,7 +84,7 @@
 		}
 
 		&:has([data-invalid], [aria-invalid='true']) {
-			border-color: var(--destructive);
+			border-color: var(--destructive-text);
 		}
 
 		&[data-disabled] {

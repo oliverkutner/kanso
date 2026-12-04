@@ -11,8 +11,20 @@
 		color: var(--card-foreground);
 
 		&[data-variant='destructive'] {
-			border-color: color-mix(in oklch, var(--destructive) 45%, var(--border));
-			color: var(--destructive-text);
+			--alert-tone: var(--destructive-text);
+		}
+
+		&[data-variant='success'] {
+			--alert-tone: var(--success-text);
+		}
+
+		&[data-variant='warning'] {
+			--alert-tone: var(--warning-text);
+		}
+
+		&:is([data-variant='destructive'], [data-variant='success'], [data-variant='warning']) {
+			border-color: color-mix(in oklch, var(--alert-tone) 45%, var(--border));
+			color: var(--alert-tone);
 		}
 	}
 
@@ -25,12 +37,9 @@
 
 	[data-slot='alert-description'] {
 		margin: 0;
-		color: var(--muted-foreground);
+		/* --alert-tone is set by a status variant on the alert. */
+		color: var(--alert-tone, var(--muted-foreground));
 		font-size: 0.875rem;
 		line-height: 1.5;
-
-		[data-slot='alert'][data-variant='destructive'] & {
-			color: var(--destructive-text);
-		}
 	}
 }

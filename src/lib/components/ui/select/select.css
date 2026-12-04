@@ -48,7 +48,7 @@
 		}
 
 		&:is([data-invalid], [aria-invalid='true']) {
-			border-color: var(--destructive);
+			border-color: var(--destructive-text);
 		}
 
 		&:is([data-disabled], :disabled) {

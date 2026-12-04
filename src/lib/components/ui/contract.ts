@@ -11,8 +11,11 @@ const BUTTON = {
 
 export const SLOT_CONTRACT = {
 	button: BUTTON,
-	badge: { variants: ['default', 'secondary', 'destructive', 'outline', 'ghost'], sizes: [] },
-	alert: { variants: ['default', 'destructive'], sizes: [] },
+	badge: {
+		variants: ['default', 'secondary', 'destructive', 'success', 'warning', 'outline', 'ghost'],
+		sizes: []
+	},
+	alert: { variants: ['default', 'destructive', 'success', 'warning'], sizes: [] },
 	avatar: { variants: [], sizes: ['default', 'sm', 'lg'] },
 	card: { variants: [], sizes: ['default', 'sm'] },
 	'dialog-trigger': BUTTON,

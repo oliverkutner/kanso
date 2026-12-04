@@ -27,9 +27,20 @@
 			--badge-fg: var(--secondary-foreground);
 		}
 
+		/* Status tones: a 12% tint of the fill, with the tone's -text color on top. */
 		&[data-variant='destructive'] {
 			--badge-bg: color-mix(in oklch, var(--destructive) 12%, transparent);
 			--badge-fg: var(--destructive-text);
+		}
+
+		&[data-variant='success'] {
+			--badge-bg: color-mix(in oklch, var(--success) 12%, transparent);
+			--badge-fg: var(--success-text);
+		}
+
+		&[data-variant='warning'] {
+			--badge-bg: color-mix(in oklch, var(--warning) 12%, transparent);
+			--badge-fg: var(--warning-text);
 		}
 
 		&[data-variant='outline'] {
