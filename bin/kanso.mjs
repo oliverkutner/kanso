@@ -160,7 +160,7 @@ Options:
 			console.log(`${res.status === 'written' ? '+' : '='} ${res.path}`);
 		}
 		console.log(
-			'\nNext: pnpm add @ui-sdk/core @ui-sdk/svelte @lucide/svelte @fontsource-variable/geist-mono'
+			'\nNext: pnpm add @ui-sdk/core @ui-sdk/svelte @lucide/svelte @fontsource-variable/inter @fontsource-variable/geist-mono'
 		);
 		return;
 	}

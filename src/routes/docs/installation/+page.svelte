@@ -12,7 +12,7 @@
 		{ id: 'csp', label: 'Content Security Policy' }
 	];
 
-	const installCmd = `pnpm add @ui-sdk/core @ui-sdk/svelte @lucide/svelte @fontsource-variable/geist-mono
+	const installCmd = `pnpm add @ui-sdk/core @ui-sdk/svelte @lucide/svelte @fontsource-variable/inter @fontsource-variable/geist-mono
 
 # Optional: validated forms and charts
 pnpm add @formisch/svelte valibot layerchart`;

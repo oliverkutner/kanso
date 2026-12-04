@@ -1,14 +1,7 @@
 @import '@ui-sdk/core/layer.css';
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
 @import '@fontsource-variable/geist-mono';
-
-@font-face {
-	font-family: 'Inter Variable';
-	font-style: normal;
-	font-weight: 100 900;
-	font-display: swap;
-	src: url('/fonts/Inter-VariableFont.ttf') format('truetype');
-}
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
 
