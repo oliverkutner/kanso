@@ -42,7 +42,8 @@
 	--destructive-text: oklch(0.505 0.213 27.5);
 
 	--border: oklch(0.91 0 0);
-	--input: oklch(0.91 0 0);
+	/* Form-field outlines only: at least 3:1 against background, card and muted (WCAG 1.4.11). Buttons use --border. */
+	--input: oklch(0.64 0 0);
 	--ring: oklch(0.205 0 0);
 	--surface-outline: var(--background);
 
@@ -101,7 +102,7 @@
 	--destructive-text: oklch(0.712 0.181 22.8);
 
 	--border: oklch(0.285 0 0);
-	--input: oklch(0.32 0 0);
+	--input: oklch(0.52 0 0);
 	--ring: oklch(0.87 0 0);
 	--surface-outline: oklch(0.21 0 0);
 
@@ -141,7 +142,7 @@
 		--destructive-foreground: oklch(0.985 0 0);
 		--destructive-text: oklch(0.712 0.181 22.8);
 		--border: oklch(0.285 0 0);
-		--input: oklch(0.32 0 0);
+		--input: oklch(0.52 0 0);
 		--ring: oklch(0.87 0 0);
 		--surface-outline: oklch(0.21 0 0);
 		--chart-1: oklch(0.96 0 0);

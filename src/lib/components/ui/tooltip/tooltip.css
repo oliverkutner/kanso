@@ -6,7 +6,7 @@
 		gap: calc(var(--spacing-unit) * 1.5);
 		height: calc(var(--spacing-unit) * 9);
 		padding-inline: calc(var(--spacing-unit) * 3.5);
-		border: var(--border-width) solid var(--input);
+		border: var(--border-width) solid var(--border);
 		border-radius: var(--radius-md);
 		background-color: var(--background);
 		color: var(--foreground);

@@ -10,7 +10,7 @@
 		--btn-bg: var(--surface-outline, var(--background));
 		--btn-bg-hover: var(--accent);
 		--btn-fg: var(--foreground);
-		--btn-border: var(--input);
+		--btn-border: var(--border);
 
 		display: inline-flex;
 		align-items: center;
