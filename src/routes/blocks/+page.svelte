@@ -23,7 +23,7 @@
 
 <h1 class="sr-only">Blocks</h1>
 
-<ul class="columns-1 gap-4 p-4 sm:p-6 md:columns-2 lg:gap-6 lg:p-8 xl:columns-3">
+<ul class="columns-1 gap-4 p-(--page-x) md:columns-2 lg:gap-6 xl:columns-3">
 	{#each BLOCK_CATALOG as block (block.slug)}
 		<li
 			class="group relative mb-4 break-inside-avoid overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-colors hover:border-foreground/40 lg:mb-6"

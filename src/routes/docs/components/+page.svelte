@@ -38,8 +38,8 @@
 		</header>
 
 		{#if newComponents.length > 0}
-			<section id="new" class="flex flex-col gap-5">
-				<h2 class="text-base font-semibold tracking-tight">New</h2>
+			<section id="new" class="gap-heading flex flex-col">
+				<h2 class="text-xl font-semibold tracking-tight">New</h2>
 				<div class="grid grid-cols-2 gap-x-8 gap-y-1 sm:grid-cols-3">
 					{#each newComponents as item (item.slug)}
 						<a
@@ -53,8 +53,8 @@
 			</section>
 		{/if}
 
-		<section id="all" class="flex flex-col gap-5">
-			<h2 class="text-base font-semibold tracking-tight">All components</h2>
+		<section id="all" class="gap-heading flex flex-col">
+			<h2 class="text-xl font-semibold tracking-tight">All components</h2>
 			<div class="grid grid-cols-2 gap-x-8 gap-y-1 sm:grid-cols-3">
 				{#each COMPONENTS as item (item.slug)}
 					<a

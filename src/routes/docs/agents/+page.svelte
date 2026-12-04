@@ -248,7 +248,7 @@ ${agentFiles.map((f) => `- [${f.name}](${f.href}): ${f.text}`).join('\n')}`;
 			</section>
 		</div>
 
-		<section id="files" class="flex flex-col gap-4">
+		<section id="files" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Files for coding agents</h2>
 			<p class="text-[15px] leading-relaxed text-muted-foreground">
 				Separate from the agent above, which runs in the page: these files are for the coding agent

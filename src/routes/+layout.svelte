@@ -1,5 +1,6 @@
 <script lang="ts">
 	import './layout.css';
+	import '#lib/docs/site.css';
 	import { tick } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { MediaQuery } from 'svelte/reactivity';

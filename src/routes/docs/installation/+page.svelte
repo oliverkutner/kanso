@@ -88,12 +88,12 @@ ${importSnippet}
 			</p>
 		</header>
 
-		<section id="dependencies" class="flex flex-col gap-3">
+		<section id="dependencies" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">1. Install dependencies</h2>
 			<CodeBlock title="terminal" code={installCmd} />
 		</section>
 
-		<section id="stylesheet" class="flex flex-col gap-3">
+		<section id="stylesheet" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">2. Set up src/routes/layout.css</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				Import <code>@ui-sdk/core/layer.css</code> on the first line, above Tailwind. That keeps the
@@ -103,7 +103,7 @@ ${importSnippet}
 			<CodeBlock title="src/routes/layout.css" code={layoutCss} />
 		</section>
 
-		<section id="components" class="flex flex-col gap-3">
+		<section id="components" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">3. Add components</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				Each component lands in <code>src/lib/components/ui/&lt;name&gt;/</code> as an
@@ -114,7 +114,7 @@ ${importSnippet}
 			<CodeBlock title="+page.svelte" code={importSnippet} />
 		</section>
 
-		<section id="skill" class="flex flex-col gap-3">
+		<section id="skill" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">4. Give your coding agent the skill</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				<code>SKILL.md</code> is a short contract, about 1,300 tokens, that tells agents to use
@@ -125,7 +125,7 @@ ${importSnippet}
 			<CodeBlock title="terminal" code={skillCmd} />
 		</section>
 
-		<section id="csp" class="flex flex-col gap-3">
+		<section id="csp" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Optional: Content Security Policy</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				Only if your site sends a CSP without <code>'unsafe-inline'</code> styles. Add this tag to

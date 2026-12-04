@@ -149,7 +149,7 @@
 				class={[
 					viewportClass,
 					'bg-background transition-[max-width] duration-200',
-					padded && 'p-4 sm:p-8'
+					padded && 'p-frame'
 				]}
 			>
 				{@render children()}

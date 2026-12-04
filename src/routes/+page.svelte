@@ -17,7 +17,7 @@
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 </script>
 
-<div class="mx-auto flex max-w-6xl flex-col gap-16 px-4 py-12 sm:gap-20 sm:px-8 sm:py-20">
+<div class="px-page pt-page pb-page mx-auto flex max-w-6xl flex-col gap-16 sm:gap-20">
 	<section class="flex flex-col gap-6">
 		<div class="flex flex-wrap items-center gap-2">
 			<Badge data-variant="outline">Svelte 5 · SvelteKit 3</Badge>

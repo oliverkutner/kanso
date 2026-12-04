@@ -8,6 +8,6 @@
 	let { children }: Props = $props();
 </script>
 
-<div class="mx-auto w-full max-w-[1140px] px-6 pt-14 pb-24 lg:px-12">
+<div class="px-page pt-page pb-page mx-auto w-full max-w-[1140px]">
 	{@render children()}
 </div>

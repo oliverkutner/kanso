@@ -94,7 +94,7 @@ ${cssVariablesSnippet}
 			</p>
 		</header>
 
-		<section id="convention" class="flex flex-col gap-3">
+		<section id="convention" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Convention</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				We follow a <code class="font-mono text-foreground">background</code> and
@@ -119,7 +119,7 @@ ${cssVariablesSnippet}
 			</div>
 		</section>
 
-		<section id="variables" class="flex flex-col gap-3">
+		<section id="variables" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">All variables</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				All theme tokens live in <code class="font-mono text-foreground">
@@ -132,7 +132,7 @@ ${cssVariablesSnippet}
 			<CodeBlock title="src/routes/layout.css" code={cssVariablesSnippet} />
 		</section>
 
-		<section id="radius" class="flex flex-col gap-3">
+		<section id="radius" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Corner radius</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				Components are square by default. Set <code>data-radius</code> on the
@@ -147,7 +147,7 @@ ${cssVariablesSnippet}
 			<CodeBlock title="src/app.html" code={radiusSnippet} />
 		</section>
 
-		<section id="charts" class="flex flex-col gap-3">
+		<section id="charts" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Chart tokens</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				Five gray steps, <code class="font-mono text-foreground">--chart-1</code> to
@@ -165,7 +165,7 @@ ${cssVariablesSnippet}
 			</div>
 		</section>
 
-		<section id="custom-colors" class="flex flex-col gap-3">
+		<section id="custom-colors" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Adding new colors</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				Kanso has no success or warning colors on purpose. If you need one, declare it on

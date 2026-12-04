@@ -86,7 +86,7 @@ Kanso (簡素) means simplicity. It is a set of Svelte 5 components you copy int
 			</Card.Root>
 		</section>
 
-		<section id="next" class="flex flex-col gap-4">
+		<section id="next" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Next steps</h2>
 			<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
 				<Button>

@@ -74,7 +74,7 @@
 			</div>
 		</section>
 
-		<section id="installation" class="flex flex-col gap-4">
+		<section id="installation" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Installation</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				Run the CLI (see <a
@@ -92,52 +92,53 @@
 			/>
 		</section>
 
-		<section id="usage" class="flex flex-col gap-4">
+		<section id="usage" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Usage</h2>
 			<CodeBlock title="{data.doc.slug}.svelte" code={data.doc.usage} />
 		</section>
 
 		{#if data.doc.slug === 'button'}
-			<section id="examples" class="flex flex-col gap-6">
+			<section id="examples" class="gap-heading flex flex-col">
 				<h2 class="text-xl font-semibold tracking-tight">Examples</h2>
-
-				<div class="flex flex-col gap-3">
-					<h3 class="text-sm font-medium text-muted-foreground">Variants</h3>
-					<div
-						class="flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-lg border border-border bg-card p-6 sm:p-10"
-					>
-						<Button>Default</Button>
-						<Button data-variant="outline">Outline</Button>
-						<Button data-variant="secondary">Secondary</Button>
-						<Button data-variant="ghost">Ghost</Button>
-						<Button data-variant="destructive">Destructive</Button>
-						<Button data-variant="link">Link</Button>
+				<div class="flex flex-col gap-6">
+					<div class="flex flex-col gap-3">
+						<h3 class="text-sm font-medium text-muted-foreground">Variants</h3>
+						<div
+							class="p-frame flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-lg border border-border bg-card"
+						>
+							<Button>Default</Button>
+							<Button data-variant="outline">Outline</Button>
+							<Button data-variant="secondary">Secondary</Button>
+							<Button data-variant="ghost">Ghost</Button>
+							<Button data-variant="destructive">Destructive</Button>
+							<Button data-variant="link">Link</Button>
+						</div>
 					</div>
-				</div>
 
-				<div class="flex flex-col gap-3">
-					<h3 class="text-sm font-medium text-muted-foreground">Sizes</h3>
-					<div
-						class="flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-lg border border-border bg-card p-6 sm:p-10"
-					>
-						<Button data-variant="outline" data-size="sm">Small</Button>
-						<Button data-variant="outline">Default</Button>
-						<Button data-variant="outline" data-size="lg">Large</Button>
-						<Button data-variant="outline" data-size="icon-sm" aria-label="Small icon">
-							<ArrowUpIcon aria-hidden="true" />
-						</Button>
-						<Button data-variant="outline" data-size="icon" aria-label="Default icon">
-							<ArrowUpIcon aria-hidden="true" />
-						</Button>
-						<Button data-variant="outline" data-size="icon-lg" aria-label="Large icon">
-							<ArrowUpIcon aria-hidden="true" />
-						</Button>
+					<div class="flex flex-col gap-3">
+						<h3 class="text-sm font-medium text-muted-foreground">Sizes</h3>
+						<div
+							class="p-frame flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-lg border border-border bg-card"
+						>
+							<Button data-variant="outline" data-size="sm">Small</Button>
+							<Button data-variant="outline">Default</Button>
+							<Button data-variant="outline" data-size="lg">Large</Button>
+							<Button data-variant="outline" data-size="icon-sm" aria-label="Small icon">
+								<ArrowUpIcon aria-hidden="true" />
+							</Button>
+							<Button data-variant="outline" data-size="icon" aria-label="Default icon">
+								<ArrowUpIcon aria-hidden="true" />
+							</Button>
+							<Button data-variant="outline" data-size="icon-lg" aria-label="Large icon">
+								<ArrowUpIcon aria-hidden="true" />
+							</Button>
+						</div>
 					</div>
 				</div>
 			</section>
 		{/if}
 
-		<section id="modifiers" class="flex flex-col gap-4">
+		<section id="modifiers" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Variants & agent notes</h2>
 			{#if data.doc.variants?.length}
 				<div class="flex flex-wrap items-center gap-2">
