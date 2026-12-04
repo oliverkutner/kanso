@@ -74,6 +74,10 @@
 		themePreference.set(next, { reason: 'press', event });
 	}
 
+	const radiusLabel = $derived(
+		radiusModes.find((r) => r.value === radius.current.value)?.label ?? '0px'
+	);
+
 	function cycleRadius(event: MouseEvent) {
 		const index = radiusModes.findIndex((r) => r.value === radius.current.value);
 		const next = radiusModes[(index + 1) % radiusModes.length];
@@ -204,7 +208,7 @@
 							onclick={cycleRadius}
 							class="inline-flex h-9 items-center justify-center rounded-sm border border-sidebar-border px-3 font-mono text-xs text-muted-foreground hover:text-foreground"
 						>
-							Radius {radiusModes.find((r) => r.value === radius.current.value)?.label ?? '0px'}
+							Radius {radiusLabel}
 						</button>
 					</div>
 				</div>
@@ -220,18 +224,43 @@
 			]}
 		>
 			{#if sidebarCollapsed}
-				<div class="flex w-[52px] flex-col items-center gap-1 py-4">
-					<button
-						type="button"
-						aria-label="Expand sidebar"
-						aria-expanded="false"
-						bind:this={expandButton}
-						onclick={() => setSidebarCollapsed(false)}
-						class="inline-flex h-7 w-7 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
-					>
-						<PanelLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
-					</button>
-					<SearchDialog compact />
+				<div class="flex h-full w-[52px] flex-col items-center justify-between py-4">
+					<div class="flex flex-col items-center gap-1">
+						<button
+							type="button"
+							aria-label="Expand sidebar"
+							aria-expanded="false"
+							bind:this={expandButton}
+							onclick={() => setSidebarCollapsed(false)}
+							class="inline-flex h-7 w-7 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
+						>
+							<PanelLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
+						</button>
+						<SearchDialog compact />
+					</div>
+
+					<div class="flex flex-col items-center gap-1.5 border-t border-sidebar-border/80 pt-3.5">
+						<button
+							type="button"
+							aria-label={resolvedDark ? 'Switch to light mode' : 'Switch to dark mode'}
+							onclick={toggleTheme}
+							class="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-sidebar-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+						>
+							{#if resolvedDark}
+								<SunIcon class="h-3.5 w-3.5" aria-hidden="true" />
+							{:else}
+								<MoonIcon class="h-3.5 w-3.5" aria-hidden="true" />
+							{/if}
+						</button>
+						<button
+							type="button"
+							aria-label="Cycle corner radius, now {radiusLabel}"
+							onclick={cycleRadius}
+							class="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-sidebar-border font-mono text-[10px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+						>
+							{radiusLabel}
+						</button>
+					</div>
 				</div>
 			{:else}
 				<div class="flex h-full w-[228px] shrink-0 flex-col justify-between p-4">
@@ -397,7 +426,7 @@
 								onclick={cycleRadius}
 								class="inline-flex h-7 items-center justify-center rounded-sm border border-sidebar-border px-2 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
 							>
-								Radius {radiusModes.find((r) => r.value === radius.current.value)?.label ?? '0px'}
+								Radius {radiusLabel}
 							</button>
 						</div>
 					</div>
