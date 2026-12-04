@@ -1,8 +1,9 @@
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import type { WithElementRef } from '#lib/utils.js';
+	import type { VariantOf } from '../contract.js';
 
-	export type AlertVariant = 'default' | 'destructive';
+	export type AlertVariant = VariantOf<'alert'>;
 
 	interface Props extends Omit<
 		WithElementRef<HTMLAttributes<HTMLDivElement>, HTMLDivElement>,

@@ -13,6 +13,7 @@ const REGISTRY_DEPS = {
 
 const CORE_FILES = [
 	['src/lib/utils.ts', 'src/lib/utils.ts'],
+	['src/lib/components/ui/contract.ts', 'src/lib/components/ui/contract.ts'],
 	['src/lib/form.ts', 'src/lib/form.ts'],
 	['src/app.d.ts', 'src/app.d.ts'],
 	['src/routes/layout.css', 'src/routes/layout.css'],
@@ -67,11 +68,8 @@ function loadLocalItem(slug) {
 	}));
 
 	const isPresentational = names.some((n) => n.endsWith('.svelte'));
-	if (isPresentational) {
-		files.push({
-			path: 'src/lib/utils.ts',
-			content: readFileSync(join(ROOT, 'src', 'lib', 'utils.ts'), 'utf8')
-		});
+	for (const shared of ['src/lib/utils.ts', 'src/lib/components/ui/contract.ts']) {
+		files.push({ path: shared, content: readFileSync(join(ROOT, shared), 'utf8') });
 	}
 
 	return {

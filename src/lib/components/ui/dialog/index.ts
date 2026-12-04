@@ -1,10 +1,27 @@
 import './dialog.css';
+import {
+	DialogTrigger as UiDialogTrigger,
+	DialogClose as UiDialogClose
+} from '@ui-sdk/svelte/dialog';
+import type { Styled } from '#lib/utils.js';
+import type { SizeOf, VariantOf } from '../contract.js';
+
+export const DialogTrigger = UiDialogTrigger as Styled<
+	typeof UiDialogTrigger,
+	VariantOf<'dialog-trigger'>,
+	SizeOf<'dialog-trigger'>
+>;
+export { DialogTrigger as Trigger };
+export const DialogClose = UiDialogClose as Styled<
+	typeof UiDialogClose,
+	VariantOf<'dialog-close'>,
+	SizeOf<'dialog-close'>
+>;
+export { DialogClose as Close };
 
 export {
 	Dialog,
 	Dialog as Root,
-	DialogTrigger,
-	DialogTrigger as Trigger,
 	DialogBackdrop,
 	DialogBackdrop as Backdrop,
 	DialogContent,
@@ -13,8 +30,6 @@ export {
 	DialogTitle as Title,
 	DialogDescription,
 	DialogDescription as Description,
-	DialogClose,
-	DialogClose as Close,
 	DialogShortcut,
 	DialogShortcut as Shortcut,
 	createDialogController,

@@ -1,8 +1,9 @@
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import type { WithElementRef } from '#lib/utils.js';
+	import type { SizeOf } from '../contract.js';
 
-	export type CardSize = 'default' | 'sm';
+	export type CardSize = SizeOf<'card'>;
 
 	interface Props extends Omit<
 		WithElementRef<HTMLAttributes<HTMLElement>, HTMLElement>,

@@ -1,12 +1,29 @@
 import './popover.css';
+import {
+	PopoverTrigger as UiPopoverTrigger,
+	PopoverClose as UiPopoverClose
+} from '@ui-sdk/svelte/popover';
+import type { Styled } from '#lib/utils.js';
+import type { SizeOf, VariantOf } from '../contract.js';
+
+export const PopoverTrigger = UiPopoverTrigger as Styled<
+	typeof UiPopoverTrigger,
+	VariantOf<'popover-trigger'>,
+	SizeOf<'popover-trigger'>
+>;
+export { PopoverTrigger as Trigger };
+export const PopoverClose = UiPopoverClose as Styled<
+	typeof UiPopoverClose,
+	VariantOf<'popover-close'>,
+	SizeOf<'popover-close'>
+>;
+export { PopoverClose as Close };
 
 export {
 	Popover,
 	Popover as Root,
 	PopoverArrow,
 	PopoverArrow as Arrow,
-	PopoverClose,
-	PopoverClose as Close,
 	PopoverContent,
 	PopoverContent as Content,
 	PopoverDescription,
@@ -15,8 +32,6 @@ export {
 	PopoverShortcut as Shortcut,
 	PopoverTitle,
 	PopoverTitle as Title,
-	PopoverTrigger,
-	PopoverTrigger as Trigger,
 	createPopoverController,
 	createPopoverController as createController
 } from '@ui-sdk/svelte/popover';

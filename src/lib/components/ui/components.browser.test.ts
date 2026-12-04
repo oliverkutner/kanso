@@ -8,6 +8,8 @@ import { COMPONENTS } from '#lib/docs/registry.js';
 import AnalyticsChartBlock from '#lib/blocks/AnalyticsChartBlock.svelte';
 import CrudTableBlock from '#lib/blocks/CrudTableBlock.svelte';
 import AgentFormFixture from '#lib/test-fixtures/AgentFormFixture.svelte';
+import { findContractViolations } from './contract.js';
+import { watchContract } from './dev-guard.js';
 
 const mounted: Array<{ instance: Record<string, unknown>; target: HTMLElement }> = [];
 
@@ -240,5 +242,38 @@ describe('Kanso runtime AI agent integration (@ui-sdk/svelte/agent)', () => {
 		expect(createRes.ok).toBe(true);
 		flushSync();
 		expect(crudRoot.textContent).toContain('Tokyo Edge');
+	});
+});
+
+describe('Kanso data-variant / data-size contract', () => {
+	it('uses only contract values in every component preview', () => {
+		for (const doc of COMPONENTS) {
+			const root = renderComponent(ComponentPreview, { slug: doc.slug });
+			const bad = findContractViolations(root).map((v) => `${v.slot} ${v.attribute}="${v.value}"`);
+			expect(bad, `${doc.slug} preview`).toEqual([]);
+		}
+	});
+
+	it('dev guard marks an unstyled value and clears it once fixed', async () => {
+		const root = document.createElement('div');
+		root.innerHTML = '<button data-slot="button" data-variant="outlined">x</button>';
+		document.body.append(root);
+		const warn = console.warn;
+		const warnings: unknown[] = [];
+		console.warn = (...args: unknown[]) => void warnings.push(args[0]);
+		const stop = watchContract(root);
+		try {
+			const button = root.querySelector('button')!;
+			expect(button.getAttribute('data-kanso-invalid')).toBe('data-variant=outlined');
+			expect(String(warnings[0])).toContain('Allowed: default, outline');
+
+			button.setAttribute('data-variant', 'outline');
+			await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+			expect(button.hasAttribute('data-kanso-invalid')).toBe(false);
+		} finally {
+			stop();
+			console.warn = warn;
+			root.remove();
+		}
 	});
 });

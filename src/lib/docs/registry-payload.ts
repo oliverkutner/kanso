@@ -1,6 +1,7 @@
 import { COMPONENTS, componentToMarkdown, type ComponentDoc } from './registry.js';
 import rawSkillMd from '../../../skills/kanso/SKILL.md?raw';
 import rawUtilsTs from '../utils.ts?raw';
+import rawContractTs from '../components/ui/contract.ts?raw';
 import rawFormTs from '../form.ts?raw';
 import rawAppDts from '../../app.d.ts?raw';
 import rawLayoutCss from '../../routes/layout.css?raw';
@@ -12,6 +13,12 @@ const rawUiFiles = import.meta.glob<string>('/src/lib/components/ui/**/*.{ts,sve
 });
 
 export const KANSO_SKILL_MD = rawSkillMd;
+
+/* Every component types its data-variant/data-size from the contract via Styled in utils. */
+const SHARED_UI_FILES = [
+	{ path: 'src/lib/utils.ts', content: rawUtilsTs },
+	{ path: 'src/lib/components/ui/contract.ts', content: rawContractTs }
+];
 
 export interface RegistryFile {
 	path: string;
@@ -65,10 +72,7 @@ export function buildRegistryItem(slug: string): RegistryItemPayload | undefined
 	const doc = COMPONENTS.find((c) => c.slug === slug);
 	if (!doc) return undefined;
 
-	const files = doc.files.map(resolveUiFile);
-	if (doc.kind === 'presentational') {
-		files.push({ path: 'src/lib/utils.ts', content: rawUtilsTs });
-	}
+	const files = [...doc.files.map(resolveUiFile), ...SHARED_UI_FILES];
 
 	return {
 		name: doc.slug,
@@ -99,7 +103,7 @@ export function buildRegistryIndex() {
 			itemTemplate: '/r/{name}.json'
 		},
 		coreFiles: [
-			{ path: 'src/lib/utils.ts', content: rawUtilsTs },
+			...SHARED_UI_FILES,
 			{ path: 'src/lib/form.ts', content: rawFormTs },
 			{ path: 'src/app.d.ts', content: rawAppDts },
 			{ path: 'src/routes/layout.css', content: rawLayoutCss },

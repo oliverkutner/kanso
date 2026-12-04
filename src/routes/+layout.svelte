@@ -15,6 +15,7 @@
 	import SunIcon from '@lucide/svelte/icons/sun';
 	import XIcon from '@lucide/svelte/icons/x';
 	import type { LayoutProps } from './$types';
+	import { watchContract } from '#lib/components/ui/dev-guard.js';
 
 	let { children }: LayoutProps = $props();
 
@@ -22,6 +23,10 @@
 	const radius = usePreference(radiusPreference);
 
 	let sidebarCollapsed = $state(false);
+
+	$effect(() => {
+		if (import.meta.env.DEV) return watchContract();
+	});
 
 	const primaryLinks = [
 		{ label: 'Blocks', href: '/blocks' },

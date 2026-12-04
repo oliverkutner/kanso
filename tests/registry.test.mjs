@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, it } from 'node:test';
+import { SLOT_CONTRACT } from '../src/lib/components/ui/contract.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const PRERENDER_DIR = join(ROOT, '.svelte-kit', 'output', 'prerendered', 'pages');
@@ -83,8 +84,52 @@ describe('Kanso registry & AI distribution layer', () => {
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/textarea/index.ts')));
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/input/input.css')));
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/badge/badge.svelte')));
+			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/contract.ts')));
 		} finally {
 			rmSync(tempDir, { recursive: true, force: true });
+		}
+	});
+
+	it('keeps SLOT_CONTRACT and component CSS in sync', () => {
+		const cssBySlot = new Map();
+		for (const dir of readdirSync(UI_DIR, { withFileTypes: true })) {
+			if (!dir.isDirectory()) continue;
+			for (const name of readdirSync(join(UI_DIR, dir.name))) {
+				if (!name.endsWith('.css')) continue;
+				const css = readFileSync(join(UI_DIR, dir.name, name), 'utf8');
+				for (const [, slot] of css.matchAll(/data-slot='([^']+)'/g)) {
+					cssBySlot.set(slot, (cssBySlot.get(slot) ?? '') + css);
+				}
+			}
+		}
+
+		for (const [slot, { variants, sizes }] of Object.entries(SLOT_CONTRACT)) {
+			const css = cssBySlot.get(slot);
+			assert.ok(css, `contract slot "${slot}" has no CSS`);
+			for (const [attr, values] of [
+				['data-variant', variants],
+				['data-size', sizes]
+			]) {
+				for (const value of values) {
+					if (value === 'default') continue;
+					assert.ok(
+						css.includes(`${attr}='${value}'`),
+						`contract allows ${attr}="${value}" on "${slot}" but no CSS styles it`
+					);
+				}
+			}
+		}
+
+		const allowed = new Set(
+			Object.values(SLOT_CONTRACT).flatMap(({ variants, sizes }) => [
+				...variants.map((v) => `data-variant='${v}'`),
+				...sizes.map((v) => `data-size='${v}'`)
+			])
+		);
+		for (const css of new Set(cssBySlot.values())) {
+			for (const [match] of css.matchAll(/data-(?:variant|size)='[^']+'/g)) {
+				assert.ok(allowed.has(match), `CSS styles ${match} but SLOT_CONTRACT does not list it`);
+			}
 		}
 	});
 });

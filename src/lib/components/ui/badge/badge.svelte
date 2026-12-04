@@ -1,8 +1,9 @@
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import type { WithElementRef } from '#lib/utils.js';
+	import type { VariantOf } from '../contract.js';
 
-	export type BadgeVariant = 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost';
+	export type BadgeVariant = VariantOf<'badge'>;
 
 	interface Props extends Omit<
 		WithElementRef<HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>,

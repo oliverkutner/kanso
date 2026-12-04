@@ -231,6 +231,12 @@
 	}
 }
 
+/* Set only by the dev guard (dev-guard.ts), never in production. */
+[data-kanso-invalid] {
+	outline: 2px dashed var(--destructive) !important;
+	outline-offset: 2px;
+}
+
 .kanso-no-scrollbar {
 	scrollbar-width: none;
 	-ms-overflow-style: none;

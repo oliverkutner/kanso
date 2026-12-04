@@ -1,8 +1,9 @@
 <script lang="ts">
 	import type { SVGAttributes } from 'svelte/elements';
 	import type { WithElementRef } from '#lib/utils.js';
+	import type { SizeOf } from '../contract.js';
 
-	export type SpinnerSize = 'default' | 'sm' | 'lg';
+	export type SpinnerSize = SizeOf<'spinner'>;
 
 	interface Props extends Omit<
 		WithElementRef<SVGAttributes<SVGSVGElement>, SVGSVGElement>,
