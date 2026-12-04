@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { createForm, Field as FormField, Form } from '@formisch/svelte';
 	import * as v from 'valibot';
 	import { createAgent } from '@ui-sdk/svelte/agent';
@@ -16,8 +17,27 @@
 
 	const tocItems = [
 		{ id: 'form', label: 'The form' },
-		{ id: 'runner', label: 'The agent' }
+		{ id: 'runner', label: 'The agent' },
+		{ id: 'files', label: 'Files for coding agents' }
 	];
+
+	const agentFiles = [
+		{
+			href: '/skill.md',
+			name: 'SKILL.md',
+			text: 'The rules for writing Kanso UI, about 1,300 tokens. Load it before your agent writes a component.'
+		},
+		{
+			href: '/llms.txt',
+			name: 'llms.txt',
+			text: 'An index of these docs for language models, with a link to the full reference in one file.'
+		},
+		{
+			href: '/registry.json',
+			name: 'registry.json',
+			text: 'Every component and the files it needs, read by the kanso CLI to copy them into a project.'
+		}
+	] as const;
 
 	const ProjectSchema = v.object({
 		name: v.pipe(
@@ -84,7 +104,11 @@
 
 	const pageMarkdown = `# AI & Agents — Kanso UI
 
-An AI agent running in the page can read Kanso components and operate them by their labels through createAgent() or WebMCP. Typing and agent input go through the same validation.`;
+An AI agent running in the page can read Kanso components and operate them by their labels through createAgent() or WebMCP. Typing and agent input go through the same validation.
+
+## Files for coding agents
+
+${agentFiles.map((f) => `- [${f.name}](${f.href}): ${f.text}`).join('\n')}`;
 </script>
 
 <svelte:head>
@@ -223,6 +247,26 @@ An AI agent running in the page can read Kanso components and operate them by th
 				</Card.Root>
 			</section>
 		</div>
+
+		<section id="files" class="flex flex-col gap-4">
+			<h2 class="text-xl font-semibold tracking-tight">Files for coding agents</h2>
+			<p class="text-[15px] leading-relaxed text-muted-foreground">
+				Separate from the agent above, which runs in the page: these files are for the coding agent
+				that writes your app.
+			</p>
+			<dl class="flex flex-col divide-y divide-border border-y border-border">
+				{#each agentFiles as file (file.href)}
+					<div class="flex flex-col gap-1 py-3 sm:flex-row sm:gap-6">
+						<dt class="shrink-0 sm:w-32">
+							<a href={resolve(file.href)} class="font-mono text-sm underline underline-offset-4">
+								{file.name}
+							</a>
+						</dt>
+						<dd class="text-sm text-muted-foreground">{file.text}</dd>
+					</div>
+				{/each}
+			</dl>
+		</section>
 	</article>
 
 	<DocsToc items={tocItems} />

@@ -63,7 +63,7 @@
 		<span class="h-4 w-px bg-border" aria-hidden="true"></span>
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger
-				aria-label="More copy options"
+				aria-label="More page actions"
 				class="h-8 w-7 rounded-none border-0 bg-secondary px-0 text-muted-foreground hover:bg-accent hover:text-foreground"
 			>
 				<ChevronDownIcon class="h-3.5 w-3.5" aria-hidden="true" />
@@ -86,6 +86,19 @@
 				<DropdownMenu.Item>
 					{#snippet render({ props })}
 						<a {...props} href={resolve('/registry.json')}>Open registry.json</a>
+					{/snippet}
+				</DropdownMenu.Item>
+				<DropdownMenu.Separator />
+				<DropdownMenu.Item>
+					{#snippet render({ props })}
+						<a
+							{...props}
+							href="https://github.com/oliverkutner/kanso/issues/new"
+							target="_blank"
+							rel="external noreferrer"
+						>
+							Report an issue
+						</a>
 					{/snippet}
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>

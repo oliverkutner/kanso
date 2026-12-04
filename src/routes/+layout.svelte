@@ -51,12 +51,6 @@
 		{ label: 'AI & Agents', href: '/docs/agents' }
 	] as const;
 
-	const resourceLinks = [
-		{ label: 'llms.txt', href: '/llms.txt' },
-		{ label: 'SKILL.md', href: '/skill.md' },
-		{ label: 'Registry', href: '/registry.json' }
-	] as const;
-
 	const radiusModes: { value: RadiusMode; label: string }[] = [
 		{ value: 'none', label: '0px' },
 		{ value: 'sm', label: '4px' },
@@ -165,30 +159,15 @@
 					</nav>
 				</div>
 
-				<div class="flex flex-col gap-6 px-5 pt-10 pb-6">
-					<div class="flex flex-col">
-						<a
-							href="https://github.com/oliverkutner/kanso"
-							target="_blank"
-							rel="external noreferrer"
-							class="py-1.5 text-lg text-muted-foreground hover:text-foreground"
-						>
-							GitHub
-						</a>
-						<a
-							href="mailto:oliverkutner@gmail.com"
-							class="py-1.5 text-lg text-muted-foreground hover:text-foreground"
-						>
-							Support
-						</a>
-					</div>
-					<div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs">
-						{#each resourceLinks as link (link.href)}
-							<a href={resolve(link.href)} class="py-1 text-muted-foreground hover:text-foreground">
-								{link.label}
-							</a>
-						{/each}
-					</div>
+				<div class="flex items-center justify-between gap-3 px-5 pt-10 pb-6">
+					<a
+						href="https://github.com/oliverkutner/kanso"
+						target="_blank"
+						rel="external noreferrer"
+						class="py-1.5 text-lg text-muted-foreground hover:text-foreground"
+					>
+						GitHub
+					</a>
 					<div class="flex items-center gap-1.5">
 						<button
 							type="button"
@@ -204,7 +183,7 @@
 						</button>
 						<button
 							type="button"
-							aria-label="Cycle corner radius"
+							aria-label="Radius {radiusLabel}, change corner radius"
 							onclick={cycleRadius}
 							class="inline-flex h-9 items-center justify-center rounded-sm border border-sidebar-border px-3 font-mono text-xs text-muted-foreground hover:text-foreground"
 						>
@@ -377,35 +356,17 @@
 						></div>
 					</div>
 
-					<div class="flex flex-col gap-3 border-t border-sidebar-border/80 pt-3.5">
-						<div class="flex flex-col gap-1.5 text-[13px]">
-							<a
-								href="https://github.com/oliverkutner/kanso"
-								target="_blank"
-								rel="external noreferrer"
-								class="text-muted-foreground transition-colors hover:text-foreground"
-							>
-								GitHub
-							</a>
-							<a
-								href="mailto:oliverkutner@gmail.com"
-								class="text-muted-foreground transition-colors hover:text-foreground"
-							>
-								Support
-							</a>
-						</div>
-
-						<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px]">
-							{#each resourceLinks as link (link.href)}
-								<a
-									href={resolve(link.href)}
-									class="text-muted-foreground transition-colors hover:text-foreground"
-								>
-									{link.label}
-								</a>
-							{/each}
-						</div>
-
+					<div
+						class="flex items-center justify-between gap-2 border-t border-sidebar-border/80 pt-3.5"
+					>
+						<a
+							href="https://github.com/oliverkutner/kanso"
+							target="_blank"
+							rel="external noreferrer"
+							class="text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+						>
+							GitHub
+						</a>
 						<div class="flex items-center gap-1.5">
 							<button
 								type="button"
@@ -419,10 +380,9 @@
 									<MoonIcon class="h-3.5 w-3.5" aria-hidden="true" />
 								{/if}
 							</button>
-
 							<button
 								type="button"
-								aria-label="Cycle corner radius"
+								aria-label="Radius {radiusLabel}, change corner radius"
 								onclick={cycleRadius}
 								class="inline-flex h-7 items-center justify-center rounded-sm border border-sidebar-border px-2 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
 							>

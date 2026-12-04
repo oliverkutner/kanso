@@ -10,7 +10,7 @@ export const GET: RequestHandler = () => {
 		'> CSS-first, zero-radius monochrome, copy-paste Svelte 5 UI library with zero tailwind-merge overhead and built-in runtime AI agent support via @ui-sdk/svelte/agent.',
 		'',
 		'## AI & Machine-Readable Endpoints',
-		'- [SKILL.md](/skill.md): Drop-in coding-agent skill (~380 tokens) with anti-hallucination rules',
+		'- [SKILL.md](/skill.md): Coding-agent skill (about 1,300 tokens): the component rules to load before writing UI',
 		'- [Blocks](/blocks): Full-width AI-operable dashboard, LayerChart analytics card, CRUD table, and live agent action bar',
 		'- [llms-full.txt](/llms-full.txt): Complete usage reference for all components in one file',
 		'- [registry.json](/registry.json): Machine-readable registry index + core setup files',
