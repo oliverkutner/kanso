@@ -1,6 +1,7 @@
 <script lang="ts">
 	import './layout.css';
 	import { tick } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -22,6 +23,10 @@
 
 	const theme = usePreference(themePreference);
 	const radius = usePreference(radiusPreference);
+
+	afterNavigate(() => {
+		menuOpen = false;
+	});
 
 	let sidebarCollapsed = $state(false);
 	let expandButton = $state<HTMLButtonElement>();
@@ -120,23 +125,24 @@
 		<Dialog.Root bind:open={menuOpen}>
 			<Dialog.Content
 				aria-label="Menu"
-				class="m-0 h-dvh max-h-none w-full max-w-none translate-y-0 scale-100 justify-between gap-0 overflow-y-auto border-0 bg-sidebar p-0 shadow-none lg:hidden"
+				class="m-0 flex h-dvh max-h-none w-full max-w-none translate-y-0 scale-100 flex-col gap-0 overflow-hidden border-0 bg-sidebar p-0 shadow-none lg:hidden"
 			>
-				<div class="flex flex-col">
-					<div class="flex h-14 items-center justify-between px-2">
-						<a
-							href={resolve('/')}
-							onclick={() => (menuOpen = false)}
-							class="inline-flex items-center gap-2 px-3 text-sm font-semibold tracking-tight text-foreground"
+				<div class="flex h-14 shrink-0 items-center justify-between px-2">
+					<a
+						href={resolve('/')}
+						aria-label="Kanso home"
+						onclick={() => (menuOpen = false)}
+						class="inline-flex h-9 w-9 items-center justify-center"
+					>
+						<span
+							class="inline-flex h-6 w-6 items-center justify-center bg-foreground text-xs font-bold text-background"
+							aria-hidden="true"
 						>
-							<span
-								class="inline-flex h-5 w-5 items-center justify-center bg-foreground text-[11px] font-bold text-background"
-								aria-hidden="true"
-							>
-								K
-							</span>
-							<span>Kanso</span>
-						</a>
+							K
+						</span>
+					</a>
+					<div class="flex items-center">
+						<SearchDialog compact large />
 						<Dialog.Close
 							data-variant="ghost"
 							aria-label="Close menu"
@@ -145,8 +151,30 @@
 							<PanelLeftIcon class="h-4 w-4" aria-hidden="true" />
 						</Dialog.Close>
 					</div>
-					<nav aria-label="Mobile navigation" class="flex flex-col px-5 pt-2">
-						{#each [...primaryLinks, ...guideLinks] as link (link.href)}
+				</div>
+
+				<div class="relative min-h-0 flex-1">
+					<nav
+						aria-label="Mobile navigation"
+						class="kanso-no-scrollbar flex h-full flex-col overflow-y-auto overscroll-contain px-5 pt-2 pb-12"
+					>
+						{#each primaryLinks as link (link.href)}
+							<a
+								href={resolve(link.href)}
+								onclick={() => (menuOpen = false)}
+								aria-current={page.url.pathname === link.href ? 'page' : undefined}
+								class="py-2 text-[22px] leading-snug text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+							>
+								{link.label}
+							</a>
+						{/each}
+
+						<p
+							class="pt-8 pb-2 text-[11px] font-medium tracking-wider text-muted-foreground/70 uppercase"
+						>
+							Guides
+						</p>
+						{#each guideLinks as link (link.href)}
 							<a
 								href={resolve(link.href)}
 								onclick={() => (menuOpen = false)}
@@ -157,23 +185,27 @@
 							</a>
 						{/each}
 					</nav>
+					<div
+						class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-sidebar to-transparent"
+						aria-hidden="true"
+					></div>
 				</div>
 
-				<div class="flex items-center justify-between gap-3 px-5 pt-10 pb-6">
+				<div class="flex shrink-0 flex-col gap-4 px-5 pt-4 pb-6">
 					<a
 						href="https://github.com/oliverkutner/kanso"
 						target="_blank"
 						rel="external noreferrer"
-						class="py-1.5 text-lg text-muted-foreground hover:text-foreground"
+						class="py-2 text-[22px] leading-snug text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
 					>
 						GitHub
 					</a>
-					<div class="flex items-center gap-1.5">
+					<div class="-ml-2 flex items-center gap-2">
 						<button
 							type="button"
 							aria-label={resolvedDark ? 'Switch to light mode' : 'Switch to dark mode'}
 							onclick={toggleTheme}
-							class="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-sidebar-border text-muted-foreground hover:text-foreground"
+							class="inline-flex h-9 min-w-9 items-center justify-center px-1 text-muted-foreground transition-colors hover:text-foreground"
 						>
 							{#if resolvedDark}
 								<SunIcon class="h-4 w-4" aria-hidden="true" />
@@ -185,7 +217,7 @@
 							type="button"
 							aria-label="Radius {radiusLabel}, change corner radius"
 							onclick={cycleRadius}
-							class="inline-flex h-9 items-center justify-center rounded-sm border border-sidebar-border px-3 font-mono text-xs text-muted-foreground hover:text-foreground"
+							class="inline-flex h-9 min-w-9 items-center justify-center px-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
 						>
 							Radius {radiusLabel}
 						</button>
