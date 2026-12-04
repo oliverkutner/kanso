@@ -1,6 +1,7 @@
 <script lang="ts">
 	import layoutCss from '../../layout.css?raw';
 	import CodeBlock from '#lib/docs/CodeBlock.svelte';
+	import RadiusPicker from '#lib/docs/RadiusPicker.svelte';
 	import DocsPageActions from '#lib/docs/DocsPageActions.svelte';
 	import DocsToc from '#lib/docs/DocsToc.svelte';
 
@@ -139,6 +140,10 @@ ${cssVariablesSnippet}
 				<code>--radius-sm</code>, <code>-md</code> and <code>-lg</code> steps are computed once, on the
 				root.
 			</p>
+			<p class="text-sm leading-relaxed text-muted-foreground">
+				Try it: this sets the attribute on this site, and every component restyles at once.
+			</p>
+			<RadiusPicker class="max-w-xs" />
 			<CodeBlock title="src/app.html" code={radiusSnippet} />
 		</section>
 

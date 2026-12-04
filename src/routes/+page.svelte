@@ -2,8 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { COMPONENTS } from '#lib/docs/registry.js';
 	import ComparisonSection from '#lib/docs/ComparisonSection.svelte';
-	import { radiusPreference, type RadiusMode } from '#lib/preferences.js';
-	import { usePreference } from '@ui-sdk/svelte/preferences';
+	import RadiusPicker from '#lib/docs/RadiusPicker.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -16,13 +15,6 @@
 	import * as Table from '#lib/components/ui/table/index.js';
 	import * as Toast from '#lib/components/ui/toast/index.js';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
-
-	const radius = usePreference(radiusPreference);
-	const radiusModes: { value: RadiusMode; label: string }[] = [
-		{ value: 'none', label: '0px' },
-		{ value: 'sm', label: '4px' },
-		{ value: 'md', label: '8px' }
-	];
 </script>
 
 <div class="mx-auto flex max-w-6xl flex-col gap-16 px-4 py-12 sm:gap-20 sm:px-8 sm:py-20">
@@ -143,19 +135,7 @@
 			</Card.Header>
 			<Card.Content>
 				<div class="flex flex-col gap-5">
-					<div role="group" aria-label="Corner radius" class="flex gap-2">
-						{#each radiusModes as mode (mode.value)}
-							<Button
-								data-variant={radius.current.value === mode.value ? 'default' : 'outline'}
-								data-size="sm"
-								aria-pressed={radius.current.value === mode.value}
-								onclick={(event) => radiusPreference.set(mode.value, { reason: 'press', event })}
-								class="flex-1 font-mono"
-							>
-								{mode.label}
-							</Button>
-						{/each}
-					</div>
+					<RadiusPicker />
 					<label class="inline-flex items-center justify-between text-sm">
 						<span>Email notifications</span>
 						<Switch.Root defaultChecked><Switch.Thumb /></Switch.Root>

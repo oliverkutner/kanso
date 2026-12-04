@@ -6,7 +6,8 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
-	import { radiusPreference, themePreference, type RadiusMode } from '#lib/preferences.js';
+	import { radiusPreference, themePreference } from '#lib/preferences.js';
+	import RadiusToggle from '#lib/docs/RadiusToggle.svelte';
 	import { Preferences, usePreference } from '@ui-sdk/svelte/preferences';
 	import { COMPONENTS } from '#lib/docs/registry.js';
 	import SearchDialog from '#lib/docs/SearchDialog.svelte';
@@ -22,7 +23,6 @@
 	let { children }: LayoutProps = $props();
 
 	const theme = usePreference(themePreference);
-	const radius = usePreference(radiusPreference);
 
 	afterNavigate(() => {
 		menuOpen = false;
@@ -56,12 +56,6 @@
 		{ label: 'AI & Agents', href: '/docs/agents' }
 	] as const;
 
-	const radiusModes: { value: RadiusMode; label: string }[] = [
-		{ value: 'none', label: '0px' },
-		{ value: 'sm', label: '4px' },
-		{ value: 'md', label: '8px' }
-	];
-
 	const prefersDark = new MediaQuery('prefers-color-scheme: dark');
 
 	const resolvedDark = $derived(
@@ -71,16 +65,6 @@
 	function toggleTheme(event: MouseEvent) {
 		const next = resolvedDark ? 'light' : 'dark';
 		themePreference.set(next, { reason: 'press', event });
-	}
-
-	const radiusLabel = $derived(
-		radiusModes.find((r) => r.value === radius.current.value)?.label ?? '0px'
-	);
-
-	function cycleRadius(event: MouseEvent) {
-		const index = radiusModes.findIndex((r) => r.value === radius.current.value);
-		const next = radiusModes[(index + 1) % radiusModes.length];
-		radiusPreference.set(next.value, { reason: 'press', event });
 	}
 </script>
 
@@ -213,14 +197,7 @@
 								<MoonIcon class="h-4 w-4" aria-hidden="true" />
 							{/if}
 						</button>
-						<button
-							type="button"
-							aria-label="Radius {radiusLabel}, change corner radius"
-							onclick={cycleRadius}
-							class="inline-flex h-9 min-w-9 items-center justify-center px-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-						>
-							Radius {radiusLabel}
-						</button>
+						<RadiusToggle size="md" />
 					</div>
 				</div>
 			</Dialog.Content>
@@ -263,14 +240,7 @@
 								<MoonIcon class="h-3.5 w-3.5" aria-hidden="true" />
 							{/if}
 						</button>
-						<button
-							type="button"
-							aria-label="Cycle corner radius, now {radiusLabel}"
-							onclick={cycleRadius}
-							class="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-sidebar-border font-mono text-[10px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-						>
-							{radiusLabel}
-						</button>
+						<RadiusToggle bordered side="right" />
 					</div>
 				</div>
 			{:else}
@@ -412,14 +382,7 @@
 									<MoonIcon class="h-3.5 w-3.5" aria-hidden="true" />
 								{/if}
 							</button>
-							<button
-								type="button"
-								aria-label="Radius {radiusLabel}, change corner radius"
-								onclick={cycleRadius}
-								class="inline-flex h-7 items-center justify-center rounded-sm border border-sidebar-border px-2 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-							>
-								Radius {radiusLabel}
-							</button>
+							<RadiusToggle bordered />
 						</div>
 					</div>
 				</div>
