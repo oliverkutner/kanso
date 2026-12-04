@@ -1,11 +1,6 @@
 import '../input/input.css';
 
-export {
-	Textarea,
-	Textarea as Root,
-	createInputController,
-	createInputController as createController
-} from '@ui-sdk/svelte/textarea';
+export { Textarea, createInputController } from '@ui-sdk/svelte/textarea';
 export type {
 	TextareaOptions,
 	TextareaPrimitive,

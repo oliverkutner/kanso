@@ -405,7 +405,7 @@
 		</div>
 		<div class="flex items-center gap-1.5">
 			<Toast.Action data-variant="default" />
-			<Toast.Close aria-label="Dismiss notification">
+			<Toast.Close data-variant="outline" aria-label="Dismiss notification">
 				<XIcon class="h-3.5 w-3.5" aria-hidden="true" />
 			</Toast.Close>
 		</div>

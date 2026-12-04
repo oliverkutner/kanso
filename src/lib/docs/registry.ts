@@ -1,3 +1,5 @@
+import { SLOT_CONTRACT } from '#lib/components/ui/contract.js';
+
 export interface ComponentDoc {
 	slug: string;
 	name: string;
@@ -79,7 +81,8 @@ export const COMPONENTS: ComponentDoc[] = [
 		uiSdkEntry: '@ui-sdk/svelte/alert-dialog',
 		isNew: true,
 		files: ['alert-dialog/index.ts', 'dialog/dialog.css'],
-		variants: ['default', 'destructive', 'ghost'],
+		variants: [...SLOT_CONTRACT['dialog-trigger'].variants],
+		sizes: [...SLOT_CONTRACT['dialog-trigger'].sizes],
 		usage: `<script lang="ts">
   import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
 </script>
@@ -91,7 +94,7 @@ export const COMPONENTS: ComponentDoc[] = [
     <AlertDialog.Title>Delete workspace permanently?</AlertDialog.Title>
     <AlertDialog.Description>This action cannot be undone.</AlertDialog.Description>
     <div class="flex justify-end gap-2">
-      <AlertDialog.Close>Cancel</AlertDialog.Close>
+      <AlertDialog.Close data-variant="outline">Cancel</AlertDialog.Close>
       <AlertDialog.Close
         value="confirm"
         data-variant="destructive"
@@ -239,7 +242,8 @@ export const COMPONENTS: ComponentDoc[] = [
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/dialog',
 		files: ['dialog/dialog.css', 'dialog/index.ts'],
-		variants: ['default', 'destructive', 'ghost'],
+		variants: [...SLOT_CONTRACT['dialog-trigger'].variants],
+		sizes: [...SLOT_CONTRACT['dialog-trigger'].sizes],
 		usage: `<script lang="ts">
   import * as Dialog from '#lib/components/ui/dialog/index.js';
 </script>
@@ -332,12 +336,12 @@ export const COMPONENTS: ComponentDoc[] = [
 		files: ['field/field.css', 'field/index.ts'],
 		usage: `<script lang="ts">
   import * as Field from '#lib/components/ui/field/index.js';
-  import { Input } from '#lib/components/ui/input/index.js';
+  import * as Input from '#lib/components/ui/input/index.js';
 </script>
 
 <Field.Root name="email">
   <Field.Label>Email</Field.Label>
-  <Input type="email" required placeholder="ada@kanso.dev" />
+  <Input.Root type="email" required placeholder="ada@kanso.dev" />
   <Field.Description>Used only for security alerts.</Field.Description>
   <Field.Error />
 </Field.Root>`,
@@ -392,7 +396,7 @@ export const COMPONENTS: ComponentDoc[] = [
 </script>
 
 <Popover.Root>
-  <Popover.Trigger>Dimensions</Popover.Trigger>
+  <Popover.Trigger data-variant="outline">Dimensions</Popover.Trigger>
   <Popover.Content>
     <Popover.Title>Layout tokens</Popover.Title>
     <Popover.Description>Adjust canvas spacing and borders.</Popover.Description>

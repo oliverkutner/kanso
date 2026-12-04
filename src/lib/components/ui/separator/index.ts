@@ -1,6 +1,6 @@
 import './separator.css';
 
-export { Separator, Separator as Root } from '@ui-sdk/svelte/separator';
+export { Separator } from '@ui-sdk/svelte/separator';
 export type {
 	SeparatorOptions,
 	SeparatorOrientation,

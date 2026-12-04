@@ -40,8 +40,13 @@ export interface RegistryItemPayload {
 	files: RegistryFile[];
 }
 
+/* Keep in sync with the other copy (bin/kanso.mjs ↔ src/lib/docs/registry-payload.ts). */
 const REGISTRY_DEPS: Record<string, string[]> = {
 	'alert-dialog': ['dialog'],
+	/* Their triggers and close buttons are styled by the shared recipe in button.css. */
+	dialog: ['button'],
+	popover: ['button'],
+	toast: ['button'],
 	textarea: ['input']
 };
 

@@ -81,6 +81,10 @@ describe('Kanso registry & AI distribution layer', () => {
 			assert.match(addOut, /alert-dialog\/index\.ts/);
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/alert-dialog/index.ts')));
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/dialog/dialog.css')));
+			assert.ok(
+				existsSync(join(tempDir, 'src/lib/components/ui/button/button.css')),
+				'alert-dialog → dialog → button: the shared button recipe must be installed'
+			);
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/textarea/index.ts')));
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/input/input.css')));
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/badge/badge.svelte')));

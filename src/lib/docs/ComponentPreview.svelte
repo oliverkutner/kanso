@@ -93,7 +93,7 @@
 				</AlertDialog.Description>
 			</div>
 			<div class="flex justify-end gap-2">
-				<AlertDialog.Close>Cancel</AlertDialog.Close>
+				<AlertDialog.Close data-variant="outline">Cancel</AlertDialog.Close>
 				<AlertDialog.Close
 					value="confirm"
 					data-variant="destructive"
@@ -275,7 +275,7 @@
 	</div>
 {:else if slug === 'popover'}
 	<Popover.Root>
-		<Popover.Trigger>Inspect tokens</Popover.Trigger>
+		<Popover.Trigger data-variant="outline">Inspect tokens</Popover.Trigger>
 		<Popover.Content>
 			<Popover.Title>Design Dials</Popover.Title>
 			<Popover.Description>

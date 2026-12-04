@@ -6,8 +6,13 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UI_ROOT = join(ROOT, 'src', 'lib', 'components', 'ui');
 
+/* Keep in sync with the other copy (bin/kanso.mjs ↔ src/lib/docs/registry-payload.ts). */
 const REGISTRY_DEPS = {
 	'alert-dialog': ['dialog'],
+	/* Their triggers and close buttons are styled by the shared recipe in button.css. */
+	dialog: ['button'],
+	popover: ['button'],
+	toast: ['button'],
 	textarea: ['input']
 };
 

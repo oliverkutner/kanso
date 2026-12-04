@@ -3,7 +3,7 @@ import { SelectTrigger as UiSelectTrigger } from '@ui-sdk/svelte/select';
 import type { Styled } from '#lib/utils.js';
 import type { SizeOf, VariantOf } from '../contract.js';
 
-export const SelectTrigger = UiSelectTrigger as Styled<
+const SelectTrigger = UiSelectTrigger as Styled<
 	typeof UiSelectTrigger,
 	VariantOf<'select-trigger'>,
 	SizeOf<'select-trigger'>
@@ -11,51 +11,28 @@ export const SelectTrigger = UiSelectTrigger as Styled<
 export { SelectTrigger as Trigger };
 
 export {
-	Select,
 	Select as Root,
-	SelectArrow,
 	SelectArrow as Arrow,
-	SelectClear,
 	SelectClear as Clear,
-	SelectContent,
 	SelectContent as Content,
-	SelectEmpty,
 	SelectEmpty as Empty,
-	SelectGroup,
 	SelectGroup as Group,
-	SelectGroupLabel,
 	SelectGroupLabel as GroupLabel,
-	SelectInput,
 	SelectInput as Input,
-	SelectItem,
 	SelectItem as Item,
-	SelectItemIcon,
 	SelectItemIcon as ItemIcon,
-	SelectItemIndicator,
 	SelectItemIndicator as ItemIndicator,
-	SelectItemText,
 	SelectItemText as ItemText,
-	SelectItems,
 	SelectItems as Items,
-	SelectLabel,
 	SelectLabel as Label,
-	SelectList,
 	SelectList as List,
-	SelectScrollDownArrow,
 	SelectScrollDownArrow as ScrollDownArrow,
-	SelectScrollUpArrow,
 	SelectScrollUpArrow as ScrollUpArrow,
-	SelectSelectAll,
 	SelectSelectAll as SelectAll,
-	SelectSeparator,
 	SelectSeparator as Separator,
-	SelectStatus,
 	SelectStatus as Status,
-	SelectValue,
 	SelectValue as Value,
-	SelectValueIcon,
 	SelectValueIcon as ValueIcon,
-	createSelectController,
 	createSelectController as createController
 } from '@ui-sdk/svelte/select';
 export type {

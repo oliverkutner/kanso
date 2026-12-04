@@ -3,42 +3,33 @@
  * `data-slot` accepts. Types, the dev guard, and the registry test all read it,
  * so a value added to CSS but not here fails the test suite.
  */
+/* Every button-like part shares Button's recipe (button/button.css), so it shares its values too. */
+const BUTTON = {
+	variants: ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'],
+	sizes: ['default', 'sm', 'lg', 'icon', 'icon-sm', 'icon-lg']
+} as const;
+
 export const SLOT_CONTRACT = {
-	button: {
-		variants: ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'],
-		sizes: ['default', 'sm', 'lg', 'icon', 'icon-sm', 'icon-lg']
-	},
+	button: BUTTON,
 	badge: { variants: ['default', 'secondary', 'destructive', 'outline', 'ghost'], sizes: [] },
 	alert: { variants: ['default', 'destructive'], sizes: [] },
 	avatar: { variants: [], sizes: ['default', 'sm', 'lg'] },
 	card: { variants: [], sizes: ['default', 'sm'] },
-	'dialog-trigger': {
-		variants: ['default', 'destructive', 'ghost'],
-		sizes: ['default', 'sm', 'icon']
-	},
-	'dialog-close': {
-		variants: ['default', 'destructive', 'ghost'],
-		sizes: ['default', 'sm', 'icon']
-	},
-	'alert-dialog-trigger': {
-		variants: ['default', 'destructive', 'ghost'],
-		sizes: ['default', 'sm', 'icon']
-	},
-	'alert-dialog-close': {
-		variants: ['default', 'destructive', 'ghost'],
-		sizes: ['default', 'sm', 'icon']
-	},
+	'dialog-trigger': BUTTON,
+	'dialog-close': BUTTON,
+	'alert-dialog-trigger': BUTTON,
+	'alert-dialog-close': BUTTON,
 	'menu-item': { variants: ['default', 'destructive'], sizes: [] },
 	'menu-checkbox-item': { variants: ['default', 'destructive'], sizes: [] },
 	'menu-radio-item': { variants: ['default', 'destructive'], sizes: [] },
 	input: { variants: [], sizes: ['default', 'sm', 'lg'] },
-	'popover-trigger': { variants: ['default'], sizes: [] },
-	'popover-close': { variants: ['default'], sizes: [] },
+	'popover-trigger': BUTTON,
+	'popover-close': BUTTON,
 	'select-trigger': { variants: [], sizes: ['default', 'sm', 'lg'] },
 	spinner: { variants: [], sizes: ['default', 'sm', 'lg'] },
 	'tabs-list': { variants: ['default', 'underline'], sizes: [] },
-	'toast-action': { variants: ['default'], sizes: [] },
-	'toast-close': { variants: ['default'], sizes: [] },
+	'toast-action': BUTTON,
+	'toast-close': BUTTON,
 	toggle: { variants: ['default', 'outline'], sizes: ['default', 'sm', 'lg'] }
 } as const satisfies Record<string, { variants: readonly string[]; sizes: readonly string[] }>;
 

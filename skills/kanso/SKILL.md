@@ -13,6 +13,7 @@ Kanso is a CSS-first, zero-radius monochrome UI kit for Svelte 5, SvelteKit 3, a
 2. **One modifier contract everywhere** — use `data-variant` and `data-size` on **every** component (both interactive and presentational). Never pass `variant=` or `size=` Svelte props. `"default"` is the default and may be omitted.
 3. **Zero style-merge runtime** — override styles directly with Tailwind v4 utilities in `class="..."`. Never import or write `cn()`, `clsx`, `tailwind-merge`, or `tailwind-variants`. Component CSS lives in `@layer components`, so `@layer utilities` wins natively.
 4. **Zero-wrapper `@ui-sdk/svelte` primitives** — import from `#lib/components/ui/<name>/index.js` (this imports the colocated CSS for automatic Vite tree-shaking and re-exports `@ui-sdk/svelte/*` untouched). Use `bind:value`, `bind:open`, `bind:checked`, and `{#snippet render({ props })}` directly.
+   - **One name per part.** Single components are named imports: `Button`, `Badge`, `Kbd`, `Spinner`, `Skeleton`, `Separator`, `Textarea`. Everything else is a namespace: `import * as Select from '…/select/index.js'`, then `Select.Root`, `Select.Trigger`. There is no `SelectTrigger` and no `Button.Root`.
 5. **AI-agent readiness** — every interactive primitive is discoverable via `createAgent()` from `@ui-sdk/svelte/agent` and WebMCP:
    - Give every control a clear label (`Field.Label`, visible text, or `aria-label`).
    - Add `data-agent-confirm="Reason..."` on destructive actions (`AlertDialog.Close`, delete buttons).
@@ -34,7 +35,8 @@ Kanso is a CSS-first, zero-radius monochrome UI kit for Svelte 5, SvelteKit 3, a
 - **Badge**: `data-variant`: `default | secondary | destructive | outline | ghost`
 - **Alert**: `Alert.Root`, `Alert.Title`, `Alert.Description`; `data-variant`: `default | destructive`
 - **Card**: `Card.Root`, `Card.Header`, `Card.Title`, `Card.Description`, `Card.Content`, `Card.Footer`; `data-size`: `default | sm`
-- **Dialog / AlertDialog**: `Root`, `Trigger`, `Backdrop`, `Content`, `Title`, `Description`, `Close`; `Trigger`/`Close` `data-variant`: `default | destructive | ghost`
+- **Dialog / AlertDialog**: `Root`, `Trigger`, `Backdrop`, `Content`, `Title`, `Description`, `Close`
+- **Button-like parts** — `Dialog.Trigger`/`Close`, `AlertDialog.Trigger`/`Close`, `Popover.Trigger`/`Close`, `Toast.Action`/`Close` — take exactly `Button`'s `data-variant` and `data-size`. With no `data-variant` they are the filled default, like `<Button>`; write `data-variant="outline"` for a secondary action such as Cancel.
 - **DropdownMenu**: `Root`, `Trigger`, `Content`, `Group`, `GroupLabel`, `Item`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`
 - **Select**: `Root` (`items`), `Trigger`, `Value`, `Content`, `Item`, `ItemIndicator`, `Group`, `GroupLabel`, `Separator`; `Trigger` `data-size`: `default | sm | lg`
 - **Tabs**: `Root`, `List` (`data-variant="underline"`), `Tab`, `Indicator`, `Panel`
@@ -45,7 +47,7 @@ Kanso is a CSS-first, zero-radius monochrome UI kit for Svelte 5, SvelteKit 3, a
 
 ## Validated Forms (`@formisch/svelte` + `valibot`)
 
-Use `#lib/form.js` (`fieldProps`, `textControlProps`, `selectControlProps`) to bridge Formisch fields to Kanso's `Field.Root`, `Input`, `Textarea`, and `Select.Root` with zero boilerplate.
+Use `#lib/form.js` (`fieldProps`, `textControlProps`, `selectControlProps`) to bridge Formisch fields to Kanso's `Field.Root`, `Input.Root`, `Textarea`, and `Select.Root` with zero boilerplate.
 
 ## Machine-Readable Endpoints
 

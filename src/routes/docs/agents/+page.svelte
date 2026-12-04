@@ -11,7 +11,7 @@
 
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
-	import { Input } from '#lib/components/ui/input/index.js';
+	import * as Input from '#lib/components/ui/input/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
 	import * as Toast from '#lib/components/ui/toast/index.js';
 
@@ -158,7 +158,7 @@ ${agentFiles.map((f) => `- [${f.name}](${f.href}): ${f.text}`).join('\n')}`;
 								{#snippet children(field)}
 									<Field.Root {...fieldProps(field)}>
 										<Field.Label>Project name</Field.Label>
-										<Input placeholder="kanso-app" {...textControlProps(field)} />
+										<Input.Root placeholder="kanso-app" {...textControlProps(field)} />
 										{#if field.errors}
 											<Field.Error match>{field.errors[0]}</Field.Error>
 										{/if}
@@ -170,7 +170,7 @@ ${agentFiles.map((f) => `- [${f.name}](${f.href}): ${f.text}`).join('\n')}`;
 								{#snippet children(field)}
 									<Field.Root {...fieldProps(field)}>
 										<Field.Label>Owner email</Field.Label>
-										<Input
+										<Input.Root
 											type="email"
 											placeholder="owner@kanso.dev"
 											{...textControlProps(field)}

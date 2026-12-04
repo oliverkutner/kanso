@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { COMPONENTS, DOC_SECTIONS } from '#lib/docs/registry.js';
 	import * as Dialog from '#lib/components/ui/dialog/index.js';
-	import { Input } from '#lib/components/ui/input/index.js';
+	import * as Input from '#lib/components/ui/input/index.js';
 	import { Kbd } from '#lib/components/ui/kbd/index.js';
 	import SearchIcon from '@lucide/svelte/icons/search';
 
@@ -47,6 +47,7 @@
 >
 	{#if compact}
 		<Dialog.Trigger
+			data-variant="outline"
 			shortcut="mod+k"
 			aria-label="Search documentation (⌘K)"
 			class={[
@@ -58,6 +59,7 @@
 		</Dialog.Trigger>
 	{:else}
 		<Dialog.Trigger
+			data-variant="outline"
 			shortcut="mod+k"
 			class="h-8 w-44 justify-between border-transparent bg-secondary/80 px-2.5 text-xs font-normal text-muted-foreground hover:bg-secondary hover:text-foreground sm:w-56"
 		>
@@ -73,7 +75,7 @@
 	<Dialog.Backdrop />
 	<Dialog.Content class="w-[min(calc(100vw-2rem),32rem)] gap-3 p-4">
 		<Dialog.Title class="sr-only">Search documentation</Dialog.Title>
-		<Input
+		<Input.Root
 			bind:value={query}
 			aria-label="Search documentation"
 			placeholder="Type a component or guide..."

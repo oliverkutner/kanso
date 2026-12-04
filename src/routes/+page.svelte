@@ -9,7 +9,7 @@
 	import * as Dialog from '#lib/components/ui/dialog/index.js';
 	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
-	import { Input } from '#lib/components/ui/input/index.js';
+	import * as Input from '#lib/components/ui/input/index.js';
 	import * as Switch from '#lib/components/ui/switch/index.js';
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
 	import * as Table from '#lib/components/ui/table/index.js';
@@ -69,7 +69,7 @@
 				</div>
 				<div class="flex flex-wrap gap-2 pt-2">
 					<Dialog.Root>
-						<Dialog.Trigger data-size="sm">Dialog</Dialog.Trigger>
+						<Dialog.Trigger data-variant="outline" data-size="sm">Dialog</Dialog.Trigger>
 						<Dialog.Backdrop />
 						<Dialog.Content>
 							<div class="flex flex-col gap-1.5">
@@ -80,7 +80,7 @@
 							</div>
 							<Field.Root>
 								<Field.Label>Contract URL</Field.Label>
-								<Input defaultValue="/llms.txt" readonly />
+								<Input.Root defaultValue="/llms.txt" readonly />
 							</Field.Root>
 							<div class="flex justify-end gap-2">
 								<Dialog.Close data-variant="default">Done</Dialog.Close>
@@ -102,7 +102,7 @@
 								</AlertDialog.Description>
 							</div>
 							<div class="flex justify-end gap-2">
-								<AlertDialog.Close>Cancel</AlertDialog.Close>
+								<AlertDialog.Close data-variant="outline">Cancel</AlertDialog.Close>
 								<AlertDialog.Close
 									value="confirm"
 									data-variant="destructive"

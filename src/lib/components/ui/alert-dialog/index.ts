@@ -6,13 +6,13 @@ import {
 import type { Styled } from '#lib/utils.js';
 import type { SizeOf, VariantOf } from '../contract.js';
 
-export const AlertDialogTrigger = UiAlertDialogTrigger as Styled<
+const AlertDialogTrigger = UiAlertDialogTrigger as Styled<
 	typeof UiAlertDialogTrigger,
 	VariantOf<'alert-dialog-trigger'>,
 	SizeOf<'alert-dialog-trigger'>
 >;
 export { AlertDialogTrigger as Trigger };
-export const AlertDialogClose = UiAlertDialogClose as Styled<
+const AlertDialogClose = UiAlertDialogClose as Styled<
 	typeof UiAlertDialogClose,
 	VariantOf<'alert-dialog-close'>,
 	SizeOf<'alert-dialog-close'>
@@ -20,20 +20,13 @@ export const AlertDialogClose = UiAlertDialogClose as Styled<
 export { AlertDialogClose as Close };
 
 export {
-	AlertDialog,
 	AlertDialog as Root,
-	AlertDialogBackdrop,
 	AlertDialogBackdrop as Backdrop,
-	AlertDialogContent,
 	AlertDialogContent as Content,
-	AlertDialogTitle,
 	AlertDialogTitle as Title,
-	AlertDialogDescription,
 	AlertDialogDescription as Description,
-	AlertDialogShortcut,
 	AlertDialogShortcut as Shortcut,
 	confirm,
-	createAlertDialogController,
 	createAlertDialogController as createController,
 	createConfirm
 } from '@ui-sdk/svelte/alert-dialog';
