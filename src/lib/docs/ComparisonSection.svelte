@@ -5,52 +5,46 @@
 
 	const rows = [
 		{
-			dimension: 'CSS Merge Runtime',
-			kanso: '0 B (native @layer components)',
-			shadcn: 'tailwind-merge + clsx + tailwind-variants',
-			daisy: '0 B (Tailwind plugin)'
+			dimension: 'Style API',
+			kanso: 'data-variant / data-size, typed per component',
+			shadcn: 'variant / size props (tailwind-variants)',
+			daisy: 'Modifier classes (btn-outline)'
 		},
 		{
-			dimension: 'Interactive Behavior',
-			kanso: '55+ @ui-sdk/svelte primitives, zero wrappers',
-			shadcn: 'Bits UI + 150+ wrapper .svelte files',
-			daisy: 'CSS only (no ARIA keyboard/focus state)'
+			dimension: 'Class merging at runtime',
+			kanso: 'None. CSS cascade layers',
+			shadcn: 'cn(): tailwind-merge + clsx',
+			daisy: 'None'
 		},
 		{
-			dimension: 'Top-Layer Popups',
-			kanso: 'Native browser top layer, zero portals',
-			shadcn: 'Portal wrappers + z-index management',
-			daisy: 'Manual z-index / checkbox hacks'
+			dimension: 'Keyboard, focus, ARIA',
+			kanso: '@ui-sdk/svelte primitives',
+			shadcn: 'Bits UI primitives',
+			daisy: 'CSS only. You add behavior'
 		},
 		{
-			dimension: 'Runtime AI Agents',
-			kanso: 'Built-in createAgent(), WebMCP, data-agent-confirm',
+			dimension: 'Popups',
+			kanso: 'Browser top layer, no portals',
+			shadcn: 'Portals',
+			daisy: 'Native <dialog>, CSS dropdowns'
+		},
+		{
+			dimension: 'Runtime AI agents',
+			kanso: 'createAgent(), WebMCP, data-agent-confirm',
 			shadcn: 'Not built in',
 			daisy: 'Not built in'
 		},
 		{
-			dimension: 'Coding AI Token Cost',
-			kanso: 'Low (data-variant/size + /llms.txt)',
-			shadcn: 'High (repeated multi-line utility strings)',
-			daisy: 'Low (semantic classes)'
+			dimension: 'Who owns the code',
+			kanso: 'You: files copied into your repo',
+			shadcn: 'You: files copied into your repo',
+			daisy: 'The plugin, via npm'
 		},
 		{
-			dimension: 'CSS Tree-Shaking',
-			kanso: 'Per-component colocated CSS (0 B unused)',
-			shadcn: 'Utility-scanned, wrapper code stays',
-			daisy: 'Plugin-level component bundles'
-		},
-		{
-			dimension: 'Tailwind Overrides',
-			kanso: 'Direct class="..." wins via CSS cascade',
-			shadcn: 'Requires cn() runtime merge',
-			daisy: 'Plugin cascade, occasional specificity clashes'
-		},
-		{
-			dimension: 'Svelte 5 / Kit 3',
-			kanso: 'Runes, Snippets, #lib, Formisch + Valibot, Preferences',
-			shadcn: 'Svelte 5 + Superforms / Formsnap',
-			daisy: 'Framework-agnostic HTML/CSS'
+			dimension: 'Maturity',
+			kanso: 'Early. Built on ui-sdk beta',
+			shadcn: 'Established',
+			daisy: 'Established'
 		}
 	];
 
@@ -60,41 +54,36 @@
   import { Button } from '#lib/components/ui/button/index.js';
 ${closeScript}
 
-<!-- Accessible, pending-aware, agent-operable, 0 B merge runtime -->
 <Button data-size="sm" class="uppercase">
   Deploy
 </Button>`;
 
-	const shadcnSnippet = `<!-- Needs button.svelte + tailwind-variants + tailwind-merge + clsx -->
-<Button
+	const shadcnSnippet = `<Button
   variant="default"
   size="sm"
   class="uppercase"
 >
   Deploy
-</Button>
-<!-- Plus ~45 lines of utility-string variant definitions in button.svelte -->`;
+</Button>`;
 
-	const daisySnippet = `<!-- Short markup, but plain HTML button: no async pending lock,
-     no focusableWhenDisabled, no agent bridge, no ARIA state primitives -->
-<button class="btn btn-primary btn-sm uppercase">
+	const daisySnippet = `<button class="btn btn-primary btn-sm uppercase">
   Deploy
 </button>`;
 </script>
 
 <section id="comparison" class="flex flex-col gap-6">
 	<div class="flex flex-col gap-1.5">
-		<h2 class="text-xl font-semibold tracking-tight">Kanso vs. shadcn-svelte vs. daisyUI</h2>
+		<h2 class="text-xl font-semibold tracking-tight">How Kanso compares</h2>
 		<p class="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-			The styling ergonomics of daisyUI, the local ownership of shadcn-svelte, and the top-layer
-			accessibility and runtime AI agent bridge of @ui-sdk/svelte — without wrapper or merge bloat.
+			Short markup like daisyUI, files you own like shadcn-svelte, and behavior from @ui-sdk/svelte.
+			The trade-off: Kanso is young and its foundation is still in beta.
 		</p>
 	</div>
 
 	<Table.Root>
 		<Table.Header>
 			<Table.Row>
-				<Table.Head>Capability</Table.Head>
+				<Table.Head><span class="sr-only">Feature</span></Table.Head>
 				<Table.Head>Kanso</Table.Head>
 				<Table.Head>shadcn-svelte</Table.Head>
 				<Table.Head>daisyUI</Table.Head>
@@ -113,7 +102,7 @@ ${closeScript}
 	</Table.Root>
 
 	<Tabs.Root defaultValue="kanso" class="w-full">
-		<Tabs.List aria-label="Code comparison" data-variant="underline">
+		<Tabs.List aria-label="The same button in each library" data-variant="underline">
 			<Tabs.Tab value="kanso">Kanso</Tabs.Tab>
 			<Tabs.Tab value="shadcn">shadcn-svelte</Tabs.Tab>
 			<Tabs.Tab value="daisy">daisyUI</Tabs.Tab>

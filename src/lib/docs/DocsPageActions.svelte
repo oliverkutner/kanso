@@ -31,7 +31,7 @@
 
 	let {
 		markdown,
-		copyMessage = 'Copied page as Markdown',
+		copyMessage = 'Page copied as Markdown',
 		usageCode,
 		prev,
 		next
@@ -45,7 +45,7 @@
 	async function copyUsage() {
 		if (!usageCode) return;
 		await navigator.clipboard.writeText(usageCode);
-		Toast.toast.success('Copied usage snippet');
+		Toast.toast.success('Usage example copied');
 	}
 </script>
 
@@ -58,7 +58,7 @@
 			class="h-8 gap-1.5 rounded-none border-0 px-2.5 text-xs font-medium"
 		>
 			<CopyIcon class="h-3.5 w-3.5" aria-hidden="true" />
-			<span>Copy Page</span>
+			<span>Copy page</span>
 		</Button>
 		<span class="h-4 w-px bg-border" aria-hidden="true"></span>
 		<DropdownMenu.Root>
@@ -69,9 +69,9 @@
 				<ChevronDownIcon class="h-3.5 w-3.5" aria-hidden="true" />
 			</DropdownMenu.Trigger>
 			<DropdownMenu.Content align="end" class="min-w-44">
-				<DropdownMenu.Item onSelect={copyPage}>Copy Markdown for AI</DropdownMenu.Item>
+				<DropdownMenu.Item onSelect={copyPage}>Copy as Markdown</DropdownMenu.Item>
 				{#if usageCode}
-					<DropdownMenu.Item onSelect={copyUsage}>Copy Usage Code</DropdownMenu.Item>
+					<DropdownMenu.Item onSelect={copyUsage}>Copy usage example</DropdownMenu.Item>
 				{/if}
 				<DropdownMenu.Item>
 					{#snippet render({ props })}

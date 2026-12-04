@@ -1,11 +1,13 @@
 <script lang="ts">
+	import layoutCss from '../../layout.css?raw';
 	import CodeBlock from '#lib/docs/CodeBlock.svelte';
 	import DocsPageActions from '#lib/docs/DocsPageActions.svelte';
 	import DocsToc from '#lib/docs/DocsToc.svelte';
 
 	const tocItems = [
 		{ id: 'convention', label: 'Convention' },
-		{ id: 'variables', label: 'List of variables' },
+		{ id: 'variables', label: 'All variables' },
+		{ id: 'radius', label: 'Corner radius' },
 		{ id: 'charts', label: 'Chart tokens' },
 		{ id: 'custom-colors', label: 'Adding new colors' }
 	];
@@ -38,43 +40,19 @@
 		{ name: '--chart-5', cls: 'bg-chart-5' }
 	];
 
-	const cssVariablesSnippet = `:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.967 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.95 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.505 0.213 27.5);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.895 0 0);
-  --input: oklch(0.6 0 0);
-  --ring: oklch(0.205 0 0);
-  --radius: 0px;
-}
+	/* Read from layout.css itself so the docs can't drift from the real tokens. */
+	function block(selector: string) {
+		const start = layoutCss.indexOf(selector);
+		return start === -1 ? '' : layoutCss.slice(start, layoutCss.indexOf('\n}', start) + 2);
+	}
 
-.dark,
-[data-theme='dark'] {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.175 0 0);
-  --popover: oklch(0.175 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.145 0 0);
-  --muted: oklch(0.225 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --border: oklch(0.285 0 0);
-  --input: oklch(0.52 0 0);
-  --ring: oklch(0.87 0 0);
-}`;
+	const cssVariablesSnippet = [block(':root {'), block(".dark,\n[data-theme='dark'] {")]
+		.filter(Boolean)
+		.join('\n\n')
+		.replaceAll('\t', '  ');
+
+	const radiusSnippet = `<!-- src/app.html -->
+<html data-radius="sm"> <!-- none = 0px (default), sm = 4px, md = 8px -->`;
 
 	const customColorSnippet = `:root {
   --warning: oklch(0.75 0.16 70);
@@ -87,7 +65,7 @@
 }`;
 	const pageMarkdown = `# Theming — Kanso UI
 
-Using CSS variables and OKLCH tokens in src/routes/layout.css, aligned with shadcn-svelte and Tailwind CSS v4.
+Every color, the radius and the fonts are CSS variables in src/routes/layout.css. Names follow shadcn-svelte, so its themes port over.
 
 \`\`\`css
 ${cssVariablesSnippet}
@@ -101,7 +79,7 @@ ${cssVariablesSnippet}
 <div class="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_200px]">
 	<article class="mx-auto flex w-full max-w-[42rem] min-w-0 flex-col gap-10">
 		<header class="flex flex-col gap-3">
-			<div class="flex items-center justify-between gap-4">
+			<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
 				<h1 class="text-3xl font-semibold tracking-tight">Theming</h1>
 				<DocsPageActions
 					markdown={pageMarkdown}
@@ -110,9 +88,8 @@ ${cssVariablesSnippet}
 				/>
 			</div>
 			<p class="text-[15px] leading-relaxed text-muted-foreground">
-				Using CSS variables and OKLCH tokens in <code class="font-mono text-foreground">
-					src/routes/layout.css
-				</code>, aligned with shadcn-svelte's convention and Tailwind CSS v4.
+				Every color, the radius and the fonts are CSS variables in
+				<code>src/routes/layout.css</code>. Names follow shadcn-svelte, so its themes port over.
 			</p>
 		</header>
 
@@ -122,8 +99,8 @@ ${cssVariablesSnippet}
 				We follow a <code class="font-mono text-foreground">background</code> and
 				<code class="font-mono text-foreground">foreground</code> pairing convention. The
 				<code class="font-mono text-foreground">background</code> token is used for the surface fill
-				and its paired <code class="font-mono text-foreground">-foreground</code> token guarantees WCAG
-				AA text contrast across both light and dark modes.
+				and its paired <code class="font-mono text-foreground">-foreground</code> token is the text color
+				that reads on it, in light and dark mode.
 			</p>
 			<div class="grid gap-3 pt-1 sm:grid-cols-2">
 				{#each tokens as token (token.name)}
@@ -142,7 +119,7 @@ ${cssVariablesSnippet}
 		</section>
 
 		<section id="variables" class="flex flex-col gap-3">
-			<h2 class="text-xl font-semibold tracking-tight">List of variables</h2>
+			<h2 class="text-xl font-semibold tracking-tight">All variables</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				All theme tokens live in <code class="font-mono text-foreground">
 					src/routes/layout.css
@@ -154,12 +131,24 @@ ${cssVariablesSnippet}
 			<CodeBlock title="src/routes/layout.css" code={cssVariablesSnippet} />
 		</section>
 
-		<section id="charts" class="flex flex-col gap-3">
-			<h2 class="text-xl font-semibold tracking-tight">Chart tokens (LayerChart)</h2>
+		<section id="radius" class="flex flex-col gap-3">
+			<h2 class="text-xl font-semibold tracking-tight">Corner radius</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
-				Monochrome series variables <code class="font-mono text-foreground">--chart-1</code> through
-				<code class="font-mono text-foreground">--chart-5</code> are mapped into Tailwind utilities for
-				LayerChart visualizations.
+				Components are square by default. Set <code>data-radius</code> on the
+				<code>&lt;html&gt;</code> element to round all of them. It only works there: the
+				<code>--radius-sm</code>, <code>-md</code> and <code>-lg</code> steps are computed once, on the
+				root.
+			</p>
+			<CodeBlock title="src/app.html" code={radiusSnippet} />
+		</section>
+
+		<section id="charts" class="flex flex-col gap-3">
+			<h2 class="text-xl font-semibold tracking-tight">Chart tokens</h2>
+			<p class="text-sm leading-relaxed text-muted-foreground">
+				Five gray steps, <code class="font-mono text-foreground">--chart-1</code> to
+				<code class="font-mono text-foreground">--chart-5</code>, for chart series. They're Tailwind
+				utilities too (<code class="font-mono text-foreground">bg-chart-1</code>), and the blocks
+				use them with LayerChart.
 			</p>
 			<div class="grid grid-cols-5 gap-2">
 				{#each chartTokens as chart (chart.name)}
@@ -174,9 +163,13 @@ ${cssVariablesSnippet}
 		<section id="custom-colors" class="flex flex-col gap-3">
 			<h2 class="text-xl font-semibold tracking-tight">Adding new colors</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
-				Declare a CSS variable on <code class="font-mono text-foreground">:root</code> and register
-				it in <code class="font-mono text-foreground">@theme inline</code> to expose it as a
-				Tailwind v4 utility (<code class="font-mono text-foreground">bg-warning</code>,
+				Kanso has no success or warning colors on purpose. If you need one, declare it on
+				<code class="font-mono text-foreground">:root</code> and register it in
+				<code class="font-mono text-foreground">@theme inline</code> to get Tailwind utilities (<code
+					class="font-mono text-foreground"
+				>
+					bg-warning
+				</code>,
 				<code class="font-mono text-foreground">text-warning-foreground</code>).
 			</p>
 			<CodeBlock title="src/routes/layout.css" code={customColorSnippet} />

@@ -35,7 +35,25 @@
 			copied = false;
 		}, 1500);
 	}
+
+	const inHeader = $derived(Boolean(title && bordered));
 </script>
+
+{#snippet copyButton(position: string)}
+	<Button
+		data-variant="ghost"
+		data-size="icon-sm"
+		aria-label="Copy code"
+		onclick={copy}
+		class={['h-7 w-7 text-muted-foreground hover:bg-background hover:text-foreground', position]}
+	>
+		{#if copied}
+			<CheckIcon class="h-3.5 w-3.5" aria-hidden="true" />
+		{:else}
+			<CopyIcon class="h-3.5 w-3.5" aria-hidden="true" />
+		{/if}
+	</Button>
+{/snippet}
 
 <div
 	class={[
@@ -46,29 +64,18 @@
 	{#if title && bordered}
 		<div class="flex items-center justify-between border-b border-border/80 bg-muted/50 px-4 py-2">
 			<span class="font-mono text-xs text-muted-foreground">{title}</span>
+			{@render copyButton('-my-1 -mr-2')}
 		</div>
 	{/if}
 
 	<div class="relative">
-		{#if !collapsible || expanded}
-			<Button
-				data-variant="ghost"
-				data-size="icon-sm"
-				aria-label="Copy code"
-				onclick={copy}
-				class="absolute top-3 right-3 z-10 h-7 w-7 text-muted-foreground hover:bg-background hover:text-foreground"
-			>
-				{#if copied}
-					<CheckIcon class="h-3.5 w-3.5" aria-hidden="true" />
-				{:else}
-					<CopyIcon class="h-3.5 w-3.5" aria-hidden="true" />
-				{/if}
-			</Button>
+		{#if !inHeader && (!collapsible || expanded)}
+			{@render copyButton('absolute top-2.5 right-2.5 z-10 bg-muted')}
 		{/if}
 
 		<div
 			class={[
-				'overflow-x-auto px-5 py-4 pr-14',
+				['overflow-x-auto px-5 py-4', !inHeader && 'pr-14'],
 				collapsible && !expanded && 'h-[112px] overflow-hidden'
 			]}
 		>
@@ -89,7 +96,7 @@
 					onclick={() => (expanded = true)}
 					class="h-8 bg-background px-3 text-xs font-medium shadow-xs"
 				>
-					View Code
+					View code
 				</Button>
 			</div>
 		{:else if collapsible && expanded}
@@ -100,7 +107,7 @@
 					onclick={() => (expanded = false)}
 					class="h-7 px-2.5 text-xs text-muted-foreground hover:text-foreground"
 				>
-					Hide Code
+					Hide code
 				</Button>
 			</div>
 		{/if}

@@ -2,6 +2,8 @@
 	import { resolve } from '$app/paths';
 	import { COMPONENTS } from '#lib/docs/registry.js';
 	import ComparisonSection from '#lib/docs/ComparisonSection.svelte';
+	import { radiusPreference, type RadiusMode } from '#lib/preferences.js';
+	import { usePreference } from '@ui-sdk/svelte/preferences';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -14,51 +16,57 @@
 	import * as Table from '#lib/components/ui/table/index.js';
 	import * as Toast from '#lib/components/ui/toast/index.js';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
+
+	const radius = usePreference(radiusPreference);
+	const radiusModes: { value: RadiusMode; label: string }[] = [
+		{ value: 'none', label: '0px' },
+		{ value: 'sm', label: '4px' },
+		{ value: 'md', label: '8px' }
+	];
 </script>
 
-<main class="mx-auto flex max-w-6xl flex-col gap-20 px-8 py-20">
+<div class="mx-auto flex max-w-6xl flex-col gap-16 px-4 py-12 sm:gap-20 sm:px-8 sm:py-20">
 	<section class="flex flex-col gap-6">
 		<div class="flex flex-wrap items-center gap-2">
-			<Badge data-variant="outline">Svelte 5 + SvelteKit 3</Badge>
-			<Badge data-variant="secondary">Tailwind v4</Badge>
-			<Badge data-variant="secondary">Zero tailwind-merge</Badge>
+			<Badge data-variant="outline">Svelte 5 · SvelteKit 3</Badge>
+			<Badge data-variant="secondary">Tailwind CSS v4</Badge>
+			<Badge data-variant="secondary">No tailwind-merge</Badge>
 		</div>
-		<h1 class="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-			The leanest, CSS-first, AI-ready UI library for Svelte.
+		<h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+			Svelte components your coding agent gets right the first time.
 		</h1>
-		<p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
-			Kanso pairs @ui-sdk/svelte's accessible, agent-ready primitives with daisyUI-simple @layer
-			components CSS and shadcn-svelte code ownership. Zero corner radius by default.
+		<p class="max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground">
+			Copy-in components built on @ui-sdk/svelte's accessible behavior and styled with plain CSS
+			layers. One typed API for every style choice, <code>data-variant</code> and
+			<code>data-size</code>, so a wrong guess fails the type check instead of shipping unstyled.
 		</p>
-		<div class="flex flex-wrap gap-3 pt-2">
-			<Button>
+		<div class="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+			<Button data-size="lg">
 				{#snippet render({ props })}
-					<a {...props} href={resolve('/docs')}>Read the Docs</a>
+					<a {...props} href={resolve('/docs/installation')}>Get started</a>
 				{/snippet}
 			</Button>
-			<Button data-variant="outline">
+			<Button data-variant="outline" data-size="lg">
 				{#snippet render({ props })}
-					<a {...props} href={resolve('/docs/components/[slug]', { slug: 'button' })}>
-						Explore {COMPONENTS.length} Components
-					</a>
+					<a {...props} href={resolve('/docs/components')}>Browse {COMPONENTS.length} components</a>
 				{/snippet}
 			</Button>
-			<Button data-variant="ghost">
+			<Button data-variant="ghost" data-size="lg">
 				{#snippet render({ props })}
 					<a {...props} href={resolve('/docs/agents')}>
-						<span>Try Agent Runner</span>
-						<ArrowRightIcon class="h-3.5 w-3.5" aria-hidden="true" />
+						<span>Watch an agent fill a form</span>
+						<ArrowRightIcon aria-hidden="true" />
 					</a>
 				{/snippet}
 			</Button>
 		</div>
 	</section>
 
-	<section class="grid gap-8 lg:grid-cols-3">
+	<section aria-label="Live examples" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
 		<Card.Root>
 			<Card.Header>
-				<Card.Title>Zero-Wrapper Actions</Card.Title>
-				<Card.Description>Direct @ui-sdk/svelte/button + data-variant styling.</Card.Description>
+				<Card.Title>Buttons and overlays</Card.Title>
+				<Card.Description>The same two attributes style every one of them.</Card.Description>
 			</Card.Header>
 			<Card.Content>
 				<div class="flex flex-wrap gap-2">
@@ -73,12 +81,14 @@
 						<Dialog.Backdrop />
 						<Dialog.Content>
 							<div class="flex flex-col gap-1.5">
-								<Dialog.Title>Top-Layer Dialog</Dialog.Title>
-								<Dialog.Description>Centered, fit-content height, zero portals.</Dialog.Description>
+								<Dialog.Title>Agent instructions</Dialog.Title>
+								<Dialog.Description>
+									Point your coding agent at this file before it writes any UI.
+								</Dialog.Description>
 							</div>
 							<Field.Root>
-								<Field.Label>Registry URL</Field.Label>
-								<Input defaultValue="https://kanso.dev/llms.txt" readonly />
+								<Field.Label>Contract URL</Field.Label>
+								<Input defaultValue="/llms.txt" readonly />
 							</Field.Root>
 							<div class="flex justify-end gap-2">
 								<Dialog.Close data-variant="default">Done</Dialog.Close>
@@ -88,14 +98,15 @@
 
 					<AlertDialog.Root>
 						<AlertDialog.Trigger data-variant="destructive" data-size="sm">
-							Confirm
+							Delete…
 						</AlertDialog.Trigger>
 						<AlertDialog.Backdrop />
 						<AlertDialog.Content>
 							<div class="flex flex-col gap-1.5">
-								<AlertDialog.Title>Delete workspace permanently?</AlertDialog.Title>
+								<AlertDialog.Title>Delete this workspace?</AlertDialog.Title>
 								<AlertDialog.Description>
-									Protected by data-agent-confirm so agents must ask first.
+									This can't be undone. An AI agent on this page has to ask you before it can press
+									Delete.
 								</AlertDialog.Description>
 							</div>
 							<div class="flex justify-end gap-2">
@@ -105,7 +116,7 @@
 									data-variant="destructive"
 									data-agent-confirm="Permanently deletes the workspace"
 								>
-									Delete forever
+									Delete workspace
 								</AlertDialog.Close>
 							</div>
 						</AlertDialog.Content>
@@ -115,8 +126,8 @@
 						data-variant="outline"
 						data-size="sm"
 						onclick={() =>
-							Toast.toast.success('Zero-bloat CSS', {
-								description: 'Only imported components ship CSS.'
+							Toast.toast.success('Changes saved', {
+								description: 'Only the components you import add CSS to your bundle.'
 							})}
 					>
 						Toast
@@ -127,38 +138,52 @@
 
 		<Card.Root>
 			<Card.Header>
-				<Card.Title>Preferences & Controls</Card.Title>
-				<Card.Description>
-					Flip 0px / 4px / 8px in the header to watch geometry adapt.
-				</Card.Description>
+				<Card.Title>Corner radius</Card.Title>
+				<Card.Description>Square by default. One token rounds the whole system.</Card.Description>
 			</Card.Header>
 			<Card.Content>
-				<div class="flex flex-col gap-4">
+				<div class="flex flex-col gap-5">
+					<div role="group" aria-label="Corner radius" class="flex gap-2">
+						{#each radiusModes as mode (mode.value)}
+							<Button
+								data-variant={radius.current.value === mode.value ? 'default' : 'outline'}
+								data-size="sm"
+								aria-pressed={radius.current.value === mode.value}
+								onclick={(event) => radiusPreference.set(mode.value, { reason: 'press', event })}
+								class="flex-1 font-mono"
+							>
+								{mode.label}
+							</Button>
+						{/each}
+					</div>
 					<label class="inline-flex items-center justify-between text-sm">
-						<span>Agent WebMCP Bridge</span>
+						<span>Email notifications</span>
 						<Switch.Root defaultChecked><Switch.Thumb /></Switch.Root>
 					</label>
 					<Tabs.Root defaultValue="css">
-						<Tabs.List aria-label="Architecture" data-variant="underline">
+						<Tabs.List aria-label="How it's styled" data-variant="underline">
 							<Tabs.Tab value="css">CSS</Tabs.Tab>
 							<Tabs.Tab value="svelte">Svelte 5</Tabs.Tab>
 							<Tabs.Indicator />
 						</Tabs.List>
 						<Tabs.Panel value="css" class="text-xs text-muted-foreground">
-							@layer components overridden cleanly by Tailwind utilities.
+							Component styles sit in <code>@layer components</code>, so a Tailwind class always
+							wins.
 						</Tabs.Panel>
 						<Tabs.Panel value="svelte" class="text-xs text-muted-foreground">
-							Runes, Snippets, #lib imports, and Formisch + Valibot.
+							Runes, snippets and <code>bind:</code> work as-is. No wrapper components.
 						</Tabs.Panel>
 					</Tabs.Root>
 				</div>
 			</Card.Content>
 		</Card.Root>
 
-		<Card.Root>
+		<Card.Root class="md:col-span-2 lg:col-span-1">
 			<Card.Header>
-				<Card.Title>Architecture Stack</Card.Title>
-				<Card.Description>Built for speed and low AI token cost.</Card.Description>
+				<Card.Title>What's inside</Card.Title>
+				<Card.Description>
+					Kanso adds styles and conventions. The rest is borrowed.
+				</Card.Description>
 			</Card.Header>
 			<Card.Content>
 				<Table.Root>
@@ -172,7 +197,7 @@
 						<Table.Row>
 							<Table.Cell class="font-medium">Styling</Table.Cell>
 							<Table.Cell class="font-mono text-xs text-muted-foreground">
-								Tailwind v4 CSS
+								Tailwind CSS v4
 							</Table.Cell>
 						</Table.Row>
 						<Table.Row>
@@ -184,7 +209,7 @@
 						<Table.Row>
 							<Table.Cell class="font-medium">Components</Table.Cell>
 							<Table.Cell class="font-mono text-xs text-muted-foreground">
-								{COMPONENTS.length} ready
+								{COMPONENTS.length}
 							</Table.Cell>
 						</Table.Row>
 					</Table.Body>
@@ -194,4 +219,4 @@
 	</section>
 
 	<ComparisonSection />
-</main>
+</div>
