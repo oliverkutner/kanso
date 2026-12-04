@@ -1,0 +1,180 @@
+@layer components {
+	[data-slot='button'] {
+		--btn-h: calc(var(--spacing-unit) * 9);
+		--btn-px: calc(var(--spacing-unit) * 3.5);
+		--btn-bg: var(--background);
+		--btn-bg-hover: var(--accent);
+		--btn-fg: var(--foreground);
+		--btn-border: var(--input);
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--spacing-unit) * 2);
+		height: var(--btn-h);
+		padding-inline: var(--btn-px);
+		border: var(--border-width) solid var(--btn-border);
+		border-radius: var(--radius-md);
+		background-color: var(--btn-bg);
+		color: var(--btn-fg);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1;
+		white-space: nowrap;
+		text-decoration: none;
+		cursor: pointer;
+		user-select: none;
+		touch-action: manipulation;
+		transition:
+			background-color 120ms ease,
+			border-color 120ms ease,
+			color 120ms ease,
+			opacity 120ms ease;
+
+		&:hover:not([data-disabled], [data-pending], :disabled) {
+			background-color: var(--btn-bg-hover);
+		}
+
+		&:active:not([data-disabled], [data-pending], :disabled) {
+			translate: 0 0.5px;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+
+		&:is([data-disabled], :disabled) {
+			opacity: 0.45;
+			cursor: not-allowed;
+		}
+
+		&[data-pending] {
+			opacity: 0.7;
+			cursor: wait;
+		}
+
+		&:not([data-pending]) [data-show='pending'],
+		&[data-pending] [data-show='idle'] {
+			display: none;
+		}
+
+		& svg {
+			width: 1rem;
+			height: 1rem;
+			flex-shrink: 0;
+		}
+	}
+
+	[data-slot='button']:is([data-variant='primary'], [data-variant='solid']) {
+		--btn-bg: var(--primary);
+		--btn-bg-hover: color-mix(in oklch, var(--primary) 86%, var(--background));
+		--btn-fg: var(--primary-foreground);
+		--btn-border: var(--primary);
+	}
+
+	[data-slot='button'][data-variant='secondary'] {
+		--btn-bg: var(--secondary);
+		--btn-bg-hover: var(--accent);
+		--btn-fg: var(--secondary-foreground);
+		--btn-border: var(--border);
+	}
+
+	[data-slot='button'][data-variant='outline'] {
+		--btn-bg: transparent;
+		--btn-bg-hover: var(--accent);
+		--btn-fg: var(--foreground);
+		--btn-border: var(--input);
+	}
+
+	[data-slot='button'][data-variant='ghost'] {
+		--btn-bg: transparent;
+		--btn-bg-hover: var(--accent);
+		--btn-fg: var(--foreground);
+		--btn-border: transparent;
+	}
+
+	[data-slot='button'][data-variant='soft'] {
+		--btn-bg: var(--muted);
+		--btn-bg-hover: var(--accent);
+		--btn-fg: var(--foreground);
+		--btn-border: transparent;
+	}
+
+	[data-slot='button'][data-variant='dash'] {
+		--btn-bg: transparent;
+		--btn-bg-hover: var(--accent);
+		--btn-fg: var(--foreground);
+		--btn-border: var(--input);
+		border-style: dashed;
+	}
+
+	[data-slot='button'][data-variant='destructive'] {
+		--btn-bg: var(--destructive);
+		--btn-bg-hover: color-mix(in oklch, var(--destructive) 86%, black);
+		--btn-fg: var(--destructive-foreground);
+		--btn-border: var(--destructive);
+	}
+
+	[data-slot='button'][data-variant='link'] {
+		--btn-bg: transparent;
+		--btn-bg-hover: transparent;
+		--btn-fg: var(--foreground);
+		--btn-border: transparent;
+		padding-inline: 0;
+		height: auto;
+		text-underline-offset: 0.25rem;
+
+		&:hover:not([data-disabled], :disabled) {
+			text-decoration: underline;
+		}
+	}
+
+	[data-slot='button'][data-size='xs'] {
+		--btn-h: calc(var(--spacing-unit) * 7);
+		--btn-px: calc(var(--spacing-unit) * 2.5);
+		font-size: 0.75rem;
+	}
+
+	[data-slot='button'][data-size='sm'] {
+		--btn-h: calc(var(--spacing-unit) * 8);
+		--btn-px: calc(var(--spacing-unit) * 3);
+		font-size: 0.8125rem;
+	}
+
+	[data-slot='button'][data-size='lg'] {
+		--btn-h: calc(var(--spacing-unit) * 10);
+		--btn-px: calc(var(--spacing-unit) * 5);
+		font-size: 0.9375rem;
+	}
+
+	[data-slot='button'][data-size='xl'] {
+		--btn-h: calc(var(--spacing-unit) * 11);
+		--btn-px: calc(var(--spacing-unit) * 6);
+		font-size: 1rem;
+	}
+
+	[data-slot='button'][data-size='icon'] {
+		--btn-px: 0px;
+		width: var(--btn-h);
+	}
+
+	[data-slot='button'][data-size='icon-sm'] {
+		--btn-h: calc(var(--spacing-unit) * 8);
+		--btn-px: 0px;
+		width: var(--btn-h);
+	}
+
+	[data-slot='button'][data-size='icon-lg'] {
+		--btn-h: calc(var(--spacing-unit) * 10);
+		--btn-px: 0px;
+		width: var(--btn-h);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='button'] {
+			transition: none;
+		}
+	}
+}

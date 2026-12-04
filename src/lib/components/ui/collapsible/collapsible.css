@@ -1,0 +1,55 @@
+@layer components {
+	[data-slot='collapsible'] {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 2);
+		width: 100%;
+	}
+
+	[data-slot='collapsible-trigger'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: calc(var(--spacing-unit) * 2);
+		height: calc(var(--spacing-unit) * 8);
+		padding-inline: calc(var(--spacing-unit) * 3);
+		border: var(--border-width) solid var(--input);
+		border-radius: var(--radius-md);
+		background-color: var(--background);
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 500;
+		cursor: pointer;
+
+		&:hover:not([data-disabled]) {
+			background-color: var(--accent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+
+		&:not(:has(> svg))::after {
+			content: '';
+			width: 0.875rem;
+			height: 0.875rem;
+			flex-shrink: 0;
+			background-color: var(--muted-foreground);
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+			transition: rotate 160ms ease;
+		}
+
+		&[data-open]::after {
+			rotate: 180deg;
+		}
+	}
+
+	[data-slot='collapsible-panel'] {
+		overflow: hidden;
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+}

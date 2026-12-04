@@ -1,0 +1,17 @@
+@layer components {
+	[data-slot='separator'] {
+		flex-shrink: 0;
+		background-color: var(--border);
+
+		&:not([data-orientation='vertical']) {
+			width: 100%;
+			height: var(--border-width);
+		}
+
+		&[data-orientation='vertical'] {
+			width: var(--border-width);
+			align-self: stretch;
+			min-height: 1rem;
+		}
+	}
+}

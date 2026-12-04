@@ -1,0 +1,168 @@
+@layer components {
+	:is(
+		[data-slot='dialog-trigger'],
+		[data-slot='dialog-close'],
+		[data-slot='alert-dialog-trigger'],
+		[data-slot='alert-dialog-close']
+	) {
+		--btn-h: calc(var(--spacing-unit) * 9);
+		--btn-px: calc(var(--spacing-unit) * 3.5);
+		--btn-bg: var(--background);
+		--btn-bg-hover: var(--accent);
+		--btn-fg: var(--foreground);
+		--btn-border: var(--input);
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--spacing-unit) * 2);
+		height: var(--btn-h);
+		padding-inline: var(--btn-px);
+		border: var(--border-width) solid var(--btn-border);
+		border-radius: var(--radius-md);
+		background-color: var(--btn-bg);
+		color: var(--btn-fg);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1;
+		white-space: nowrap;
+		cursor: pointer;
+		user-select: none;
+		transition:
+			background-color 120ms ease,
+			border-color 120ms ease,
+			color 120ms ease;
+
+		&:hover:not([data-disabled], :disabled) {
+			background-color: var(--btn-bg-hover);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+
+		&:is([data-variant='primary'], [data-variant='solid']) {
+			--btn-bg: var(--primary);
+			--btn-bg-hover: color-mix(in oklch, var(--primary) 86%, var(--background));
+			--btn-fg: var(--primary-foreground);
+			--btn-border: var(--primary);
+		}
+
+		&[data-variant='destructive'] {
+			--btn-bg: var(--destructive);
+			--btn-bg-hover: color-mix(in oklch, var(--destructive) 86%, black);
+			--btn-fg: var(--destructive-foreground);
+			--btn-border: var(--destructive);
+		}
+
+		&[data-variant='ghost'] {
+			--btn-bg: transparent;
+			--btn-border: transparent;
+		}
+
+		&[data-size='sm'] {
+			--btn-h: calc(var(--spacing-unit) * 8);
+			--btn-px: calc(var(--spacing-unit) * 3);
+			font-size: 0.8125rem;
+		}
+
+		&[data-size='icon'] {
+			--btn-px: 0px;
+			width: var(--btn-h);
+		}
+	}
+
+	:is([data-slot='dialog-backdrop'], [data-slot='alert-dialog-backdrop']) {
+		position: fixed;
+		inset: 0;
+		background-color: var(--overlay);
+		opacity: 1;
+		transition: opacity 150ms ease;
+
+		&:is([data-starting-style], [data-ending-style]) {
+			opacity: 0;
+		}
+	}
+
+	:is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		margin: auto;
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 4);
+		width: min(calc(100vw - 2rem), 28rem);
+		height: fit-content;
+		max-height: min(calc(100dvh - 2rem), 40rem);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: calc(var(--spacing-unit) * 6);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-lg);
+		background-color: var(--popover);
+		color: var(--popover-foreground);
+		box-shadow: var(--shadow-popover);
+		outline: none;
+		opacity: 1;
+		scale: calc(1 - var(--dialog-stack, 0) * 0.04);
+		translate: 0 calc(var(--dialog-stack, 0) * -8px);
+		transition:
+			opacity 160ms ease,
+			scale 180ms cubic-bezier(0.22, 1, 0.36, 1),
+			translate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+
+		&:is([data-starting-style], [data-ending-style]) {
+			opacity: 0;
+			scale: 0.97;
+			translate: 0 8px;
+		}
+
+		&[data-ending-style] {
+			transition-duration: 120ms;
+		}
+
+		&[data-presentation='sheet'] {
+			inset: auto;
+			margin-block: 0;
+			width: 100%;
+			max-height: var(--available-height, 85dvh);
+			border-inline: 0;
+			border-bottom: 0;
+		}
+	}
+
+	:is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) {
+		margin: 0;
+		color: var(--foreground);
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+	}
+
+	:is([data-slot='dialog-description'], [data-slot='alert-dialog-description']) {
+		margin: 0;
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(
+			[data-slot='dialog-backdrop'],
+			[data-slot='alert-dialog-backdrop'],
+			[data-slot='dialog-content'],
+			[data-slot='alert-dialog-content']
+		) {
+			transition: none;
+		}
+	}
+}

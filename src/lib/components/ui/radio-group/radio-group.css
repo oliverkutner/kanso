@@ -1,0 +1,49 @@
+@layer components {
+	[data-slot='radio-group'] {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 2);
+
+		&[data-orientation='horizontal'] {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: calc(var(--spacing-unit) * 4);
+		}
+	}
+
+	[data-slot='radio'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 1rem;
+		height: 1rem;
+		padding: 0;
+		border: var(--border-width) solid var(--input);
+		border-radius: calc(var(--radius) * 999);
+		background-color: var(--background);
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+
+		&[data-checked] {
+			border-color: var(--primary);
+		}
+
+		&[data-disabled] {
+			opacity: 0.45;
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='radio-indicator'] {
+		display: block;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: inherit;
+		background-color: var(--primary);
+	}
+}

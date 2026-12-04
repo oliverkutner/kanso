@@ -1,0 +1,19 @@
+@layer components {
+	[data-slot='kbd'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 1.375rem;
+		height: 1.375rem;
+		padding-inline: calc(var(--spacing-unit) * 1.5);
+		border: var(--border-width) solid var(--border);
+		border-bottom-width: 2px;
+		border-radius: var(--radius-sm);
+		background-color: var(--muted);
+		color: var(--foreground);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1;
+	}
+}

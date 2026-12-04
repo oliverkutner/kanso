@@ -1,0 +1,48 @@
+@layer components {
+	[data-slot='tooltip-trigger'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--spacing-unit) * 1.5);
+		height: calc(var(--spacing-unit) * 9);
+		padding-inline: calc(var(--spacing-unit) * 3.5);
+		border: var(--border-width) solid var(--input);
+		border-radius: var(--radius-md);
+		background-color: var(--background);
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 500;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+	}
+
+	[data-slot='tooltip-content'] {
+		max-width: 18rem;
+		margin: 0;
+		padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2.5);
+		border: 0;
+		border-radius: var(--radius-sm);
+		background-color: var(--primary);
+		color: var(--primary-foreground);
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.4;
+		box-shadow: var(--shadow-popover);
+		transform-origin: var(--transform-origin, top);
+		opacity: 1;
+		scale: 1;
+		transition:
+			opacity 100ms ease,
+			scale 100ms ease;
+
+		&:is([data-starting-style], [data-ending-style]) {
+			opacity: 0;
+			scale: 0.96;
+		}
+	}
+}

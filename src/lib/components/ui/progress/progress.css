@@ -1,0 +1,47 @@
+@layer components {
+	[data-slot='progress'] {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: calc(var(--spacing-unit) * 1.5);
+		width: 100%;
+		min-width: 10rem;
+	}
+
+	[data-slot='progress-label'] {
+		color: var(--foreground);
+		font-size: 0.8125rem;
+		font-weight: 500;
+	}
+
+	[data-slot='progress-value'] {
+		color: var(--muted-foreground);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+	}
+
+	[data-slot='progress-track'] {
+		position: relative;
+		grid-column: 1 / -1;
+		height: 0.5rem;
+		overflow: hidden;
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-sm);
+		background-color: var(--muted);
+	}
+
+	[data-slot='progress-indicator'] {
+		position: absolute;
+		inset-block: 0;
+		background-color: var(--primary);
+		transition: width 180ms ease;
+
+		&[data-indeterminate] {
+			inset-inline: 0;
+			background: repeating-linear-gradient(
+				-45deg,
+				color-mix(in oklch, var(--primary) 40%, transparent) 0 0.25rem,
+				transparent 0.25rem 0.5rem
+			);
+		}
+	}
+}

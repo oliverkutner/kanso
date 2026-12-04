@@ -1,0 +1,46 @@
+import './dialog.css';
+
+export {
+	Dialog,
+	Dialog as Root,
+	DialogTrigger,
+	DialogTrigger as Trigger,
+	DialogBackdrop,
+	DialogBackdrop as Backdrop,
+	DialogContent,
+	DialogContent as Content,
+	DialogTitle,
+	DialogTitle as Title,
+	DialogDescription,
+	DialogDescription as Description,
+	DialogClose,
+	DialogClose as Close,
+	DialogShortcut,
+	DialogShortcut as Shortcut,
+	createDialogController,
+	createDialogController as createController
+} from '@ui-sdk/svelte/dialog';
+export type {
+	DialogApi,
+	DialogBackdropState,
+	DialogCloseActionDetails,
+	DialogCloseProps,
+	DialogCloseState,
+	DialogContentProps,
+	DialogContentState,
+	DialogController,
+	DialogDismissAttemptDetails,
+	DialogDismissReason,
+	DialogFinalFocus,
+	DialogInitialFocus,
+	DialogOpenChangeDetails,
+	DialogOpenChangeReason,
+	DialogOptions,
+	DialogPayloadChangeReason,
+	DialogPrimitive,
+	DialogSharedOptions,
+	DialogShortcutProps,
+	DialogShortcutState,
+	DialogTriggerProps,
+	DialogTriggerState
+} from '@ui-sdk/svelte/dialog';

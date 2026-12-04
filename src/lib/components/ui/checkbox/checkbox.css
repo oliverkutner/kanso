@@ -1,0 +1,64 @@
+@layer components {
+	[data-slot='checkbox'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 1rem;
+		height: 1rem;
+		padding: 0;
+		border: var(--border-width) solid var(--input);
+		border-radius: var(--radius-sm);
+		background-color: var(--background);
+		color: var(--primary-foreground);
+		cursor: pointer;
+		transition:
+			background-color 120ms ease,
+			border-color 120ms ease;
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+
+		&:is([data-checked], [data-indeterminate]) {
+			border-color: var(--primary);
+			background-color: var(--primary);
+		}
+
+		&[data-invalid] {
+			border-color: var(--destructive);
+		}
+
+		&[data-disabled] {
+			opacity: 0.45;
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='checkbox-indicator'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+
+		&:not(:has(svg))::before {
+			content: '';
+			width: 0.75rem;
+			height: 0.75rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+		}
+
+		&[data-indeterminate]:not(:has(svg))::before {
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+		}
+	}
+
+	[data-slot='checkbox-group'] {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 2);
+	}
+}

@@ -1,0 +1,46 @@
+@layer components {
+	[data-slot='switch'] {
+		display: inline-flex;
+		align-items: center;
+		flex-shrink: 0;
+		width: 2.25rem;
+		height: 1.25rem;
+		padding: 2px;
+		border: var(--border-width) solid var(--input);
+		border-radius: calc(var(--radius) * 999);
+		background-color: var(--muted);
+		cursor: pointer;
+		transition:
+			background-color 140ms ease,
+			border-color 140ms ease;
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+
+		&[data-checked] {
+			border-color: var(--primary);
+			background-color: var(--primary);
+		}
+
+		&[data-disabled] {
+			opacity: 0.45;
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='switch-thumb'] {
+		display: block;
+		width: 0.875rem;
+		height: 0.875rem;
+		border-radius: calc(var(--radius) * 999);
+		background-color: var(--foreground);
+		transition: background-color 140ms ease;
+
+		&[data-checked] {
+			margin-inline-start: auto;
+			background-color: var(--primary-foreground);
+		}
+	}
+}

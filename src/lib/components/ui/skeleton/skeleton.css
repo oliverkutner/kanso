@@ -1,0 +1,24 @@
+@layer components {
+	[data-slot='skeleton'] {
+		display: block;
+		border-radius: var(--radius-sm);
+		background-color: var(--muted);
+		animation: kanso-pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+	}
+
+	@keyframes kanso-pulse {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.45;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='skeleton'] {
+			animation: none;
+		}
+	}
+}

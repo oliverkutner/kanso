@@ -1,0 +1,32 @@
+@layer components {
+	[data-slot='spinner'] {
+		display: inline-block;
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+		color: currentColor;
+		animation: kanso-spin 750ms linear infinite;
+
+		&[data-size='sm'] {
+			width: 0.875rem;
+			height: 0.875rem;
+		}
+
+		&[data-size='lg'] {
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+	}
+
+	@keyframes kanso-spin {
+		to {
+			rotate: 360deg;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='spinner'] {
+			animation-duration: 2s;
+		}
+	}
+}
