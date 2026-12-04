@@ -28,6 +28,7 @@ Kanso is a CSS-first, zero-radius monochrome UI kit for Svelte 5, SvelteKit 3, a
 - Do NOT write `<Dialog.Header>` or `<Dialog.Footer>` → compose directly with flex utilities inside `<Dialog.Content>`.
 - Do NOT write `<Button asChild>` or `child` snippets → use `{#snippet render({ props })}<a {...props} href="...">...</a>{/snippet}`.
 - Do NOT write `text-destructive` or `text-green-600` for colored text → write `text-destructive-text`, `text-success-text`, `text-warning-text` (they pass AA in both themes). Do NOT fade text with `/70`-style opacity; `text-muted-foreground` is the quietest readable step.
+- Do NOT write pixel sizes like `text-[13px]` or `leading-[1.4]` → use Tailwind's scale (`text-xs`, `text-sm`, `text-base`, `text-xl`…, `leading-snug`, `leading-relaxed`). Components use the same scale.
 - Do NOT wrap classes in `cn(...)` → pass plain strings or Svelte 5 class arrays `class={['...', active && '...']}`.
 
 ## Component Cheat Sheet

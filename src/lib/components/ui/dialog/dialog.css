@@ -73,8 +73,8 @@
 		color: var(--foreground);
 		font-size: 1rem;
 		font-weight: 600;
-		line-height: 1.35;
-		letter-spacing: -0.01em;
+		line-height: 1.375;
+		letter-spacing: -0.025em;
 	}
 
 	:is([data-slot='dialog-description'], [data-slot='alert-dialog-description']) {

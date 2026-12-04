@@ -68,7 +68,7 @@
 				<span>Search documentation...</span>
 			</span>
 			<span class="hidden items-center gap-0.5 sm:inline-flex">
-				<Dialog.Shortcut class="font-mono text-[11px] opacity-75" />
+				<Dialog.Shortcut class="font-mono text-xs opacity-75" />
 			</span>
 		</Dialog.Trigger>
 	{/if}

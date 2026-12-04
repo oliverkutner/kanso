@@ -52,7 +52,7 @@
 				href={`#${item.id}`}
 				onclick={() => (activeId = item.id)}
 				class={[
-					'-ml-px border-l py-1.5 text-[13px] transition-colors',
+					'-ml-px border-l py-1.5 text-sm transition-colors',
 					item.indent ? 'pl-6' : 'pl-3.5',
 					isActive
 						? 'border-foreground font-medium text-foreground'

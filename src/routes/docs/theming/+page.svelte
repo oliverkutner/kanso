@@ -102,7 +102,7 @@ ${cssVariablesSnippet}
 					next={{ label: 'AI & Agents', route: '/docs/agents' }}
 				/>
 			</div>
-			<p class="text-[15px] leading-relaxed text-muted-foreground">
+			<p class="text-base leading-relaxed text-muted-foreground">
 				Every color, the radius and the fonts are CSS variables in
 				<code>src/routes/layout.css</code>. Names follow shadcn-svelte, so its themes port over.
 			</p>
@@ -139,7 +139,7 @@ ${cssVariablesSnippet}
 									]}
 								>
 									<span class="text-sm font-medium">{token.label}</span>
-									<span class="font-mono text-[11px]">{token.name}</span>
+									<span class="font-mono text-xs">{token.name}</span>
 								</div>
 							{/each}
 						</div>
@@ -202,7 +202,7 @@ ${cssVariablesSnippet}
 				{#each chartTokens as chart (chart.name)}
 					<div class="flex flex-col gap-1.5">
 						<div class={['h-10 border border-border', chart.cls]}></div>
-						<code class="font-mono text-[11px] text-muted-foreground">{chart.name}</code>
+						<code class="font-mono text-xs text-muted-foreground">{chart.name}</code>
 					</div>
 				{/each}
 			</div>

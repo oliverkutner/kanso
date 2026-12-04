@@ -20,7 +20,7 @@
 
 		&[data-size='sm'] {
 			--avatar-size: calc(var(--spacing-unit) * 7);
-			font-size: 0.6875rem;
+			font-size: 0.75rem;
 		}
 
 		&[data-size='lg'] {

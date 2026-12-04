@@ -29,8 +29,8 @@
 		color: var(--card-foreground);
 		font-size: 1rem;
 		font-weight: 600;
-		line-height: 1.3;
-		letter-spacing: -0.01em;
+		line-height: 1.375;
+		letter-spacing: -0.025em;
 	}
 
 	[data-slot='card-description'] {

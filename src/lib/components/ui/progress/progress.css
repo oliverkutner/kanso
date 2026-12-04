@@ -12,7 +12,7 @@
 		color: var(--foreground);
 		font-size: 0.875rem;
 		font-weight: 500;
-		line-height: 1.4;
+		line-height: 1.5;
 	}
 
 	[data-slot='progress-value'] {

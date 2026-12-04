@@ -42,7 +42,7 @@
 				</ScaledPreview>
 			</div>
 
-			<div class="flex flex-col border-t border-border px-4 py-3 text-[13px]">
+			<div class="flex flex-col border-t border-border px-4 py-3 text-sm">
 				<a
 					href={resolve('/blocks/[slug]', { slug: block.slug })}
 					class="text-foreground after:absolute after:inset-0"

@@ -23,9 +23,14 @@ pnpm add @formisch/svelte valibot layerchart`;
 @custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  color-scheme: light dark;
   --radius: 0px;
+}
+
+/* Each color once, for both modes. kanso init copies the full set (see Theming). */
+:root, .light, .dark, [data-theme] {
+  --background: light-dark(oklch(1 0 0), oklch(0.155 0 0));
+  --foreground: light-dark(oklch(0.145 0 0), oklch(0.97 0 0));
 }`;
 
 	const cspTag = `<meta property="csp-nonce" />`;
@@ -82,7 +87,7 @@ ${importSnippet}
 					next={{ label: 'Theming', route: '/docs/theming' }}
 				/>
 			</div>
-			<p class="text-[15px] leading-relaxed text-muted-foreground">
+			<p class="text-base leading-relaxed text-muted-foreground">
 				Add Kanso to a SvelteKit 3 project that already uses Svelte 5 and Tailwind CSS v4. Takes
 				about five minutes.
 			</p>

@@ -126,7 +126,7 @@
 		&[data-size='sm'] {
 			--btn-h: calc(var(--spacing-unit) * 8);
 			--btn-px: calc(var(--spacing-unit) * 3);
-			font-size: 0.8125rem;
+			font-size: 0.875rem;
 		}
 
 		&[data-size='lg'] {

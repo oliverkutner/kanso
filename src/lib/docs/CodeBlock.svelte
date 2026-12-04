@@ -57,7 +57,7 @@
 
 <div
 	class={[
-		'relative bg-muted/35 font-mono text-[13px] leading-6',
+		'relative bg-muted/35 font-mono text-sm leading-6',
 		bordered && 'overflow-hidden rounded-md border border-border'
 	]}
 >

@@ -41,7 +41,7 @@
 		&[data-size='sm'] {
 			height: calc(var(--spacing-unit) * 8);
 			padding-inline: calc(var(--spacing-unit) * 2.5);
-			font-size: 0.8125rem;
+			font-size: 0.875rem;
 		}
 
 		&[data-size='lg'] {

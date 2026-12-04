@@ -150,15 +150,13 @@
 								href={resolve(link.href)}
 								onclick={() => (menuOpen = false)}
 								aria-current={page.url.pathname === link.href ? 'page' : undefined}
-								class="py-2 text-[22px] leading-snug text-foreground transition-opacity hover:opacity-70 aria-[current=page]:font-semibold"
+								class="py-2 text-xl leading-snug text-foreground transition-opacity hover:opacity-70 aria-[current=page]:font-semibold"
 							>
 								{link.label}
 							</a>
 						{/each}
 
-						<p
-							class="pt-8 pb-2 text-[11px] font-medium tracking-wider text-muted-foreground uppercase"
-						>
+						<p class="pt-8 pb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 							Guides
 						</p>
 						{#each guideLinks as link (link.href)}
@@ -166,7 +164,7 @@
 								href={resolve(link.href)}
 								onclick={() => (menuOpen = false)}
 								aria-current={page.url.pathname === link.href ? 'page' : undefined}
-								class="py-2 text-[22px] leading-snug text-foreground transition-opacity hover:opacity-70 aria-[current=page]:font-semibold"
+								class="py-2 text-xl leading-snug text-foreground transition-opacity hover:opacity-70 aria-[current=page]:font-semibold"
 							>
 								{link.label}
 							</a>
@@ -183,7 +181,7 @@
 						href="https://github.com/oliverkutner/kanso"
 						target="_blank"
 						rel="external noreferrer"
-						class="py-2 text-[22px] leading-snug text-foreground transition-opacity hover:opacity-70 aria-[current=page]:font-semibold"
+						class="py-2 text-xl leading-snug text-foreground transition-opacity hover:opacity-70 aria-[current=page]:font-semibold"
 					>
 						GitHub
 					</a>
@@ -254,7 +252,7 @@
 							class="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground"
 						>
 							<span
-								class="inline-flex h-5 w-5 items-center justify-center bg-foreground text-[11px] font-bold text-background"
+								class="inline-flex h-5 w-5 items-center justify-center bg-foreground text-xs font-bold text-background"
 								aria-hidden="true"
 							>
 								K
@@ -288,7 +286,7 @@
 									<a
 										href={resolve(link.href)}
 										class={[
-											'text-[13.5px] leading-snug transition-colors',
+											'text-sm leading-snug transition-colors',
 											active
 												? 'font-medium text-foreground'
 												: 'text-muted-foreground hover:text-foreground'
@@ -300,7 +298,7 @@
 							</div>
 
 							<div class="flex flex-col gap-2">
-								<p class="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+								<p class="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 									Guides
 								</p>
 								<div class="flex flex-col gap-1.5">
@@ -309,7 +307,7 @@
 										<a
 											href={resolve(section.href)}
 											class={[
-												'text-[13.5px] leading-snug transition-colors',
+												'text-sm leading-snug transition-colors',
 												active
 													? 'font-medium text-foreground'
 													: 'text-muted-foreground hover:text-foreground'
@@ -322,7 +320,7 @@
 							</div>
 
 							<div class="flex flex-col gap-2">
-								<p class="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+								<p class="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 									Components
 								</p>
 								<div class="flex flex-col gap-1.5">
@@ -332,7 +330,7 @@
 										<a
 											{href}
 											class={[
-												'inline-flex items-center gap-2 text-[13.5px] leading-snug transition-colors',
+												'inline-flex items-center gap-2 text-sm leading-snug transition-colors',
 												active
 													? 'font-medium text-foreground'
 													: 'text-muted-foreground hover:text-foreground'
@@ -365,7 +363,7 @@
 							href="https://github.com/oliverkutner/kanso"
 							target="_blank"
 							rel="external noreferrer"
-							class="text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+							class="text-sm text-muted-foreground transition-colors hover:text-foreground"
 						>
 							GitHub
 						</a>

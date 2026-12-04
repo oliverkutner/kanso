@@ -35,7 +35,7 @@ Kanso (簡素) means simplicity. It is a set of Svelte 5 components you copy int
 					next={{ label: 'Installation', route: '/docs/installation' }}
 				/>
 			</div>
-			<p class="text-[15px] leading-relaxed text-muted-foreground">
+			<p class="text-base leading-relaxed text-muted-foreground">
 				Kanso (簡素) means simplicity. It's a set of Svelte 5 components you copy into your project:
 				behavior from @ui-sdk/svelte, styles in plain CSS layers, and one typed style API your
 				coding agent can't get wrong.

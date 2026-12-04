@@ -31,7 +31,7 @@
 						: undefined}
 				/>
 			</div>
-			<p class="text-[15px] leading-relaxed text-muted-foreground">
+			<p class="text-base leading-relaxed text-muted-foreground">
 				{COMPONENTS.length} components. Each one is a folder you copy into your project: an
 				<code>index.ts</code> and, for styled parts, a CSS file.
 			</p>
@@ -44,7 +44,7 @@
 					{#each newComponents as item (item.slug)}
 						<a
 							href={resolve('/docs/components/[slug]', { slug: item.slug })}
-							class="inline-flex items-center gap-2 py-1.5 text-[15px] font-medium text-foreground underline-offset-4 hover:underline"
+							class="inline-flex items-center gap-2 py-1.5 text-base font-medium text-foreground underline-offset-4 hover:underline"
 						>
 							<span>{item.name}</span>
 						</a>
@@ -59,7 +59,7 @@
 				{#each COMPONENTS as item (item.slug)}
 					<a
 						href={resolve('/docs/components/[slug]', { slug: item.slug })}
-						class="inline-flex items-center gap-2 py-1.5 text-[15px] font-medium text-foreground underline-offset-4 hover:underline"
+						class="inline-flex items-center gap-2 py-1.5 text-base font-medium text-foreground underline-offset-4 hover:underline"
 					>
 						<span>{item.name}</span>
 						{#if item.isNew}

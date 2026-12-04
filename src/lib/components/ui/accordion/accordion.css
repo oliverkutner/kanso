@@ -64,6 +64,6 @@
 		padding-bottom: calc(var(--spacing-unit) * 4);
 		color: var(--muted-foreground);
 		font-size: 0.875rem;
-		line-height: 1.55;
+		line-height: 1.5;
 	}
 }

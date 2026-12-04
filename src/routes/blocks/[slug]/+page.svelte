@@ -56,7 +56,7 @@
 	<div class="px-page pt-page pb-page mx-auto flex w-full max-w-[1360px] flex-col gap-6 lg:gap-8">
 		<header class="flex max-w-2xl flex-col gap-3">
 			<h1 class="text-3xl font-semibold tracking-tight">{data.block.name}</h1>
-			<p class="text-[15px] leading-relaxed text-muted-foreground">{data.block.description}</p>
+			<p class="text-base leading-relaxed text-muted-foreground">{data.block.description}</p>
 		</header>
 
 		<BlockShowcase

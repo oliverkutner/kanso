@@ -126,7 +126,7 @@ ${agentFiles.map((f) => `- [${f.name}](${f.href}): ${f.text}`).join('\n')}`;
 					next={{ label: 'Components', route: '/docs/components' }}
 				/>
 			</div>
-			<p class="text-[15px] leading-relaxed text-muted-foreground">
+			<p class="text-base leading-relaxed text-muted-foreground">
 				An AI agent running in the page can read Kanso components and operate them by their labels,
 				the same names a screen reader uses. It works through ui-sdk's <code>createAgent()</code> or WebMCP,
 				and nothing in Kanso has to be wired up for it. Try it below.
@@ -250,7 +250,7 @@ ${agentFiles.map((f) => `- [${f.name}](${f.href}): ${f.text}`).join('\n')}`;
 
 		<section id="files" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Files for coding agents</h2>
-			<p class="text-[15px] leading-relaxed text-muted-foreground">
+			<p class="text-base leading-relaxed text-muted-foreground">
 				Separate from the agent above, which runs in the page: these files are for the coding agent
 				that writes your app.
 			</p>

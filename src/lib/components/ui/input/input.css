@@ -52,13 +52,13 @@
 	[data-slot='input'][data-size='sm'] {
 		--input-h: calc(var(--spacing-unit) * 8);
 		--input-px: calc(var(--spacing-unit) * 2.5);
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 	}
 
 	[data-slot='input'][data-size='lg'] {
 		--input-h: calc(var(--spacing-unit) * 10);
 		--input-px: calc(var(--spacing-unit) * 3.5);
-		font-size: 0.9375rem;
+		font-size: 1rem;
 	}
 
 	[data-slot='textarea'] {

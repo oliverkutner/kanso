@@ -43,7 +43,7 @@
 						next={data.next ? { label: data.next.name, slug: data.next.slug } : undefined}
 					/>
 				</div>
-				<p class="text-[15px] leading-relaxed text-muted-foreground">{data.doc.description}</p>
+				<p class="text-base leading-relaxed text-muted-foreground">{data.doc.description}</p>
 			</div>
 
 			<div class="flex flex-wrap items-center gap-2">

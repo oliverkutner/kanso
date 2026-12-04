@@ -127,14 +127,14 @@
 		color: var(--foreground);
 		font-size: 0.875rem;
 		font-weight: 600;
-		line-height: 1.35;
+		line-height: 1.375;
 	}
 
 	[data-slot='toast-description'] {
 		margin: 0;
 		color: var(--muted-foreground);
-		font-size: 0.8125rem;
-		line-height: 1.4;
+		font-size: 0.875rem;
+		line-height: 1.5;
 	}
 
 	/* Action and Close use the shared button recipe in button/button.css; toasts only make it compact. */

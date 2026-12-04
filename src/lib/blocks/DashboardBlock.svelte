@@ -57,7 +57,7 @@
 		<div class="flex flex-col gap-5">
 			<div class="flex items-center justify-between px-2">
 				<span class="text-sm font-semibold tracking-tight text-sidebar-foreground">Kanso Ops</span>
-				<Badge data-variant="outline" class="font-mono text-[10px]">v1</Badge>
+				<Badge data-variant="outline" class="font-mono text-xs">v1</Badge>
 			</div>
 
 			<nav class="flex flex-col gap-0.5">
@@ -67,7 +67,7 @@
 						type="button"
 						onclick={() => (activeNav = item.label)}
 						class={[
-							'flex items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] font-medium transition-colors',
+							'flex items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm font-medium transition-colors',
 							activeNav === item.label
 								? 'bg-secondary text-foreground'
 								: 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground'
@@ -86,7 +86,7 @@
 			</Avatar.Root>
 			<div class="min-w-0">
 				<p class="truncate text-xs font-medium text-foreground">Ada Lovelace</p>
-				<p class="truncate font-mono text-[11px] text-muted-foreground">ada@kanso.dev</p>
+				<p class="truncate font-mono text-xs text-muted-foreground">ada@kanso.dev</p>
 			</div>
 		</div>
 	</aside>
@@ -151,7 +151,7 @@
 						<Card.Header class="gap-1.5">
 							<div class="flex items-center justify-between gap-2">
 								<span class="text-xs text-muted-foreground">{kpi.label}</span>
-								<Badge data-variant="secondary" class="font-mono text-[11px]">{kpi.delta}</Badge>
+								<Badge data-variant="secondary" class="font-mono text-xs">{kpi.delta}</Badge>
 							</div>
 							<span class="font-mono text-2xl font-semibold tracking-tight">{kpi.value}</span>
 						</Card.Header>

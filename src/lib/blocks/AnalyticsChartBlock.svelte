@@ -104,8 +104,8 @@
 				props={{
 					bars: { radius: 0, strokeWidth: 0 },
 					grid: { class: 'stroke-border/60' },
-					xAxis: { tickLabelProps: { class: 'fill-muted-foreground text-[11px] font-mono' } },
-					yAxis: { tickLabelProps: { class: 'fill-muted-foreground text-[11px] font-mono' } }
+					xAxis: { tickLabelProps: { class: 'fill-muted-foreground text-xs font-mono' } },
+					yAxis: { tickLabelProps: { class: 'fill-muted-foreground text-xs font-mono' } }
 				}}
 			/>
 		</div>
