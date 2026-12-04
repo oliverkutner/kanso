@@ -26,7 +26,7 @@
 <ul class="columns-1 gap-4 p-4 sm:p-6 md:columns-2 lg:gap-6 lg:p-8 xl:columns-3">
 	{#each BLOCK_CATALOG as block (block.slug)}
 		<li
-			class="group relative mb-4 break-inside-avoid overflow-hidden rounded-lg bg-muted transition-colors hover:bg-accent lg:mb-6"
+			class="group relative mb-4 break-inside-avoid overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-colors hover:border-foreground/40 lg:mb-6"
 		>
 			<div class="bg-background">
 				<ScaledPreview {...preview[block.slug]}>
@@ -42,7 +42,7 @@
 				</ScaledPreview>
 			</div>
 
-			<div class="flex flex-col px-3.5 pt-2.5 pb-3.5 text-[13px]">
+			<div class="flex flex-col border-t border-border px-4 py-3 text-[13px]">
 				<a
 					href={resolve('/blocks/[slug]', { slug: block.slug })}
 					class="text-foreground after:absolute after:inset-0"

@@ -91,12 +91,9 @@
 				>
 					<PanelLeftIcon class="h-4 w-4" aria-hidden="true" />
 				</button>
-				<a href={resolve('/')} class="px-1 text-sm font-semibold tracking-tight text-foreground">
-					Kanso
-				</a>
+				<SearchDialog compact large />
 			</div>
 			<div class="flex items-center">
-				<SearchDialog compact large />
 				<button
 					type="button"
 					aria-label={resolvedDark ? 'Switch to light mode' : 'Switch to dark mode'}
