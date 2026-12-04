@@ -37,7 +37,7 @@
 	];
 
 	const statusRoles = [
-		{ name: '--destructive', text: 'The solid fill: buttons and the edge of a toast.' },
+		{ name: '--destructive', text: 'The solid fill, for buttons. Deeper and calmer in dark mode.' },
 		{ name: '--destructive-foreground', text: 'Text and icons on that fill.' },
 		{
 			name: '--destructive-text',

@@ -46,26 +46,36 @@
 
 	/*
 	 * Status tones, from Tailwind's palette. Each has three tokens:
-	 *   --x             solid fill (buttons, the toast edge)
+	 *   --x             solid fill (buttons). Dark mode uses a deeper, calmer fill:
+	 *                   full-strength color glares on a near-black page.
 	 *   --x-foreground  text on that fill
 	 *   --x-text        the tone on ordinary surfaces: text, icons, invalid outlines, tinted badges
 	 */
-	--destructive: oklch(0.505 0.213 27.518); /* red-700 */
+	--destructive: light-dark(
+		oklch(0.505 0.213 27.518),
+		oklch(0.52 0.14 25)
+	); /* red-700 / muted red */
 	--destructive-foreground: oklch(0.985 0 0);
 	--destructive-text: light-dark(
 		oklch(0.505 0.213 27.518),
 		oklch(0.704 0.191 22.216)
 	); /* red-700 / red-400 */
 
-	--success: oklch(0.527 0.154 150.069); /* green-700 */
+	--success: light-dark(
+		oklch(0.527 0.154 150.069),
+		oklch(0.52 0.11 152)
+	); /* green-700 / muted green */
 	--success-foreground: oklch(0.985 0 0);
 	--success-text: light-dark(
 		oklch(0.448 0.119 151.328),
 		oklch(0.792 0.209 151.711)
 	); /* green-800 / green-400 */
 
-	--warning: oklch(0.828 0.189 84.429); /* amber-400 */
-	--warning-foreground: oklch(0.145 0 0);
+	--warning: light-dark(
+		oklch(0.828 0.189 84.429),
+		oklch(0.55 0.11 75)
+	); /* amber-400 / muted gold */
+	--warning-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
 	--warning-text: light-dark(
 		oklch(0.473 0.137 46.201),
 		oklch(0.828 0.189 84.429)
