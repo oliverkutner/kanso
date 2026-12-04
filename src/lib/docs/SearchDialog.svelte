@@ -8,9 +8,11 @@
 
 	interface Props {
 		compact?: boolean;
+		/* Headers use 36px icon buttons; the sidebar row uses 28px. */
+		large?: boolean;
 	}
 
-	let { compact = false }: Props = $props();
+	let { compact = false, large = false }: Props = $props();
 
 	let open = $state(false);
 	let query = $state('');
@@ -47,9 +49,12 @@
 		<Dialog.Trigger
 			shortcut="mod+k"
 			aria-label="Search documentation (⌘K)"
-			class="h-7 w-7 border-0 bg-transparent px-0 text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+			class={[
+				'border-0 bg-transparent px-0 text-muted-foreground hover:bg-secondary/70 hover:text-foreground',
+				large ? 'h-9 w-9' : 'h-7 w-7'
+			]}
 		>
-			<SearchIcon class="h-3.5 w-3.5" aria-hidden="true" />
+			<SearchIcon class={large ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden="true" />
 		</Dialog.Trigger>
 	{:else}
 		<Dialog.Trigger

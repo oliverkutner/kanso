@@ -87,7 +87,7 @@
 					aria-label="Open menu"
 					aria-expanded={menuOpen}
 					onclick={() => (menuOpen = true)}
-					class="inline-flex h-10 w-10 items-center justify-center text-muted-foreground hover:text-foreground"
+					class="inline-flex h-9 w-9 items-center justify-center text-muted-foreground hover:text-foreground"
 				>
 					<PanelLeftIcon class="h-4 w-4" aria-hidden="true" />
 				</button>
@@ -96,12 +96,12 @@
 				</a>
 			</div>
 			<div class="flex items-center">
-				<SearchDialog compact />
+				<SearchDialog compact large />
 				<button
 					type="button"
 					aria-label={resolvedDark ? 'Switch to light mode' : 'Switch to dark mode'}
 					onclick={toggleTheme}
-					class="inline-flex h-10 w-10 items-center justify-center text-muted-foreground hover:text-foreground"
+					class="inline-flex h-9 w-9 items-center justify-center text-muted-foreground hover:text-foreground"
 				>
 					{#if resolvedDark}
 						<SunIcon class="h-4 w-4" aria-hidden="true" />
@@ -135,7 +135,7 @@
 						<Dialog.Close
 							data-variant="ghost"
 							aria-label="Close menu"
-							class="h-10 w-10 border-0 px-0 text-muted-foreground hover:bg-transparent hover:text-foreground"
+							class="h-9 w-9 border-0 px-0 text-muted-foreground hover:bg-transparent hover:text-foreground"
 						>
 							<PanelLeftIcon class="h-4 w-4" aria-hidden="true" />
 						</Dialog.Close>
@@ -374,12 +374,13 @@
 
 		<main class="relative flex min-h-dvh min-w-0 flex-1 flex-col bg-background">
 			{#if sidebarCollapsed}
-				<div class="hidden items-center gap-1 lg:fixed lg:top-4 lg:left-4 lg:z-30 lg:flex">
+				<div class="sticky top-0 z-30 hidden items-center gap-0.5 bg-background p-4 lg:flex">
 					<button
 						type="button"
 						aria-label="Expand sidebar"
+						aria-expanded="false"
 						onclick={() => (sidebarCollapsed = false)}
-						class="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-background/90 text-muted-foreground backdrop-blur-xs transition-colors hover:bg-secondary hover:text-foreground"
+						class="inline-flex h-7 w-7 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
 					>
 						<PanelLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
 					</button>

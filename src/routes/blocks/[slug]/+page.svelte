@@ -18,7 +18,7 @@
 
 <div class="flex min-h-dvh flex-col">
 	<div
-		class="flex flex-wrap items-center justify-between gap-4 border-b border-border/70 px-4 py-3.5 sm:px-6"
+		class="flex flex-wrap items-center justify-between gap-4 border-b border-border px-4 py-2 sm:px-6 lg:px-8"
 	>
 		<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs">
 			<a
@@ -53,10 +53,12 @@
 		</div>
 	</div>
 
-	<div class="mx-auto flex w-full max-w-[1360px] flex-col gap-6 p-4 sm:gap-8 sm:p-6 lg:p-8">
-		<header class="flex flex-col gap-1.5">
-			<h1 class="text-2xl font-semibold tracking-tight">{data.block.name}</h1>
-			<p class="text-sm text-muted-foreground">{data.block.description}</p>
+	<div
+		class="mx-auto flex w-full max-w-[1360px] flex-col gap-6 px-4 pt-8 pb-16 sm:px-6 lg:gap-8 lg:px-8 lg:pt-10"
+	>
+		<header class="flex max-w-2xl flex-col gap-3">
+			<h1 class="text-3xl font-semibold tracking-tight">{data.block.name}</h1>
+			<p class="text-[15px] leading-relaxed text-muted-foreground">{data.block.description}</p>
 		</header>
 
 		<BlockShowcase
