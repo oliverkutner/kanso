@@ -45,6 +45,11 @@
 		}
 	];
 
+	const modes = [
+		{ theme: 'light', label: 'Light' },
+		{ theme: 'dark', label: 'Dark' }
+	] as const;
+
 	const chartTokens = [
 		{ name: '--chart-1', cls: 'bg-chart-1' },
 		{ name: '--chart-2', cls: 'bg-chart-2' },
@@ -53,19 +58,10 @@
 		{ name: '--chart-5', cls: 'bg-chart-5' }
 	];
 
-	/* Read from layout.css itself so the docs can't drift from the real tokens. */
-	function block(selector: string) {
-		const start = layoutCss.indexOf(selector);
-		return start === -1 ? '' : layoutCss.slice(start, layoutCss.indexOf('\n}', start) + 2);
-	}
-
-	const cssVariablesSnippet = [
-		block(':root {'),
-		block("[data-theme='light'] {"),
-		block(".dark,\n[data-theme='dark'] {")
-	]
-		.filter(Boolean)
-		.join('\n\n')
+	/* Read from layout.css itself so the docs can't drift from the real tokens. The whole theme: geometry, the color system, and the selectors that force a mode. */
+	const cssVariablesSnippet = layoutCss
+		.slice(layoutCss.indexOf(':root {'), layoutCss.indexOf("[data-radius='none']"))
+		.trim()
 		.replaceAll('\t', '  ');
 
 	const radiusSnippet = `<!-- src/app.html -->
@@ -121,18 +117,43 @@ ${cssVariablesSnippet}
 				and its paired <code class="font-mono text-foreground">-foreground</code> token is the text color
 				that reads on it, in light and dark mode.
 			</p>
-			<div class="grid gap-3 pt-1 sm:grid-cols-2">
-				{#each tokens as token (token.name)}
-					<div
-						class={[
-							'flex items-center justify-between border border-border px-4 py-3',
-							token.bg,
-							token.fg
-						]}
+			<p class="text-sm leading-relaxed text-muted-foreground">
+				Both modes, side by side. Each panel sets <code class="font-mono text-foreground">
+					data-theme
+				</code>, so it shows that mode whatever this site is set to.
+			</p>
+			<div class="grid gap-4 pt-1 sm:grid-cols-2">
+				{#each modes as mode (mode.theme)}
+					<figure
+						data-theme={mode.theme}
+						class="m-0 flex flex-col gap-3 border border-border bg-background p-3 text-foreground"
 					>
-						<span class="text-sm font-medium">{token.label}</span>
-						<code class="font-mono text-xs opacity-85">{token.name}</code>
-					</div>
+						<figcaption class="text-xs font-medium text-muted-foreground">{mode.label}</figcaption>
+						<div class="flex flex-col gap-1.5">
+							{#each tokens as token (token.name)}
+								<div
+									class={[
+										'flex items-center justify-between gap-3 border border-border px-3 py-2',
+										token.bg,
+										token.fg
+									]}
+								>
+									<span class="text-sm font-medium">{token.label}</span>
+									<span class="font-mono text-[11px]">{token.name}</span>
+								</div>
+							{/each}
+						</div>
+						<div class="flex flex-wrap gap-1.5">
+							<Badge data-variant="destructive">Failed</Badge>
+							<Badge data-variant="success">Deployed</Badge>
+							<Badge data-variant="warning">Degraded</Badge>
+						</div>
+						<div class="grid grid-cols-5 gap-1" aria-hidden="true">
+							{#each chartTokens as chart (chart.name)}
+								<div class={['h-4', chart.cls]}></div>
+							{/each}
+						</div>
+					</figure>
 				{/each}
 			</div>
 		</section>
@@ -201,11 +222,6 @@ ${cssVariablesSnippet}
 					</div>
 				{/each}
 			</dl>
-			<div class="flex flex-wrap gap-2 pt-1">
-				<Badge data-variant="destructive">Failed</Badge>
-				<Badge data-variant="success">Deployed</Badge>
-				<Badge data-variant="warning">Degraded</Badge>
-			</div>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				Use <code class="font-mono text-foreground">text-destructive-text</code>, not
 				<code class="font-mono text-foreground">text-destructive</code>, for red text: the fill is

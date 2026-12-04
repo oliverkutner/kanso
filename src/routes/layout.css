@@ -12,15 +12,37 @@
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
 
-/*
- * Every color is written once as light-dark(<light>, <dark>). Which one applies
- * follows color-scheme: the system setting by default, or data-theme / .dark.
- * Each pair is checked for WCAG 2.1 AA in both themes: 4.5:1 for text,
- * 3:1 for field outlines, focus rings and chart marks.
- */
 :root {
+	/* Follow the system until data-theme or .dark says otherwise (below). */
 	color-scheme: light dark;
 
+	/* Geometry dials: sharp zero-radius default */
+	--radius: 0px;
+	--radius-sm: calc(var(--radius) * 0.5);
+	--radius-md: var(--radius);
+	--radius-lg: calc(var(--radius) * 1.5);
+	--border-width: 1px;
+	--spacing-unit: 0.25rem;
+
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/*
+ * The color system, for both modes. Every color is written once as
+ * light-dark(<light>, <dark>), and color-scheme picks the side.
+ * Each pair is checked for WCAG 2.1 AA in both themes: 4.5:1 for text,
+ * 3:1 for field outlines, focus rings and chart marks.
+ *
+ * Declared again on every element that sets a theme, so a section can be
+ * light inside a dark page (or the reverse). Tailwind's build compiles
+ * light-dark() into a fallback that is resolved where the token is declared,
+ * so each themed element needs its own declaration.
+ */
+:root,
+.light,
+.dark,
+[data-theme] {
 	/* Monochrome surfaces, aligned with shadcn-svelte's neutral scale */
 	--background: light-dark(oklch(1 0 0), oklch(0.155 0 0));
 	--foreground: light-dark(oklch(0.145 0 0), oklch(0.97 0 0));
@@ -58,8 +80,8 @@
 	--destructive-foreground: oklch(0.985 0 0);
 	--destructive-text: light-dark(
 		oklch(0.505 0.213 27.518),
-		oklch(0.704 0.191 22.216)
-	); /* red-700 / red-400 */
+		oklch(0.74 0.12 22)
+	); /* red-700 / soft red */
 
 	--success: light-dark(
 		oklch(0.527 0.154 150.069),
@@ -68,8 +90,8 @@
 	--success-foreground: oklch(0.985 0 0);
 	--success-text: light-dark(
 		oklch(0.448 0.119 151.328),
-		oklch(0.792 0.209 151.711)
-	); /* green-800 / green-400 */
+		oklch(0.78 0.11 152)
+	); /* green-800 / soft green */
 
 	--warning: light-dark(
 		oklch(0.828 0.189 84.429),
@@ -78,8 +100,8 @@
 	--warning-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
 	--warning-text: light-dark(
 		oklch(0.473 0.137 46.201),
-		oklch(0.828 0.189 84.429)
-	); /* amber-800 / amber-400 */
+		oklch(0.82 0.11 82)
+	); /* amber-800 / soft gold */
 
 	--border: light-dark(oklch(0.91 0 0), oklch(0.285 0 0));
 	/* Form-field outlines only: at least 3:1 against background, card and muted (WCAG 1.4.11). Buttons use --border. */
@@ -102,20 +124,10 @@
 	--shadow-popover:
 		0 1px 2px light-dark(oklch(0 0 0 / 0.06), oklch(0 0 0 / 0.4)),
 		0 8px 24px -8px light-dark(oklch(0 0 0 / 0.14), oklch(0 0 0 / 0.6));
-
-	/* Geometry dials: sharp zero-radius default */
-	--radius: 0px;
-	--radius-sm: calc(var(--radius) * 0.5);
-	--radius-md: var(--radius);
-	--radius-lg: calc(var(--radius) * 1.5);
-	--border-width: 1px;
-	--spacing-unit: 0.25rem;
-
-	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
-	--font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
-/* Force a theme. Without either, the system setting decides. */
+/* Force a theme, on <html> or on any section. Without one, the system setting decides. */
+.light,
 [data-theme='light'] {
 	color-scheme: light;
 }
