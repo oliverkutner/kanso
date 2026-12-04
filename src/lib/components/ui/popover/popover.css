@@ -1,22 +1,31 @@
 @layer components {
 	:is([data-slot='popover-trigger'], [data-slot='popover-close']) {
+		--btn-bg: var(--surface-outline, var(--background));
+		--btn-bg-hover: var(--accent);
+		--btn-fg: var(--foreground);
+		--btn-border: var(--input);
+
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: calc(var(--spacing-unit) * 2);
 		height: calc(var(--spacing-unit) * 9);
 		padding-inline: calc(var(--spacing-unit) * 3.5);
-		border: var(--border-width) solid var(--input);
+		border: var(--border-width) solid var(--btn-border);
 		border-radius: var(--radius-md);
-		background-color: var(--background);
-		color: var(--foreground);
+		background-color: var(--btn-bg);
+		color: var(--btn-fg);
 		font-family: inherit;
 		font-size: 0.875rem;
 		font-weight: 500;
 		cursor: pointer;
+		transition:
+			background-color 120ms ease,
+			border-color 120ms ease,
+			color 120ms ease;
 
-		&:hover:not([data-disabled]) {
-			background-color: var(--accent);
+		&:hover:not([data-disabled], :disabled) {
+			background-color: var(--btn-bg-hover);
 		}
 
 		&:focus-visible {
@@ -24,10 +33,11 @@
 			outline-offset: 2px;
 		}
 
-		&:is([data-variant='primary'], [data-variant='solid']) {
-			border-color: var(--primary);
-			background-color: var(--primary);
-			color: var(--primary-foreground);
+		&[data-variant='default'] {
+			--btn-bg: var(--primary);
+			--btn-bg-hover: color-mix(in oklch, var(--primary) 88%, var(--background));
+			--btn-fg: var(--primary-foreground);
+			--btn-border: var(--primary);
 		}
 	}
 

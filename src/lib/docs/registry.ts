@@ -15,6 +15,7 @@ export interface ComponentDoc {
 export const DOC_SECTIONS = [
 	{ title: 'Introduction', href: '/docs' },
 	{ title: 'Components', href: '/docs/components' },
+	{ title: 'Blocks', href: '/blocks' },
 	{ title: 'Installation', href: '/docs/installation' },
 	{ title: 'Theming', href: '/docs/theming' },
 	{ title: 'AI & Agents', href: '/docs/agents' },
@@ -58,12 +59,12 @@ export const COMPONENTS: ComponentDoc[] = [
 			'alert/alert-description.svelte',
 			'alert/index.ts'
 		],
-		variants: ['default', 'muted', 'dash', 'destructive'],
+		variants: ['default', 'destructive'],
 		usage: `<script lang="ts">
   import * as Alert from '#lib/components/ui/alert/index.js';
 </script>
 
-<Alert.Root variant="destructive">
+<Alert.Root data-variant="destructive">
   <Alert.Title>Deployment failed</Alert.Title>
   <Alert.Description>Missing required environment variable.</Alert.Description>
 </Alert.Root>`,
@@ -78,7 +79,7 @@ export const COMPONENTS: ComponentDoc[] = [
 		uiSdkEntry: '@ui-sdk/svelte/alert-dialog',
 		isNew: true,
 		files: ['alert-dialog/index.ts', 'dialog/dialog.css'],
-		variants: ['primary', 'solid', 'destructive', 'ghost'],
+		variants: ['default', 'destructive', 'ghost'],
 		usage: `<script lang="ts">
   import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
 </script>
@@ -111,7 +112,7 @@ export const COMPONENTS: ComponentDoc[] = [
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/avatar',
 		files: ['avatar/avatar.css', 'avatar/index.ts'],
-		sizes: ['sm', 'md', 'lg'],
+		sizes: ['default', 'sm', 'lg'],
 		usage: `<script lang="ts">
   import * as Avatar from '#lib/components/ui/avatar/index.js';
 </script>
@@ -124,51 +125,50 @@ export const COMPONENTS: ComponentDoc[] = [
 	{
 		slug: 'badge',
 		name: 'Badge',
-		description: 'Compact label for statuses, metadata, and counts.',
+		description: 'Displays a badge or a component that looks like a badge.',
 		kind: 'presentational',
 		files: ['badge/badge.css', 'badge/badge.svelte', 'badge/index.ts'],
-		variants: ['default', 'secondary', 'outline', 'soft', 'dash', 'destructive'],
-		sizes: ['sm', 'md', 'lg'],
+		variants: ['default', 'secondary', 'destructive', 'outline', 'ghost'],
 		usage: `<script lang="ts">
   import { Badge } from '#lib/components/ui/badge/index.js';
 </script>
 
-<Badge variant="outline">Monochrome</Badge>`,
+<div class="flex flex-wrap items-center gap-2">
+  <Badge>Default</Badge>
+  <Badge data-variant="secondary">Secondary</Badge>
+  <Badge data-variant="destructive">Destructive</Badge>
+  <Badge data-variant="outline">Outline</Badge>
+  <Badge data-variant="ghost">Ghost</Badge>
+</div>`,
 		aiNotes: 'Pure presentational element; also usable without Svelte via <span data-slot="badge">.'
 	},
 	{
 		slug: 'button',
 		name: 'Button',
-		description:
-			'Triggers an action with built-in async pending state, focusable disabled mode, and link rendering.',
+		description: 'Displays a button or a component that looks like a button.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/button',
 		files: ['button/button.css', 'button/index.ts'],
-		variants: [
-			'default',
-			'primary',
-			'solid',
-			'secondary',
-			'outline',
-			'ghost',
-			'soft',
-			'dash',
-			'destructive',
-			'link'
-		],
-		sizes: ['xs', 'sm', 'md', 'lg', 'xl', 'icon', 'icon-sm', 'icon-lg'],
+		variants: ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'],
+		sizes: ['default', 'sm', 'lg', 'icon', 'icon-sm', 'icon-lg'],
 		usage: `<script lang="ts">
+  import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
   import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
-<Button data-variant="primary" data-size="sm">Save changes</Button>`,
+<div class="flex items-center gap-2">
+  <Button data-variant="outline">Button</Button>
+  <Button data-variant="outline" data-size="icon" aria-label="Submit">
+    <ArrowUpIcon aria-hidden="true" />
+  </Button>
+</div>`,
 		aiNotes:
 			'Always use Button (not bare <button>) so runtime agents discover and invoke it via agent.act().'
 	},
 	{
 		slug: 'card',
 		name: 'Card',
-		description: 'Structured container for grouping headers, descriptions, content, and actions.',
+		description: 'Displays a card with header, content, and footer.',
 		kind: 'presentational',
 		files: [
 			'card/card.css',
@@ -180,8 +180,7 @@ export const COMPONENTS: ComponentDoc[] = [
 			'card/card-footer.svelte',
 			'card/index.ts'
 		],
-		variants: ['default', 'muted', 'dash'],
-		sizes: ['sm', 'md', 'lg'],
+		sizes: ['default', 'sm'],
 		usage: `<script lang="ts">
   import * as Card from '#lib/components/ui/card/index.js';
 </script>
@@ -240,19 +239,19 @@ export const COMPONENTS: ComponentDoc[] = [
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/dialog',
 		files: ['dialog/dialog.css', 'dialog/index.ts'],
-		variants: ['primary', 'solid', 'destructive', 'ghost'],
+		variants: ['default', 'destructive', 'ghost'],
 		usage: `<script lang="ts">
   import * as Dialog from '#lib/components/ui/dialog/index.js';
 </script>
 
 <Dialog.Root>
-  <Dialog.Trigger data-variant="primary">Open dialog</Dialog.Trigger>
+  <Dialog.Trigger data-variant="default">Open dialog</Dialog.Trigger>
   <Dialog.Backdrop />
   <Dialog.Content>
     <Dialog.Title>Project details</Dialog.Title>
     <Dialog.Description>Review settings before continuing.</Dialog.Description>
     <div class="flex justify-end gap-2">
-      <Dialog.Close data-variant="primary">Done</Dialog.Close>
+      <Dialog.Close data-variant="default">Done</Dialog.Close>
     </div>
   </Dialog.Content>
 </Dialog.Root>`,
@@ -268,14 +267,56 @@ export const COMPONENTS: ComponentDoc[] = [
 		files: ['dropdown-menu/dropdown-menu.css', 'dropdown-menu/index.ts'],
 		usage: `<script lang="ts">
   import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 </script>
 
 <DropdownMenu.Root>
-  <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
-  <DropdownMenu.Content>
-    <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+  <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+  <DropdownMenu.Content align="start">
+    <DropdownMenu.Group>
+      <DropdownMenu.GroupLabel>My Account</DropdownMenu.GroupLabel>
+      <DropdownMenu.Item value="profile">
+        Profile
+        <DropdownMenu.Shortcut>⇧⌘P</DropdownMenu.Shortcut>
+      </DropdownMenu.Item>
+      <DropdownMenu.Item value="billing">
+        Billing
+        <DropdownMenu.Shortcut>⌘B</DropdownMenu.Shortcut>
+      </DropdownMenu.Item>
+      <DropdownMenu.Item value="settings">
+        Settings
+        <DropdownMenu.Shortcut>⌘S</DropdownMenu.Shortcut>
+      </DropdownMenu.Item>
+    </DropdownMenu.Group>
     <DropdownMenu.Separator />
-    <DropdownMenu.Item data-variant="destructive">Delete</DropdownMenu.Item>
+    <DropdownMenu.Group>
+      <DropdownMenu.Item value="team">Team</DropdownMenu.Item>
+      <DropdownMenu.Sub>
+        <DropdownMenu.SubTrigger>
+          Invite users
+          <ChevronRightIcon aria-hidden="true" />
+        </DropdownMenu.SubTrigger>
+        <DropdownMenu.SubContent>
+          <DropdownMenu.Item value="email">Email</DropdownMenu.Item>
+          <DropdownMenu.Item value="message">Message</DropdownMenu.Item>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item value="more">More...</DropdownMenu.Item>
+        </DropdownMenu.SubContent>
+      </DropdownMenu.Sub>
+      <DropdownMenu.Item value="new-team">
+        New Team
+        <DropdownMenu.Shortcut>⌘+T</DropdownMenu.Shortcut>
+      </DropdownMenu.Item>
+    </DropdownMenu.Group>
+    <DropdownMenu.Separator />
+    <DropdownMenu.Item value="github">GitHub</DropdownMenu.Item>
+    <DropdownMenu.Item value="support">Support</DropdownMenu.Item>
+    <DropdownMenu.Item value="api" disabled>API</DropdownMenu.Item>
+    <DropdownMenu.Separator />
+    <DropdownMenu.Item value="logout">
+      Log out
+      <DropdownMenu.Shortcut>⇧⌘Q</DropdownMenu.Shortcut>
+    </DropdownMenu.Item>
   </DropdownMenu.Content>
 </DropdownMenu.Root>`,
 		aiNotes:
@@ -310,7 +351,7 @@ export const COMPONENTS: ComponentDoc[] = [
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/input',
 		files: ['input/input.css', 'input/index.ts'],
-		sizes: ['sm', 'md', 'lg'],
+		sizes: ['default', 'sm', 'lg'],
 		usage: `<script lang="ts">
   import * as Input from '#lib/components/ui/input/index.js';
 </script>
@@ -355,7 +396,7 @@ export const COMPONENTS: ComponentDoc[] = [
   <Popover.Content>
     <Popover.Title>Layout tokens</Popover.Title>
     <Popover.Description>Adjust canvas spacing and borders.</Popover.Description>
-    <Popover.Close data-variant="primary">Close</Popover.Close>
+    <Popover.Close data-variant="default">Close</Popover.Close>
   </Popover.Content>
 </Popover.Root>`,
 		aiNotes: 'Uses Popover.Title to name the dialog region for screen readers and agents.'
@@ -412,7 +453,7 @@ export const COMPONENTS: ComponentDoc[] = [
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/select',
 		files: ['select/select.css', 'select/index.ts'],
-		sizes: ['sm', 'md', 'lg'],
+		sizes: ['default', 'sm', 'lg'],
 		usage: `<script lang="ts">
   import * as Select from '#lib/components/ui/select/index.js';
 
@@ -494,7 +535,7 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Minimal monochrome SVG indicator for pending operations.',
 		kind: 'presentational',
 		files: ['spinner/spinner.css', 'spinner/spinner.svelte', 'spinner/index.ts'],
-		sizes: ['sm', 'md', 'lg'],
+		sizes: ['default', 'sm', 'lg'],
 		usage: `<script lang="ts">
   import { Spinner } from '#lib/components/ui/spinner/index.js';
 </script>
@@ -617,17 +658,17 @@ export const COMPONENTS: ComponentDoc[] = [
 	{
 		slug: 'toggle',
 		name: 'Toggle',
-		description: 'Two-state pressed button or arrow-key navigated ToggleGroup.',
+		description: 'A two-state button that can be either on or off.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/toggle',
 		files: ['toggle/toggle.css', 'toggle/index.ts'],
-		variants: ['default', 'ghost'],
-		sizes: ['sm', 'md'],
+		variants: ['default', 'outline'],
+		sizes: ['default', 'sm', 'lg'],
 		usage: `<script lang="ts">
   import * as Toggle from '#lib/components/ui/toggle/index.js';
 </script>
 
-<Toggle.Root defaultPressed>Bold</Toggle.Root>`,
+<Toggle.Root data-variant="outline" defaultPressed>Bold</Toggle.Root>`,
 		aiNotes:
 			'Keep the toggle label constant across pressed/unpressed states; aria-pressed communicates state.'
 	},

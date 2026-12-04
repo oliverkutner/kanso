@@ -8,6 +8,7 @@ node_modules
 .cloudflare
 /.svelte-kit
 /build
+/.vitest
 
 # OS
 .DS_Store

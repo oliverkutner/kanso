@@ -61,7 +61,7 @@
 ${closeScript}
 
 <!-- Accessible, pending-aware, agent-operable, 0 B merge runtime -->
-<Button data-variant="primary" data-size="sm" class="uppercase">
+<Button data-size="sm" class="uppercase">
   Deploy
 </Button>`;
 

@@ -1,8 +1,12 @@
 import './input.css';
+import { Input as UiInput } from '@ui-sdk/svelte/input';
+import type { Styled } from '#lib/utils.js';
+import type { SizeOf, VariantOf } from '../contract.js';
+
+export const Input = UiInput as Styled<typeof UiInput, VariantOf<'input'>, SizeOf<'input'>>;
+export { Input as Root };
 
 export {
-	Input,
-	Input as Root,
 	InputGroup,
 	InputGroup as Group,
 	InputClear,

@@ -1,8 +1,12 @@
 import './toggle.css';
+import { Toggle as UiToggle } from '@ui-sdk/svelte/toggle';
+import type { Styled } from '#lib/utils.js';
+import type { SizeOf, VariantOf } from '../contract.js';
+
+export const Toggle = UiToggle as Styled<typeof UiToggle, VariantOf<'toggle'>, SizeOf<'toggle'>>;
+export { Toggle as Root };
 
 export {
-	Toggle,
-	Toggle as Root,
 	ToggleGroup,
 	ToggleGroup as Group,
 	ToggleIcon,

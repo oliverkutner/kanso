@@ -10,18 +10,8 @@
 		background-color: var(--card);
 		color: var(--card-foreground);
 
-		&[data-variant='muted'] {
-			background-color: var(--muted);
-		}
-
-		&[data-variant='dash'] {
-			border-style: dashed;
-			background-color: transparent;
-		}
-
 		&[data-variant='destructive'] {
-			border-color: var(--destructive);
-			border-inline-start-width: 3px;
+			border-color: color-mix(in oklch, var(--destructive) 45%, var(--border));
 			color: var(--destructive-text);
 		}
 	}

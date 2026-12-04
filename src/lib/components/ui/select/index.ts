@@ -1,4 +1,14 @@
 import './select.css';
+import { SelectTrigger as UiSelectTrigger } from '@ui-sdk/svelte/select';
+import type { Styled } from '#lib/utils.js';
+import type { SizeOf, VariantOf } from '../contract.js';
+
+export const SelectTrigger = UiSelectTrigger as Styled<
+	typeof UiSelectTrigger,
+	VariantOf<'select-trigger'>,
+	SizeOf<'select-trigger'>
+>;
+export { SelectTrigger as Trigger };
 
 export {
 	Select,
@@ -41,8 +51,6 @@ export {
 	SelectSeparator as Separator,
 	SelectStatus,
 	SelectStatus as Status,
-	SelectTrigger,
-	SelectTrigger as Trigger,
 	SelectValue,
 	SelectValue as Value,
 	SelectValueIcon,

@@ -6,4 +6,4 @@ export { default as CardTitle, default as Title } from './card-title.svelte';
 export { default as CardDescription, default as Description } from './card-description.svelte';
 export { default as CardContent, default as Content } from './card-content.svelte';
 export { default as CardFooter, default as Footer } from './card-footer.svelte';
-export type { CardSize, CardVariant } from './card.svelte';
+export type { CardSize } from './card.svelte';

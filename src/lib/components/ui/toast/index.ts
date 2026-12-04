@@ -1,4 +1,20 @@
 import './toast.css';
+import { ToastAction as UiToastAction, ToastClose as UiToastClose } from '@ui-sdk/svelte/toast';
+import type { Styled } from '#lib/utils.js';
+import type { SizeOf, VariantOf } from '../contract.js';
+
+export const ToastAction = UiToastAction as Styled<
+	typeof UiToastAction,
+	VariantOf<'toast-action'>,
+	SizeOf<'toast-action'>
+>;
+export { ToastAction as Action };
+export const ToastClose = UiToastClose as Styled<
+	typeof UiToastClose,
+	VariantOf<'toast-close'>,
+	SizeOf<'toast-close'>
+>;
+export { ToastClose as Close };
 
 export {
 	Toast,
@@ -9,10 +25,6 @@ export {
 	ToastTitle as Title,
 	ToastDescription,
 	ToastDescription as Description,
-	ToastAction,
-	ToastAction as Action,
-	ToastClose,
-	ToastClose as Close,
 	toast,
 	createToaster
 } from '@ui-sdk/svelte/toast';

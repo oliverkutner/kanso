@@ -1,17 +1,15 @@
 @layer components {
 	[data-slot='badge'] {
-		--badge-h: calc(var(--spacing-unit) * 5.5);
-		--badge-px: calc(var(--spacing-unit) * 2);
 		--badge-bg: var(--primary);
 		--badge-fg: var(--primary-foreground);
-		--badge-border: var(--primary);
+		--badge-border: transparent;
 
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: calc(var(--spacing-unit) * 1);
-		height: var(--badge-h);
-		padding-inline: var(--badge-px);
+		height: calc(var(--spacing-unit) * 5.5);
+		padding-inline: calc(var(--spacing-unit) * 2.25);
 		border: var(--border-width) solid var(--badge-border);
 		border-radius: var(--radius-sm);
 		background-color: var(--badge-bg);
@@ -20,48 +18,33 @@
 		font-weight: 500;
 		line-height: 1;
 		white-space: nowrap;
+		transition:
+			background-color 120ms ease,
+			color 120ms ease;
 
 		&[data-variant='secondary'] {
 			--badge-bg: var(--secondary);
 			--badge-fg: var(--secondary-foreground);
-			--badge-border: var(--border);
+		}
+
+		&[data-variant='destructive'] {
+			--badge-bg: color-mix(in oklch, var(--destructive) 12%, transparent);
+			--badge-fg: var(--destructive-text);
 		}
 
 		&[data-variant='outline'] {
 			--badge-bg: transparent;
 			--badge-fg: var(--foreground);
-			--badge-border: var(--input);
+			--badge-border: var(--border);
 		}
 
-		&[data-variant='soft'] {
-			--badge-bg: var(--muted);
-			--badge-fg: var(--foreground);
-			--badge-border: transparent;
-		}
-
-		&[data-variant='dash'] {
+		&[data-variant='ghost'] {
 			--badge-bg: transparent;
 			--badge-fg: var(--foreground);
-			--badge-border: var(--input);
-			border-style: dashed;
-		}
 
-		&[data-variant='destructive'] {
-			--badge-bg: var(--destructive);
-			--badge-fg: var(--destructive-foreground);
-			--badge-border: var(--destructive);
-		}
-
-		&[data-size='sm'] {
-			--badge-h: calc(var(--spacing-unit) * 5);
-			--badge-px: calc(var(--spacing-unit) * 1.5);
-			font-size: 0.6875rem;
-		}
-
-		&[data-size='lg'] {
-			--badge-h: calc(var(--spacing-unit) * 6.5);
-			--badge-px: calc(var(--spacing-unit) * 2.5);
-			font-size: 0.8125rem;
+			&:hover {
+				background-color: var(--accent);
+			}
 		}
 	}
 }

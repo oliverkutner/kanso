@@ -3,14 +3,13 @@
 	import { componentToMarkdown } from '#lib/docs/registry.js';
 	import CodeBlock from '#lib/docs/CodeBlock.svelte';
 	import ComponentPreview from '#lib/docs/ComponentPreview.svelte';
+	import DocsPageActions from '#lib/docs/DocsPageActions.svelte';
+	import DocsToc from '#lib/docs/DocsToc.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
-	import * as Toast from '#lib/components/ui/toast/index.js';
-	import CopyIcon from '@lucide/svelte/icons/copy';
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
+	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
 	import CodeIcon from '@lucide/svelte/icons/code';
 	import type { PageProps } from './$types';
 
@@ -18,101 +17,55 @@
 
 	let codeExpanded = $state(false);
 
+	const markdown = $derived(componentToMarkdown(data.doc));
+	const tocItems = $derived([
+		{ id: 'preview', label: 'Preview' },
+		{ id: 'installation', label: 'Installation' },
+		{ id: 'usage', label: 'Usage' },
+		...(data.doc.slug === 'button' ? [{ id: 'examples', label: 'Examples' }] : []),
+		{ id: 'modifiers', label: 'Modifiers & AI Notes' }
+	]);
+
 	$effect(() => {
 		void data.doc.slug;
 		codeExpanded = false;
 	});
-
-	async function copyMarkdown() {
-		await navigator.clipboard.writeText(componentToMarkdown(data.doc));
-		Toast.toast.success(`Copied ${data.doc.name} markdown for AI`);
-	}
-
-	async function copyUsage() {
-		await navigator.clipboard.writeText(data.doc.usage);
-		Toast.toast.success('Copied usage snippet');
-	}
 </script>
 
 <svelte:head>
 	<title>{data.doc.name} — Kanso UI</title>
 </svelte:head>
 
-<div class="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,48rem)_180px] xl:justify-between">
-	<article class="flex min-w-0 flex-col gap-10">
+<div class="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_200px]">
+	<article class="mx-auto flex w-full max-w-[42rem] min-w-0 flex-col gap-10">
 		<header class="flex flex-col gap-4">
-			<div class="flex flex-wrap items-start justify-between gap-4">
-				<div class="flex max-w-lg flex-col gap-2">
+			<div class="flex flex-col gap-3">
+				<div class="flex items-center justify-between gap-4">
 					<h1 class="text-3xl font-semibold tracking-tight">{data.doc.name}</h1>
-					<p class="text-[15px] leading-relaxed text-muted-foreground">{data.doc.description}</p>
+					<DocsPageActions
+						{markdown}
+						copyMessage="Copied {data.doc.name} markdown for AI"
+						usageCode={data.doc.usage}
+						prev={data.prev ? { label: data.prev.name, slug: data.prev.slug } : undefined}
+						next={data.next ? { label: data.next.name, slug: data.next.slug } : undefined}
+					/>
 				</div>
-
-				<div class="flex items-center gap-1.5">
-					<div class="inline-flex items-center">
-						<Button
-							data-variant="soft"
-							data-size="sm"
-							onclick={copyMarkdown}
-							class="gap-1.5 border border-border/60 px-3 text-xs font-medium"
-						>
-							<CopyIcon class="h-3.5 w-3.5" aria-hidden="true" />
-							<span>Copy Page</span>
-						</Button>
-						<DropdownMenu.Root>
-							<DropdownMenu.Trigger
-								aria-label="More copy options"
-								class="h-8 w-7 border-l-0 border-border/60 bg-muted px-0 text-muted-foreground hover:bg-accent hover:text-foreground"
-							>
-								<ChevronDownIcon class="h-3.5 w-3.5" aria-hidden="true" />
-							</DropdownMenu.Trigger>
-							<DropdownMenu.Content align="end">
-								<DropdownMenu.Item onSelect={copyMarkdown}>Copy Markdown for AI</DropdownMenu.Item>
-								<DropdownMenu.Item onSelect={copyUsage}>Copy Usage Code</DropdownMenu.Item>
-								<DropdownMenu.Item>
-									{#snippet render({ props })}
-										<a {...props} href={resolve('/llms.txt')}>Open llms.txt</a>
-									{/snippet}
-								</DropdownMenu.Item>
-							</DropdownMenu.Content>
-						</DropdownMenu.Root>
-					</div>
-
-					{#if data.prev}
-						{@const prevHref = resolve('/docs/components/[slug]', { slug: data.prev.slug })}
-						<Button data-variant="soft" data-size="icon-sm" class="border border-border/60">
-							{#snippet render({ props })}
-								<a {...props} href={prevHref} aria-label="Previous: {data.prev?.name}">
-									<ArrowLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
-								</a>
-							{/snippet}
-						</Button>
-					{/if}
-					{#if data.next}
-						{@const nextHref = resolve('/docs/components/[slug]', { slug: data.next.slug })}
-						<Button data-variant="soft" data-size="icon-sm" class="border border-border/60">
-							{#snippet render({ props })}
-								<a {...props} href={nextHref} aria-label="Next: {data.next?.name}">
-									<ArrowRightIcon class="h-3.5 w-3.5" aria-hidden="true" />
-								</a>
-							{/snippet}
-						</Button>
-					{/if}
-				</div>
+				<p class="text-[15px] leading-relaxed text-muted-foreground">{data.doc.description}</p>
 			</div>
 
 			<div class="flex flex-wrap items-center gap-2">
 				{#if data.doc.uiSdkEntry}
-					<Badge variant="soft" size="sm" class="font-mono text-muted-foreground">
+					<Badge data-variant="secondary" class="font-mono text-muted-foreground">
 						{data.doc.uiSdkEntry}
 					</Badge>
 				{:else}
-					<Badge variant="soft" size="sm" class="text-muted-foreground">
+					<Badge data-variant="secondary" class="text-muted-foreground">
 						Presentational Svelte 5
 					</Badge>
 				{/if}
 				<a
 					href="#installation"
-					class="inline-flex h-5 items-center gap-1 bg-muted px-2 font-mono text-[11px] font-medium text-muted-foreground hover:text-foreground"
+					class="inline-flex h-5.5 items-center gap-1.5 rounded-md bg-secondary px-2.5 font-mono text-xs font-medium text-muted-foreground hover:text-foreground"
 				>
 					<span>Component Source</span>
 					<CodeIcon class="h-3 w-3" aria-hidden="true" />
@@ -121,8 +74,8 @@
 		</header>
 
 		<section id="preview" class="flex flex-col">
-			<div class="border border-border bg-card">
-				<div class="flex min-h-72 w-full items-center justify-center p-10">
+			<div class="overflow-hidden rounded-lg border border-border bg-background">
+				<div class="flex min-h-[360px] w-full items-center justify-center p-10">
 					<ComponentPreview slug={data.doc.slug} />
 				</div>
 				<div class="border-t border-border">
@@ -136,7 +89,7 @@
 			</div>
 		</section>
 
-		<section id="installation" class="flex flex-col gap-3">
+		<section id="installation" class="flex flex-col gap-4">
 			<h2 class="text-xl font-semibold tracking-tight">Installation</h2>
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				Copy these files into <code class="font-mono text-foreground">src/lib/components/ui/</code>.
@@ -144,33 +97,78 @@
 				<code class="font-mono text-foreground">index.ts</code>
 				for automatic per-component tree-shaking.
 			</p>
-			<CodeBlock code={data.doc.files.map((f) => `src/lib/components/ui/${f}`).join('\n')} />
+			<CodeBlock
+				title="files"
+				code={data.doc.files.map((f) => `src/lib/components/ui/${f}`).join('\n')}
+			/>
 		</section>
 
-		<section id="usage" class="flex flex-col gap-3">
+		<section id="usage" class="flex flex-col gap-4">
 			<h2 class="text-xl font-semibold tracking-tight">Usage</h2>
-			<CodeBlock code={data.doc.usage} />
+			<CodeBlock title="{data.doc.slug}.svelte" code={data.doc.usage} />
 		</section>
 
-		<section id="modifiers" class="flex flex-col gap-3">
+		{#if data.doc.slug === 'button'}
+			<section id="examples" class="flex flex-col gap-6">
+				<h2 class="text-xl font-semibold tracking-tight">Examples</h2>
+
+				<div class="flex flex-col gap-3">
+					<h3 class="text-sm font-medium text-muted-foreground">Variants</h3>
+					<div
+						class="flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-lg border border-border bg-card p-10"
+					>
+						<Button>Default</Button>
+						<Button data-variant="outline">Outline</Button>
+						<Button data-variant="secondary">Secondary</Button>
+						<Button data-variant="ghost">Ghost</Button>
+						<Button data-variant="destructive">Destructive</Button>
+						<Button data-variant="link">Link</Button>
+					</div>
+				</div>
+
+				<div class="flex flex-col gap-3">
+					<h3 class="text-sm font-medium text-muted-foreground">Sizes</h3>
+					<div
+						class="flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-lg border border-border bg-card p-10"
+					>
+						<Button data-variant="outline" data-size="sm">Small</Button>
+						<Button data-variant="outline">Default</Button>
+						<Button data-variant="outline" data-size="lg">Large</Button>
+						<Button data-variant="outline" data-size="icon-sm" aria-label="Small icon">
+							<ArrowUpIcon aria-hidden="true" />
+						</Button>
+						<Button data-variant="outline" data-size="icon" aria-label="Default icon">
+							<ArrowUpIcon aria-hidden="true" />
+						</Button>
+						<Button data-variant="outline" data-size="icon-lg" aria-label="Large icon">
+							<ArrowUpIcon aria-hidden="true" />
+						</Button>
+					</div>
+				</div>
+			</section>
+		{/if}
+
+		<section id="modifiers" class="flex flex-col gap-4">
 			<h2 class="text-xl font-semibold tracking-tight">Modifiers & AI Notes</h2>
 			{#if data.doc.variants?.length}
-				<div class="flex flex-wrap items-center gap-1.5">
+				<div class="flex flex-wrap items-center gap-2">
 					<span class="mr-1 font-mono text-xs text-muted-foreground">data-variant</span>
 					{#each data.doc.variants as v (v)}
-						<Badge variant="outline" size="sm" class="font-mono">{v}</Badge>
+						<Badge data-variant="outline" class="font-mono">{v}</Badge>
 					{/each}
 				</div>
 			{/if}
 			{#if data.doc.sizes?.length}
-				<div class="flex flex-wrap items-center gap-1.5">
+				<div class="flex flex-wrap items-center gap-2">
 					<span class="mr-1 font-mono text-xs text-muted-foreground">data-size</span>
 					{#each data.doc.sizes as s (s)}
-						<Badge variant="outline" size="sm" class="font-mono">{s}</Badge>
+						<Badge data-variant="outline" class="font-mono">{s}</Badge>
 					{/each}
 				</div>
 			{/if}
-			<p class="border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground">
+			<p
+				class="rounded-md border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground"
+			>
 				<strong class="font-medium text-foreground">Agent readiness:</strong>
 				{data.doc.aiNotes}
 			</p>
@@ -200,13 +198,5 @@
 		</footer>
 	</article>
 
-	<aside aria-label="On this page" class="hidden xl:sticky xl:top-24 xl:block xl:self-start">
-		<p class="pb-2.5 text-xs font-medium text-muted-foreground">On This Page</p>
-		<nav class="flex flex-col gap-2 text-[13px] text-muted-foreground">
-			<a href="#preview" class="transition-colors hover:text-foreground">Preview</a>
-			<a href="#installation" class="transition-colors hover:text-foreground">Installation</a>
-			<a href="#usage" class="transition-colors hover:text-foreground">Usage</a>
-			<a href="#modifiers" class="transition-colors hover:text-foreground">Modifiers & AI Notes</a>
-		</nav>
-	</aside>
+	<DocsToc items={tocItems} />
 </div>

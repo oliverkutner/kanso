@@ -16,12 +16,12 @@
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 </script>
 
-<main class="mx-auto flex max-w-[1440px] flex-col gap-12 px-6 py-12">
-	<section class="flex flex-col gap-5 border-b border-border pb-10">
+<main class="mx-auto flex max-w-6xl flex-col gap-20 px-8 py-20">
+	<section class="flex flex-col gap-6">
 		<div class="flex flex-wrap items-center gap-2">
-			<Badge variant="outline">Svelte 5 + SvelteKit 3</Badge>
-			<Badge variant="soft">Tailwind v4</Badge>
-			<Badge variant="dash">Zero tailwind-merge</Badge>
+			<Badge data-variant="outline">Svelte 5 + SvelteKit 3</Badge>
+			<Badge data-variant="secondary">Tailwind v4</Badge>
+			<Badge data-variant="secondary">Zero tailwind-merge</Badge>
 		</div>
 		<h1 class="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
 			The leanest, CSS-first, AI-ready UI library for Svelte.
@@ -30,8 +30,8 @@
 			Kanso pairs @ui-sdk/svelte's accessible, agent-ready primitives with daisyUI-simple @layer
 			components CSS and shadcn-svelte code ownership. Zero corner radius by default.
 		</p>
-		<div class="flex flex-wrap gap-3 pt-1">
-			<Button data-variant="primary">
+		<div class="flex flex-wrap gap-3 pt-2">
+			<Button>
 				{#snippet render({ props })}
 					<a {...props} href={resolve('/docs')}>Read the Docs</a>
 				{/snippet}
@@ -54,7 +54,7 @@
 		</div>
 	</section>
 
-	<section class="grid gap-6 lg:grid-cols-3">
+	<section class="grid gap-8 lg:grid-cols-3">
 		<Card.Root>
 			<Card.Header>
 				<Card.Title>Zero-Wrapper Actions</Card.Title>
@@ -62,9 +62,9 @@
 			</Card.Header>
 			<Card.Content>
 				<div class="flex flex-wrap gap-2">
-					<Button data-variant="primary" data-size="sm">Primary</Button>
+					<Button data-size="sm">Default</Button>
 					<Button data-variant="outline" data-size="sm">Outline</Button>
-					<Button data-variant="dash" data-size="sm">Dash</Button>
+					<Button data-variant="secondary" data-size="sm">Secondary</Button>
 					<Button data-variant="destructive" data-size="sm">Destructive</Button>
 				</div>
 				<div class="flex flex-wrap gap-2 pt-2">
@@ -81,7 +81,7 @@
 								<Input defaultValue="https://kanso.dev/llms.txt" readonly />
 							</Field.Root>
 							<div class="flex justify-end gap-2">
-								<Dialog.Close data-variant="primary">Done</Dialog.Close>
+								<Dialog.Close data-variant="default">Done</Dialog.Close>
 							</div>
 						</Dialog.Content>
 					</Dialog.Root>
@@ -133,7 +133,7 @@
 				</Card.Description>
 			</Card.Header>
 			<Card.Content>
-				<div class="flex flex-col gap-3">
+				<div class="flex flex-col gap-4">
 					<label class="inline-flex items-center justify-between text-sm">
 						<span>Agent WebMCP Bridge</span>
 						<Switch.Root defaultChecked><Switch.Thumb /></Switch.Root>

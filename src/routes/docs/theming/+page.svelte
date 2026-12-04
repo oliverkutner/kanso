@@ -1,5 +1,14 @@
 <script lang="ts">
 	import CodeBlock from '#lib/docs/CodeBlock.svelte';
+	import DocsPageActions from '#lib/docs/DocsPageActions.svelte';
+	import DocsToc from '#lib/docs/DocsToc.svelte';
+
+	const tocItems = [
+		{ id: 'convention', label: 'Convention' },
+		{ id: 'variables', label: 'List of variables' },
+		{ id: 'charts', label: 'Chart tokens' },
+		{ id: 'custom-colors', label: 'Adding new colors' }
+	];
 
 	const tokens = [
 		{ name: '--background', bg: 'bg-background', fg: 'text-foreground', label: 'Background' },
@@ -76,16 +85,30 @@
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
 }`;
+	const pageMarkdown = `# Theming — Kanso UI
+
+Using CSS variables and OKLCH tokens in src/routes/layout.css, aligned with shadcn-svelte and Tailwind CSS v4.
+
+\`\`\`css
+${cssVariablesSnippet}
+\`\`\``;
 </script>
 
 <svelte:head>
 	<title>Theming — Kanso UI</title>
 </svelte:head>
 
-<div class="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,48rem)_180px] xl:justify-between">
-	<article class="flex min-w-0 flex-col gap-10">
-		<header class="flex flex-col gap-2">
-			<h1 class="text-3xl font-semibold tracking-tight">Theming</h1>
+<div class="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_200px]">
+	<article class="mx-auto flex w-full max-w-[42rem] min-w-0 flex-col gap-10">
+		<header class="flex flex-col gap-3">
+			<div class="flex items-center justify-between gap-4">
+				<h1 class="text-3xl font-semibold tracking-tight">Theming</h1>
+				<DocsPageActions
+					markdown={pageMarkdown}
+					prev={{ label: 'Installation', route: '/docs/installation' }}
+					next={{ label: 'AI & Agents', route: '/docs/agents' }}
+				/>
+			</div>
 			<p class="text-[15px] leading-relaxed text-muted-foreground">
 				Using CSS variables and OKLCH tokens in <code class="font-mono text-foreground">
 					src/routes/layout.css
@@ -128,7 +151,7 @@
 				<code class="font-mono text-foreground">[data-theme='dark']</code> via
 				<code class="font-mono text-foreground">@custom-variant dark</code>.
 			</p>
-			<CodeBlock code={cssVariablesSnippet} />
+			<CodeBlock title="src/routes/layout.css" code={cssVariablesSnippet} />
 		</section>
 
 		<section id="charts" class="flex flex-col gap-3">
@@ -156,17 +179,9 @@
 				Tailwind v4 utility (<code class="font-mono text-foreground">bg-warning</code>,
 				<code class="font-mono text-foreground">text-warning-foreground</code>).
 			</p>
-			<CodeBlock code={customColorSnippet} />
+			<CodeBlock title="src/routes/layout.css" code={customColorSnippet} />
 		</section>
 	</article>
 
-	<aside aria-label="On this page" class="hidden xl:sticky xl:top-24 xl:block xl:self-start">
-		<p class="pb-2.5 text-xs font-medium text-muted-foreground">On This Page</p>
-		<nav class="flex flex-col gap-2 text-[13px] text-muted-foreground">
-			<a href="#convention" class="transition-colors hover:text-foreground">Convention</a>
-			<a href="#variables" class="transition-colors hover:text-foreground">List of variables</a>
-			<a href="#charts" class="transition-colors hover:text-foreground">Chart tokens</a>
-			<a href="#custom-colors" class="transition-colors hover:text-foreground">Adding new colors</a>
-		</nav>
-	</aside>
+	<DocsToc items={tocItems} />
 </div>

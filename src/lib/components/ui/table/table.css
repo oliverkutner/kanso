@@ -49,11 +49,9 @@
 		height: calc(var(--spacing-unit) * 10);
 		padding-inline: calc(var(--spacing-unit) * 3);
 		color: var(--muted-foreground);
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.02em;
+		font-size: 0.8125rem;
+		font-weight: 500;
 		text-align: start;
-		text-transform: uppercase;
 		white-space: nowrap;
 	}
 

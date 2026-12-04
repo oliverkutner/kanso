@@ -1,12 +1,20 @@
 import './tabs.css';
+import { TabsList as UiTabsList } from '@ui-sdk/svelte/tabs';
+import type { Styled } from '#lib/utils.js';
+import type { SizeOf, VariantOf } from '../contract.js';
+
+export const TabsList = UiTabsList as Styled<
+	typeof UiTabsList,
+	VariantOf<'tabs-list'>,
+	SizeOf<'tabs-list'>
+>;
+export { TabsList as List };
 
 export {
 	Tabs,
 	Tabs as Root,
 	TabsIndicator,
 	TabsIndicator as Indicator,
-	TabsList,
-	TabsList as List,
 	TabsPanel,
 	TabsPanel as Panel,
 	TabsTab,

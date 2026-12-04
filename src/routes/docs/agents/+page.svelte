@@ -4,7 +4,11 @@
 	import * as v from 'valibot';
 	import { createAgent } from '@ui-sdk/svelte/agent';
 	import { fieldProps, selectControlProps, textControlProps } from '#lib/form.js';
+	import DocsPageActions from '#lib/docs/DocsPageActions.svelte';
+	import DocsToc from '#lib/docs/DocsToc.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
+
+	const tocItems = [{ id: 'demo', label: 'Live Agent Runner' }];
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
@@ -73,16 +77,27 @@
 			: `Agent stopped: ${res.error?.message ?? 'Unknown error'}`;
 		refreshSnapshot();
 	}
+
+	const pageMarkdown = `# AI & Agents — Kanso UI
+
+Every interactive Kanso component is built on @ui-sdk/svelte and discoverable via createAgent() and WebMCP, paired with @formisch/svelte + Valibot schema validation and /llms.txt.`;
 </script>
 
 <svelte:head>
 	<title>AI & Agents — Kanso UI</title>
 </svelte:head>
 
-<div class="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,48rem)_180px] xl:justify-between">
-	<article class="flex min-w-0 flex-col gap-10">
-		<header class="flex flex-col gap-2">
-			<h1 class="text-3xl font-semibold tracking-tight">AI & Agents</h1>
+<div class="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_200px]">
+	<article class="mx-auto flex w-full max-w-[42rem] min-w-0 flex-col gap-10">
+		<header class="flex flex-col gap-3">
+			<div class="flex items-center justify-between gap-4">
+				<h1 class="text-3xl font-semibold tracking-tight">AI & Agents</h1>
+				<DocsPageActions
+					markdown={pageMarkdown}
+					prev={{ label: 'Theming', route: '/docs/theming' }}
+					next={{ label: 'Components', route: '/docs/components' }}
+				/>
+			</div>
 			<p class="text-[15px] leading-relaxed text-muted-foreground">
 				Every interactive Kanso component preserves @ui-sdk/svelte's runtime agent bridge (<code
 					class="font-mono text-foreground"
@@ -164,7 +179,7 @@
 						</FormField>
 
 						<div class="flex justify-end pt-2">
-							<Button type="submit" data-variant="primary">Create project</Button>
+							<Button type="submit">Create project</Button>
 						</div>
 
 						{#if submitted}
@@ -185,9 +200,7 @@
 				</Card.Header>
 				<Card.Content>
 					<div class="flex flex-wrap gap-2">
-						<Button data-variant="primary" data-size="sm" onclick={runAgentFill}>
-							Run Agent Form Fill
-						</Button>
+						<Button data-size="sm" onclick={runAgentFill}>Run Agent Form Fill</Button>
 						<Button data-variant="outline" data-size="sm" onclick={refreshSnapshot}>
 							Refresh Snapshot
 						</Button>
@@ -202,10 +215,5 @@
 		</section>
 	</article>
 
-	<aside aria-label="On this page" class="hidden xl:sticky xl:top-24 xl:block xl:self-start">
-		<p class="pb-2.5 text-xs font-medium text-muted-foreground">On This Page</p>
-		<nav class="flex flex-col gap-2 text-[13px] text-muted-foreground">
-			<a href="#demo" class="transition-colors hover:text-foreground">Live Agent Runner</a>
-		</nav>
-	</aside>
+	<DocsToc items={tocItems} />
 </div>
