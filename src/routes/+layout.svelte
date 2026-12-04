@@ -1,5 +1,6 @@
 <script lang="ts">
 	import './layout.css';
+	import { tick } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -23,6 +24,15 @@
 	const radius = usePreference(radiusPreference);
 
 	let sidebarCollapsed = $state(false);
+	let expandButton = $state<HTMLButtonElement>();
+	let collapseButton = $state<HTMLButtonElement>();
+
+	/* The pressed button is replaced by its counterpart, so move focus there instead of losing it. */
+	async function setSidebarCollapsed(collapsed: boolean) {
+		sidebarCollapsed = collapsed;
+		await tick();
+		(collapsed ? expandButton : collapseButton)?.focus();
+	}
 	let menuOpen = $state(false);
 
 	$effect(() => {
@@ -201,68 +211,68 @@
 			</Dialog.Content>
 		</Dialog.Root>
 
-		{#if !sidebarCollapsed}
-			<aside
-				aria-label="Primary sidebar"
-				class="hidden h-dvh w-[228px] shrink-0 flex-col justify-between border-r border-border/80 bg-sidebar p-4 lg:sticky lg:top-0 lg:flex"
-			>
-				<div class="flex items-center justify-between pb-5">
-					<a
-						href={resolve('/')}
-						class="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground"
+		<!-- Collapsing narrows the sidebar to a rail instead of removing it, so the page never jumps down. -->
+		<aside
+			aria-label="Primary sidebar"
+			class={[
+				'hidden h-dvh shrink-0 overflow-hidden border-r border-border/80 bg-sidebar transition-[width] duration-200 ease-out motion-reduce:transition-none lg:sticky lg:top-0 lg:flex',
+				sidebarCollapsed ? 'w-[52px]' : 'w-[228px]'
+			]}
+		>
+			{#if sidebarCollapsed}
+				<div class="flex w-[52px] flex-col items-center gap-1 py-4">
+					<button
+						type="button"
+						aria-label="Expand sidebar"
+						aria-expanded="false"
+						bind:this={expandButton}
+						onclick={() => setSidebarCollapsed(false)}
+						class="inline-flex h-7 w-7 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
 					>
-						<span
-							class="inline-flex h-5 w-5 items-center justify-center bg-foreground text-[11px] font-bold text-background"
-							aria-hidden="true"
-						>
-							K
-						</span>
-						<span>Kanso</span>
-					</a>
-					<div class="flex items-center gap-0.5">
-						<SearchDialog compact />
-						<button
-							type="button"
-							aria-label="Collapse sidebar"
-							onclick={() => (sidebarCollapsed = true)}
-							class="inline-flex h-7 w-7 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
-						>
-							<PanelLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
-						</button>
-					</div>
+						<PanelLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
+					</button>
+					<SearchDialog compact />
 				</div>
-
-				<div class="relative min-h-0 flex-1">
-					<nav
-						aria-label="Main navigation"
-						class="kanso-no-scrollbar relative flex h-full flex-col gap-6 overflow-y-auto overscroll-contain pt-2 pb-10"
-					>
-						<div class="flex flex-col gap-1.5">
-							{#each primaryLinks as link (link.href)}
-								{@const active = page.url.pathname === link.href}
-								<a
-									href={resolve(link.href)}
-									class={[
-										'text-[13.5px] leading-snug transition-colors',
-										active
-											? 'font-medium text-foreground'
-											: 'text-muted-foreground hover:text-foreground'
-									]}
-								>
-									{link.label}
-								</a>
-							{/each}
+			{:else}
+				<div class="flex h-full w-[228px] shrink-0 flex-col justify-between p-4">
+					<div class="flex items-center justify-between pb-5">
+						<a
+							href={resolve('/')}
+							class="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground"
+						>
+							<span
+								class="inline-flex h-5 w-5 items-center justify-center bg-foreground text-[11px] font-bold text-background"
+								aria-hidden="true"
+							>
+								K
+							</span>
+							<span>Kanso</span>
+						</a>
+						<div class="flex items-center gap-0.5">
+							<SearchDialog compact />
+							<button
+								type="button"
+								aria-label="Collapse sidebar"
+								aria-expanded="true"
+								bind:this={collapseButton}
+								onclick={() => setSidebarCollapsed(true)}
+								class="inline-flex h-7 w-7 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
+							>
+								<PanelLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
+							</button>
 						</div>
+					</div>
 
-						<div class="flex flex-col gap-2">
-							<p class="text-[11px] font-medium tracking-wider text-muted-foreground/70 uppercase">
-								Guides
-							</p>
+					<div class="relative min-h-0 flex-1">
+						<nav
+							aria-label="Main navigation"
+							class="kanso-no-scrollbar relative flex h-full flex-col gap-6 overflow-y-auto overscroll-contain pt-2 pb-10"
+						>
 							<div class="flex flex-col gap-1.5">
-								{#each guideLinks as section (section.href)}
-									{@const active = page.url.pathname === section.href}
+								{#each primaryLinks as link (link.href)}
+									{@const active = page.url.pathname === link.href}
 									<a
-										href={resolve(section.href)}
+										href={resolve(link.href)}
 										class={[
 											'text-[13.5px] leading-snug transition-colors',
 											active
@@ -270,121 +280,132 @@
 												: 'text-muted-foreground hover:text-foreground'
 										]}
 									>
-										{section.label}
+										{link.label}
 									</a>
 								{/each}
 							</div>
-						</div>
 
-						<div class="flex flex-col gap-2">
-							<p class="text-[11px] font-medium tracking-wider text-muted-foreground/70 uppercase">
-								Components
-							</p>
-							<div class="flex flex-col gap-1.5">
-								{#each COMPONENTS as item (item.slug)}
-									{@const href = resolve('/docs/components/[slug]', { slug: item.slug })}
-									{@const active = page.url.pathname === href}
-									<a
-										{href}
-										class={[
-											'inline-flex items-center gap-2 text-[13.5px] leading-snug transition-colors',
-											active
-												? 'font-medium text-foreground'
-												: 'text-muted-foreground hover:text-foreground'
-										]}
-									>
-										<span>{item.name}</span>
-										{#if item.isNew}
-											<span class="h-1.5 w-1.5 bg-foreground/60" aria-hidden="true"></span>
-											<span class="sr-only">(new)</span>
-										{/if}
-									</a>
-								{/each}
+							<div class="flex flex-col gap-2">
+								<p
+									class="text-[11px] font-medium tracking-wider text-muted-foreground/70 uppercase"
+								>
+									Guides
+								</p>
+								<div class="flex flex-col gap-1.5">
+									{#each guideLinks as section (section.href)}
+										{@const active = page.url.pathname === section.href}
+										<a
+											href={resolve(section.href)}
+											class={[
+												'text-[13.5px] leading-snug transition-colors',
+												active
+													? 'font-medium text-foreground'
+													: 'text-muted-foreground hover:text-foreground'
+											]}
+										>
+											{section.label}
+										</a>
+									{/each}
+								</div>
 							</div>
-						</div>
-					</nav>
-					<div
-						class="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-sidebar to-transparent"
-						aria-hidden="true"
-					></div>
-					<div
-						class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-sidebar to-transparent"
-						aria-hidden="true"
-					></div>
-				</div>
 
-				<div class="flex flex-col gap-3 border-t border-sidebar-border/80 pt-3.5">
-					<div class="flex flex-col gap-1.5 text-[13px]">
-						<a
-							href="https://github.com/oliverkutner/kanso"
-							target="_blank"
-							rel="external noreferrer"
-							class="text-muted-foreground transition-colors hover:text-foreground"
-						>
-							GitHub
-						</a>
-						<a
-							href="mailto:oliverkutner@gmail.com"
-							class="text-muted-foreground transition-colors hover:text-foreground"
-						>
-							Support
-						</a>
+							<div class="flex flex-col gap-2">
+								<p
+									class="text-[11px] font-medium tracking-wider text-muted-foreground/70 uppercase"
+								>
+									Components
+								</p>
+								<div class="flex flex-col gap-1.5">
+									{#each COMPONENTS as item (item.slug)}
+										{@const href = resolve('/docs/components/[slug]', { slug: item.slug })}
+										{@const active = page.url.pathname === href}
+										<a
+											{href}
+											class={[
+												'inline-flex items-center gap-2 text-[13.5px] leading-snug transition-colors',
+												active
+													? 'font-medium text-foreground'
+													: 'text-muted-foreground hover:text-foreground'
+											]}
+										>
+											<span>{item.name}</span>
+											{#if item.isNew}
+												<span class="h-1.5 w-1.5 bg-foreground/60" aria-hidden="true"></span>
+												<span class="sr-only">(new)</span>
+											{/if}
+										</a>
+									{/each}
+								</div>
+							</div>
+						</nav>
+						<div
+							class="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-sidebar to-transparent"
+							aria-hidden="true"
+						></div>
+						<div
+							class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-sidebar to-transparent"
+							aria-hidden="true"
+						></div>
 					</div>
 
-					<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px]">
-						{#each resourceLinks as link (link.href)}
+					<div class="flex flex-col gap-3 border-t border-sidebar-border/80 pt-3.5">
+						<div class="flex flex-col gap-1.5 text-[13px]">
 							<a
-								href={resolve(link.href)}
+								href="https://github.com/oliverkutner/kanso"
+								target="_blank"
+								rel="external noreferrer"
 								class="text-muted-foreground transition-colors hover:text-foreground"
 							>
-								{link.label}
+								GitHub
 							</a>
-						{/each}
+							<a
+								href="mailto:oliverkutner@gmail.com"
+								class="text-muted-foreground transition-colors hover:text-foreground"
+							>
+								Support
+							</a>
+						</div>
+
+						<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px]">
+							{#each resourceLinks as link (link.href)}
+								<a
+									href={resolve(link.href)}
+									class="text-muted-foreground transition-colors hover:text-foreground"
+								>
+									{link.label}
+								</a>
+							{/each}
+						</div>
+
+						<div class="flex items-center gap-1.5">
+							<button
+								type="button"
+								aria-label={resolvedDark ? 'Switch to light mode' : 'Switch to dark mode'}
+								onclick={toggleTheme}
+								class="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-sidebar-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+							>
+								{#if resolvedDark}
+									<SunIcon class="h-3.5 w-3.5" aria-hidden="true" />
+								{:else}
+									<MoonIcon class="h-3.5 w-3.5" aria-hidden="true" />
+								{/if}
+							</button>
+
+							<button
+								type="button"
+								aria-label="Cycle corner radius"
+								onclick={cycleRadius}
+								class="inline-flex h-7 items-center justify-center rounded-sm border border-sidebar-border px-2 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+							>
+								Radius {radiusModes.find((r) => r.value === radius.current.value)?.label ?? '0px'}
+							</button>
+						</div>
 					</div>
-
-					<div class="flex items-center gap-1.5">
-						<button
-							type="button"
-							aria-label={resolvedDark ? 'Switch to light mode' : 'Switch to dark mode'}
-							onclick={toggleTheme}
-							class="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-sidebar-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-						>
-							{#if resolvedDark}
-								<SunIcon class="h-3.5 w-3.5" aria-hidden="true" />
-							{:else}
-								<MoonIcon class="h-3.5 w-3.5" aria-hidden="true" />
-							{/if}
-						</button>
-
-						<button
-							type="button"
-							aria-label="Cycle corner radius"
-							onclick={cycleRadius}
-							class="inline-flex h-7 items-center justify-center rounded-sm border border-sidebar-border px-2 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-						>
-							Radius {radiusModes.find((r) => r.value === radius.current.value)?.label ?? '0px'}
-						</button>
-					</div>
-				</div>
-			</aside>
-		{/if}
-
-		<main class="relative flex min-h-dvh min-w-0 flex-1 flex-col bg-background">
-			{#if sidebarCollapsed}
-				<div class="sticky top-0 z-30 hidden items-center gap-0.5 bg-background p-4 lg:flex">
-					<button
-						type="button"
-						aria-label="Expand sidebar"
-						aria-expanded="false"
-						onclick={() => (sidebarCollapsed = false)}
-						class="inline-flex h-7 w-7 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
-					>
-						<PanelLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
-					</button>
-					<SearchDialog compact />
 				</div>
 			{/if}
+		</aside>
 
+		<main class="relative flex min-h-dvh min-w-0 flex-1 flex-col bg-background">
 			<div class="flex-1">
 				{@render children()}
 			</div>
