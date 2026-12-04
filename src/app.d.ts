@@ -15,19 +15,19 @@ declare module 'svelte/elements' {
 	interface HTMLAttributes<T> {
 		'data-variant'?:
 			| 'default'
-			| 'primary'
-			| 'solid'
 			| 'secondary'
 			| 'outline'
 			| 'ghost'
-			| 'soft'
-			| 'dash'
 			| 'destructive'
 			| 'link'
 			| 'underline'
-			| 'muted'
 			| (string & {});
-		'data-size'?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'icon' | 'icon-sm' | 'icon-lg' | (string & {});
+		'data-size'?: 'default' | 'sm' | 'lg' | 'icon' | 'icon-sm' | 'icon-lg' | (string & {});
+	}
+
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	interface SVGAttributes<T> {
+		'data-size'?: 'default' | 'sm' | 'lg' | (string & {});
 	}
 }
 

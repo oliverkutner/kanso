@@ -6,12 +6,19 @@
 
 	interface Props {
 		code: string;
+		title?: string;
 		collapsible?: boolean;
 		expanded?: boolean;
 		bordered?: boolean;
 	}
 
-	let { code, collapsible = false, expanded = $bindable(false), bordered = true }: Props = $props();
+	let {
+		code,
+		title,
+		collapsible = false,
+		expanded = $bindable(false),
+		bordered = true
+	}: Props = $props();
 
 	let copied = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -31,55 +38,71 @@
 </script>
 
 <div
-	class={['relative bg-muted/45 font-mono text-xs leading-6', bordered && 'border border-border']}
+	class={[
+		'relative bg-muted/35 font-mono text-[13px] leading-6',
+		bordered && 'overflow-hidden rounded-md border border-border'
+	]}
 >
-	{#if !collapsible || expanded}
-		<Button
-			data-variant="ghost"
-			data-size="icon-sm"
-			aria-label="Copy code"
-			onclick={copy}
-			class="absolute top-2.5 right-2.5 z-10 h-7 w-7 text-muted-foreground hover:bg-background hover:text-foreground"
-		>
-			{#if copied}
-				<CheckIcon class="h-3.5 w-3.5" aria-hidden="true" />
-			{:else}
-				<CopyIcon class="h-3.5 w-3.5" aria-hidden="true" />
-			{/if}
-		</Button>
+	{#if title && bordered}
+		<div class="flex items-center justify-between border-b border-border/80 bg-muted/50 px-4 py-2">
+			<span class="font-mono text-xs text-muted-foreground">{title}</span>
+		</div>
 	{/if}
 
-	<div
-		class={[
-			'overflow-x-auto px-4 py-3.5 pr-12',
-			collapsible &&
-				!expanded &&
-				'overflow-hidden [mask-image:linear-gradient(to_bottom,black_25%,transparent_100%)]'
-		]}
-	>
-		<pre class="m-0"><code class="grid grid-cols-[auto_1fr] gap-x-5"
-				>{#each visibleLines as line, idx (idx)}<span
-						class="text-right text-muted-foreground/60 select-none">{idx + 1}</span
-					><span class="text-foreground">{line || ' '}</span>{/each}</code
-			></pre>
-	</div>
-
-	{#if collapsible && !expanded}
-		<div class="absolute inset-0 flex items-center justify-center">
+	<div class="relative">
+		{#if !collapsible || expanded}
 			<Button
-				data-variant="outline"
-				data-size="sm"
-				onclick={() => (expanded = true)}
-				class="bg-background text-xs shadow-xs"
+				data-variant="ghost"
+				data-size="icon-sm"
+				aria-label="Copy code"
+				onclick={copy}
+				class="absolute top-3 right-3 z-10 h-7 w-7 text-muted-foreground hover:bg-background hover:text-foreground"
 			>
-				View Code
+				{#if copied}
+					<CheckIcon class="h-3.5 w-3.5" aria-hidden="true" />
+				{:else}
+					<CopyIcon class="h-3.5 w-3.5" aria-hidden="true" />
+				{/if}
 			</Button>
+		{/if}
+
+		<div
+			class={[
+				'overflow-x-auto px-5 py-4 pr-14',
+				collapsible && !expanded && 'h-[112px] overflow-hidden'
+			]}
+		>
+			<pre class="m-0"><code class="grid grid-cols-[auto_1fr] gap-x-5"
+					>{#each visibleLines as line, idx (idx)}<span
+							class="text-right text-muted-foreground/50 select-none">{idx + 1}</span
+						><span class="text-foreground">{line || ' '}</span>{/each}</code
+				></pre>
 		</div>
-	{:else if collapsible && expanded}
-		<div class="flex justify-center border-t border-border/60 py-2">
-			<Button data-variant="ghost" data-size="xs" onclick={() => (expanded = false)}>
-				Hide Code
-			</Button>
-		</div>
-	{/if}
+
+		{#if collapsible && !expanded}
+			<div
+				class="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-background/10 via-background/70 to-background/95"
+			>
+				<Button
+					data-variant="outline"
+					data-size="sm"
+					onclick={() => (expanded = true)}
+					class="h-8 bg-background px-3 text-xs font-medium shadow-xs"
+				>
+					View Code
+				</Button>
+			</div>
+		{:else if collapsible && expanded}
+			<div class="flex justify-center border-t border-border/60 py-2">
+				<Button
+					data-variant="ghost"
+					data-size="sm"
+					onclick={() => (expanded = false)}
+					class="h-7 px-2.5 text-xs text-muted-foreground hover:text-foreground"
+				>
+					Hide Code
+				</Button>
+			</div>
+		{/if}
+	</div>
 </div>

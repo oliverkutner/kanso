@@ -2,29 +2,18 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 	import type { WithElementRef } from '#lib/utils.js';
 
-	export type BadgeVariant = 'default' | 'secondary' | 'outline' | 'soft' | 'dash' | 'destructive';
-	export type BadgeSize = 'sm' | 'md' | 'lg';
+	export type BadgeVariant = 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost';
 
-	interface Props extends WithElementRef<HTMLAttributes<HTMLSpanElement>, HTMLSpanElement> {
-		variant?: BadgeVariant;
-		size?: BadgeSize;
+	interface Props extends Omit<
+		WithElementRef<HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>,
+		'data-variant'
+	> {
+		'data-variant'?: BadgeVariant;
 	}
 
-	let {
-		ref = $bindable(null),
-		variant = 'default',
-		size = 'md',
-		children,
-		...rest
-	}: Props = $props();
+	let { ref = $bindable(null), children, ...rest }: Props = $props();
 </script>
 
-<span
-	bind:this={ref}
-	data-slot="badge"
-	data-variant={variant === 'default' ? undefined : variant}
-	data-size={size === 'md' ? undefined : size}
-	{...rest}
->
+<span bind:this={ref} data-slot="badge" {...rest}>
 	{@render children?.()}
 </span>

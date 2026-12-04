@@ -12,23 +12,9 @@
 		background-color: var(--card);
 		color: var(--card-foreground);
 
-		&[data-variant='muted'] {
-			background-color: var(--muted);
-		}
-
-		&[data-variant='dash'] {
-			border-style: dashed;
-			background-color: transparent;
-		}
-
 		&[data-size='sm'] {
 			--card-p: calc(var(--spacing-unit) * 4);
 			--card-gap: calc(var(--spacing-unit) * 3);
-		}
-
-		&[data-size='lg'] {
-			--card-p: calc(var(--spacing-unit) * 8);
-			--card-gap: calc(var(--spacing-unit) * 5);
 		}
 	}
 

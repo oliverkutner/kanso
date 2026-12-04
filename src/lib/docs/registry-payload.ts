@@ -1,0 +1,140 @@
+import { COMPONENTS, componentToMarkdown, type ComponentDoc } from './registry.js';
+import rawSkillMd from '../../../skills/kanso/SKILL.md?raw';
+import rawUtilsTs from '../utils.ts?raw';
+import rawFormTs from '../form.ts?raw';
+import rawAppDts from '../../app.d.ts?raw';
+import rawLayoutCss from '../../routes/layout.css?raw';
+
+const rawUiFiles = import.meta.glob<string>('/src/lib/components/ui/**/*.{ts,svelte,css}', {
+	query: '?raw',
+	import: 'default',
+	eager: true
+});
+
+export const KANSO_SKILL_MD = rawSkillMd;
+
+export interface RegistryFile {
+	path: string;
+	content: string;
+}
+
+export interface RegistryItemPayload {
+	name: string;
+	title: string;
+	description: string;
+	kind: ComponentDoc['kind'];
+	uiSdkEntry?: string;
+	dependencies: string[];
+	registryDependencies: string[];
+	variants?: string[];
+	sizes?: string[];
+	aiNotes: string;
+	usage: string;
+	files: RegistryFile[];
+}
+
+const REGISTRY_DEPS: Record<string, string[]> = {
+	'alert-dialog': ['dialog'],
+	textarea: ['input']
+};
+
+function getNpmDependencies(doc: ComponentDoc): string[] {
+	if (doc.kind === 'ui-sdk') {
+		return ['@ui-sdk/core', '@ui-sdk/svelte'];
+	}
+	return [];
+}
+
+function getRegistryDependencies(doc: ComponentDoc): string[] {
+	return REGISTRY_DEPS[doc.slug] ?? [];
+}
+
+function resolveUiFile(relativePath: string): RegistryFile {
+	const key = `/src/lib/components/ui/${relativePath}`;
+	const content = rawUiFiles[key];
+	if (content === undefined) {
+		throw new Error(`Missing component source file in registry: ${key}`);
+	}
+	return {
+		path: `src/lib/components/ui/${relativePath}`,
+		content
+	};
+}
+
+export function buildRegistryItem(slug: string): RegistryItemPayload | undefined {
+	const doc = COMPONENTS.find((c) => c.slug === slug);
+	if (!doc) return undefined;
+
+	const files = doc.files.map(resolveUiFile);
+	if (doc.kind === 'presentational') {
+		files.push({ path: 'src/lib/utils.ts', content: rawUtilsTs });
+	}
+
+	return {
+		name: doc.slug,
+		title: doc.name,
+		description: doc.description,
+		kind: doc.kind,
+		uiSdkEntry: doc.uiSdkEntry,
+		dependencies: getNpmDependencies(doc),
+		registryDependencies: getRegistryDependencies(doc),
+		variants: doc.variants,
+		sizes: doc.sizes,
+		aiNotes: doc.aiNotes,
+		usage: doc.usage,
+		files
+	};
+}
+
+export function buildRegistryIndex() {
+	return {
+		name: 'kanso',
+		version: '0.1.0',
+		description:
+			'CSS-first, zero-radius monochrome, AI-ready UI kit for Svelte 5, SvelteKit 3, and Tailwind CSS v4.',
+		endpoints: {
+			llms: '/llms.txt',
+			llmsFull: '/llms-full.txt',
+			skill: '/skill.md',
+			itemTemplate: '/r/{name}.json'
+		},
+		coreFiles: [
+			{ path: 'src/lib/utils.ts', content: rawUtilsTs },
+			{ path: 'src/lib/form.ts', content: rawFormTs },
+			{ path: 'src/app.d.ts', content: rawAppDts },
+			{ path: 'src/routes/layout.css', content: rawLayoutCss },
+			{ path: '.agents/skills/kanso/SKILL.md', content: rawSkillMd }
+		],
+		items: COMPONENTS.map((doc) => ({
+			name: doc.slug,
+			title: doc.name,
+			description: doc.description,
+			kind: doc.kind,
+			uiSdkEntry: doc.uiSdkEntry,
+			dependencies: getNpmDependencies(doc),
+			registryDependencies: getRegistryDependencies(doc),
+			variants: doc.variants,
+			sizes: doc.sizes,
+			files: doc.files.map((f) => `src/lib/components/ui/${f}`),
+			url: `/r/${doc.slug}.json`
+		}))
+	};
+}
+
+export function buildLlmsFullText(): string {
+	const sections = [
+		rawSkillMd.trim(),
+		'',
+		'---',
+		'',
+		`# Full Component Reference (${COMPONENTS.length} Components)`,
+		''
+	];
+
+	for (const doc of COMPONENTS) {
+		sections.push(componentToMarkdown(doc));
+		sections.push('');
+	}
+
+	return sections.join('\n');
+}

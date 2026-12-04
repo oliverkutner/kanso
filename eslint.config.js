@@ -35,6 +35,10 @@ export default defineConfig(
 		}
 	},
 	{
+		files: ['**/*.mjs'],
+		...ts.configs.disableTypeChecked
+	},
+	{
 		rules: {}
 	}
 );

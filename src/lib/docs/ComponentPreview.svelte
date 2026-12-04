@@ -28,7 +28,8 @@
 	import * as Toast from '#lib/components/ui/toast/index.js';
 	import * as Toggle from '#lib/components/ui/toggle/index.js';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
-	import PlusIcon from '@lucide/svelte/icons/plus';
+	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
+	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import XIcon from '@lucide/svelte/icons/x';
 
 	interface Props {
@@ -36,6 +37,8 @@
 	}
 
 	let { slug }: Props = $props();
+
+	let progressValue = $state(66);
 
 	const roleItems = [
 		{ value: 'viewer', label: 'Viewer' },
@@ -73,7 +76,7 @@
 				Switch the radius dial in the header to preview 4px or 8px.
 			</Alert.Description>
 		</Alert.Root>
-		<Alert.Root variant="destructive">
+		<Alert.Root data-variant="destructive">
 			<Alert.Title>Build blocked</Alert.Title>
 			<Alert.Description>Missing required environment token in production.</Alert.Description>
 		</Alert.Root>
@@ -114,42 +117,26 @@
 		</Avatar.Root>
 	</div>
 {:else if slug === 'badge'}
-	<div class="flex flex-wrap items-center gap-2">
+	<div class="flex flex-wrap items-center gap-2.5">
 		<Badge>Default</Badge>
-		<Badge variant="secondary">Secondary</Badge>
-		<Badge variant="outline">Outline</Badge>
-		<Badge variant="soft">Soft</Badge>
-		<Badge variant="dash">Dash</Badge>
-		<Badge variant="destructive">Destructive</Badge>
+		<Badge data-variant="secondary">Secondary</Badge>
+		<Badge data-variant="destructive">Destructive</Badge>
+		<Badge data-variant="outline">Outline</Badge>
+		<Badge data-variant="ghost">Ghost</Badge>
 	</div>
 {:else if slug === 'button'}
-	<div class="flex flex-col items-center gap-4">
-		<div class="flex flex-wrap justify-center gap-2">
-			<Button data-variant="primary">Primary</Button>
-			<Button data-variant="secondary">Secondary</Button>
-			<Button data-variant="outline">Outline</Button>
-			<Button data-variant="soft">Soft</Button>
-			<Button data-variant="dash">Dash</Button>
-			<Button data-variant="ghost">Ghost</Button>
-			<Button data-variant="destructive">Destructive</Button>
-			<Button data-variant="link">Link</Button>
-		</div>
-		<div class="flex flex-wrap items-center justify-center gap-2">
-			<Button data-variant="primary" data-size="xs">XS</Button>
-			<Button data-variant="primary" data-size="sm">SM</Button>
-			<Button data-variant="primary">MD</Button>
-			<Button data-variant="primary" data-size="lg">LG</Button>
-			<Button data-variant="outline" data-size="icon" aria-label="Increment">
-				<PlusIcon class="h-4 w-4" aria-hidden="true" />
-			</Button>
-		</div>
+	<div class="flex items-center gap-2">
+		<Button data-variant="outline">Button</Button>
+		<Button data-variant="outline" data-size="icon" aria-label="Submit">
+			<ArrowUpIcon aria-hidden="true" />
+		</Button>
 	</div>
 {:else if slug === 'card'}
 	<Card.Root class="w-full max-w-md">
 		<Card.Header>
 			<div class="flex items-center justify-between gap-2">
 				<Card.Title>Monochrome Kit</Card.Title>
-				<Badge variant="outline">0px</Badge>
+				<Badge data-variant="outline">0px</Badge>
 			</div>
 			<Card.Description>
 				Sharp borders, OKLCH contrast, and zero runtime style merging.
@@ -162,7 +149,7 @@
 		</Card.Content>
 		<Card.Footer>
 			<Button data-variant="outline" data-size="sm">Cancel</Button>
-			<Button data-variant="primary" data-size="sm">Continue</Button>
+			<Button data-size="sm">Continue</Button>
 		</Card.Footer>
 	</Card.Root>
 {:else if slug === 'checkbox'}
@@ -195,7 +182,7 @@
 	</Collapsible.Root>
 {:else if slug === 'dialog'}
 	<Dialog.Root>
-		<Dialog.Trigger data-variant="primary">Share project</Dialog.Trigger>
+		<Dialog.Trigger data-variant="default">Share project</Dialog.Trigger>
 		<Dialog.Backdrop />
 		<Dialog.Content>
 			<div class="flex flex-col gap-1.5">
@@ -207,24 +194,58 @@
 				<Input.Root defaultValue="https://kanso.dev/r/monochrome" readonly />
 			</Field.Root>
 			<div class="flex justify-end gap-2">
-				<Dialog.Close data-variant="primary">Done</Dialog.Close>
+				<Dialog.Close data-variant="default">Done</Dialog.Close>
 			</div>
 		</Dialog.Content>
 	</Dialog.Root>
 {:else if slug === 'dropdown-menu'}
 	<DropdownMenu.Root>
-		<DropdownMenu.Trigger>Open Menu</DropdownMenu.Trigger>
-		<DropdownMenu.Content>
+		<DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
+		<DropdownMenu.Content align="start">
 			<DropdownMenu.Group>
-				<DropdownMenu.GroupLabel>Component</DropdownMenu.GroupLabel>
-				<DropdownMenu.Item>
-					Copy CSS
-					<DropdownMenu.Shortcut>⌘C</DropdownMenu.Shortcut>
+				<DropdownMenu.GroupLabel>My Account</DropdownMenu.GroupLabel>
+				<DropdownMenu.Item value="profile">
+					Profile
+					<DropdownMenu.Shortcut>⇧⌘P</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
-				<DropdownMenu.Item>Copy Markdown</DropdownMenu.Item>
+				<DropdownMenu.Item value="billing">
+					Billing
+					<DropdownMenu.Shortcut>⌘B</DropdownMenu.Shortcut>
+				</DropdownMenu.Item>
+				<DropdownMenu.Item value="settings">
+					Settings
+					<DropdownMenu.Shortcut>⌘S</DropdownMenu.Shortcut>
+				</DropdownMenu.Item>
 			</DropdownMenu.Group>
 			<DropdownMenu.Separator />
-			<DropdownMenu.Item data-variant="destructive">Remove</DropdownMenu.Item>
+			<DropdownMenu.Group>
+				<DropdownMenu.Item value="team">Team</DropdownMenu.Item>
+				<DropdownMenu.Sub>
+					<DropdownMenu.SubTrigger>
+						Invite users
+						<ChevronRightIcon aria-hidden="true" />
+					</DropdownMenu.SubTrigger>
+					<DropdownMenu.SubContent>
+						<DropdownMenu.Item value="email">Email</DropdownMenu.Item>
+						<DropdownMenu.Item value="message">Message</DropdownMenu.Item>
+						<DropdownMenu.Separator />
+						<DropdownMenu.Item value="more">More...</DropdownMenu.Item>
+					</DropdownMenu.SubContent>
+				</DropdownMenu.Sub>
+				<DropdownMenu.Item value="new-team">
+					New Team
+					<DropdownMenu.Shortcut>⌘+T</DropdownMenu.Shortcut>
+				</DropdownMenu.Item>
+			</DropdownMenu.Group>
+			<DropdownMenu.Separator />
+			<DropdownMenu.Item value="github">GitHub</DropdownMenu.Item>
+			<DropdownMenu.Item value="support">Support</DropdownMenu.Item>
+			<DropdownMenu.Item value="api" disabled>API</DropdownMenu.Item>
+			<DropdownMenu.Separator />
+			<DropdownMenu.Item value="logout">
+				Log out
+				<DropdownMenu.Shortcut>⇧⌘Q</DropdownMenu.Shortcut>
+			</DropdownMenu.Item>
 		</DropdownMenu.Content>
 	</DropdownMenu.Root>
 {:else if slug === 'field'}
@@ -261,19 +282,35 @@
 				All geometry derives from --radius, --border-width, and --spacing-unit.
 			</Popover.Description>
 			<div class="flex justify-end">
-				<Popover.Close data-variant="primary">Close</Popover.Close>
+				<Popover.Close data-variant="default">Close</Popover.Close>
 			</div>
 		</Popover.Content>
 	</Popover.Root>
 {:else if slug === 'progress'}
-	<div class="flex w-full max-w-sm flex-col gap-4">
-		<Progress.Root value={68}>
+	<div class="flex w-full max-w-sm flex-col gap-5">
+		<Progress.Root value={progressValue}>
 			<Progress.Label>CSS bundle budget</Progress.Label>
 			<Progress.Value />
 			<Progress.Track>
 				<Progress.Indicator />
 			</Progress.Track>
 		</Progress.Root>
+		<div class="flex items-center gap-2">
+			<Button
+				data-variant="outline"
+				data-size="sm"
+				onclick={() => (progressValue = Math.max(0, progressValue - 20))}
+			>
+				-20%
+			</Button>
+			<Button
+				data-variant="outline"
+				data-size="sm"
+				onclick={() => (progressValue = Math.min(100, progressValue + 20))}
+			>
+				+20%
+			</Button>
+		</div>
 		<Progress.Root value={null}>
 			<Progress.Label>Syncing registry</Progress.Label>
 			<Progress.Track>
@@ -355,9 +392,9 @@
 	</div>
 {:else if slug === 'spinner'}
 	<div class="flex items-center gap-4">
-		<Spinner size="sm" label="Small loading indicator" />
+		<Spinner data-size="sm" label="Small loading indicator" />
 		<Spinner label="Default loading indicator" />
-		<Spinner size="lg" label="Large loading indicator" />
+		<Spinner data-size="lg" label="Large loading indicator" />
 	</div>
 {:else if slug === 'switch'}
 	<div class="flex flex-col gap-3">
@@ -425,7 +462,6 @@
 {:else if slug === 'toast'}
 	<div class="flex flex-wrap gap-2">
 		<Button
-			data-variant="primary"
 			onclick={() =>
 				Toast.toast('Deployment live', {
 					description: 'Production build verified.',
@@ -443,11 +479,11 @@
 	</div>
 {:else if slug === 'toggle'}
 	<div class="flex flex-wrap items-center gap-3">
-		<Toggle.Root defaultPressed>Bold</Toggle.Root>
+		<Toggle.Root data-variant="outline" defaultPressed>Bold</Toggle.Root>
 		<Toggle.Group defaultValue={['left']} aria-label="Text alignment">
-			<Toggle.Root value="left" data-size="sm">Left</Toggle.Root>
-			<Toggle.Root value="center" data-size="sm">Center</Toggle.Root>
-			<Toggle.Root value="right" data-size="sm">Right</Toggle.Root>
+			<Toggle.Root value="left" data-variant="outline" data-size="sm">Left</Toggle.Root>
+			<Toggle.Root value="center" data-variant="outline" data-size="sm">Center</Toggle.Root>
+			<Toggle.Root value="right" data-variant="outline" data-size="sm">Right</Toggle.Root>
 		</Toggle.Group>
 	</div>
 {:else if slug === 'tooltip'}

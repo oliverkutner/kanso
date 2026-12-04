@@ -7,7 +7,7 @@
 	) {
 		--btn-h: calc(var(--spacing-unit) * 9);
 		--btn-px: calc(var(--spacing-unit) * 3.5);
-		--btn-bg: var(--background);
+		--btn-bg: var(--surface-outline, var(--background));
 		--btn-bg-hover: var(--accent);
 		--btn-fg: var(--foreground);
 		--btn-border: var(--input);
@@ -43,9 +43,9 @@
 			outline-offset: 2px;
 		}
 
-		&:is([data-variant='primary'], [data-variant='solid']) {
+		&[data-variant='default'] {
 			--btn-bg: var(--primary);
-			--btn-bg-hover: color-mix(in oklch, var(--primary) 86%, var(--background));
+			--btn-bg-hover: color-mix(in oklch, var(--primary) 88%, var(--background));
 			--btn-fg: var(--primary-foreground);
 			--btn-border: var(--primary);
 		}
@@ -107,12 +107,15 @@
 		box-shadow: var(--shadow-popover);
 		outline: none;
 		opacity: 1;
-		scale: calc(1 - var(--dialog-stack, 0) * 0.04);
-		translate: 0 calc(var(--dialog-stack, 0) * -8px);
 		transition:
 			opacity 160ms ease,
 			scale 180ms cubic-bezier(0.22, 1, 0.36, 1),
 			translate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+
+		&[data-nested-open] {
+			scale: calc(1 - var(--dialog-stack, 1) * 0.04);
+			translate: 0 calc(var(--dialog-stack, 1) * -8px);
+		}
 
 		&:focus-visible {
 			outline: 2px solid var(--ring);

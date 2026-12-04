@@ -1,19 +1,25 @@
 <script lang="ts">
 	import type { SVGAttributes } from 'svelte/elements';
+	import type { WithElementRef } from '#lib/utils.js';
 
-	interface Props extends SVGAttributes<SVGSVGElement> {
-		size?: 'sm' | 'md' | 'lg';
+	export type SpinnerSize = 'default' | 'sm' | 'lg';
+
+	interface Props extends Omit<
+		WithElementRef<SVGAttributes<SVGSVGElement>, SVGSVGElement>,
+		'data-size'
+	> {
+		'data-size'?: SpinnerSize;
 		label?: string;
 	}
 
-	let { size = 'md', label = 'Loading', ...rest }: Props = $props();
+	let { ref = $bindable(null), label = 'Loading', ...rest }: Props = $props();
 </script>
 
 <svg
+	bind:this={ref}
 	role="status"
 	aria-label={label}
 	data-slot="spinner"
-	data-size={size === 'md' ? undefined : size}
 	viewBox="0 0 24 24"
 	fill="none"
 	stroke="currentColor"

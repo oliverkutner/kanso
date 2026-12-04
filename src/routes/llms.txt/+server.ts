@@ -9,18 +9,34 @@ export const GET: RequestHandler = () => {
 		'',
 		'> CSS-first, zero-radius monochrome, copy-paste Svelte 5 UI library with zero tailwind-merge overhead and built-in runtime AI agent support via @ui-sdk/svelte/agent.',
 		'',
-		'## Core Rules',
-		'- Global CSS order in src/routes/layout.css: `@import "@ui-sdk/core/layer.css";` then `@import "tailwindcss";` then theme tokens.',
-		'- Interactive primitives are zero-wrapper re-exports of `@ui-sdk/svelte/*` with colocated `@layer components` CSS in `src/lib/components/ui/<name>/`.',
-		'- Use `data-variant` and `data-size` for variants/sizes; override anything with Tailwind v4 utilities directly in `class` (no `cn()` / `tailwind-merge`).',
+		'## AI & Machine-Readable Endpoints',
+		'- [SKILL.md](/skill.md): Drop-in coding-agent skill (~380 tokens) with anti-hallucination rules',
+		'- [Blocks](/blocks): Full-width AI-operable dashboard, LayerChart analytics card, CRUD table, and live agent action bar',
+		'- [llms-full.txt](/llms-full.txt): Complete usage reference for all components in one file',
+		'- [registry.json](/registry.json): Machine-readable registry index + core setup files',
+		'- `/r/<slug>.json`: Raw source files + dependency graph for any single component',
+		'',
+		'## Unified Component Contract',
+		'- Global CSS order in src/routes/layout.css: `@import "@ui-sdk/core/layer.css";` then `@import "tailwindcss";` then OKLCH tokens.',
+		'- Every interactive primitive is a zero-wrapper re-export of `@ui-sdk/svelte/*` with colocated `@layer components` CSS in `src/lib/components/ui/<name>/`.',
+		'- Every component (interactive and presentational) uses `data-variant` and `data-size` for visual modifiers — never `variant=` or `size=` props. Default is `"default"` and can be omitted.',
+		'- Override any style directly with Tailwind v4 utilities in `class="..."`. Never use `cn()`, `clsx`, `tailwind-merge`, or `tailwind-variants`.',
 		'- Forms use `@formisch/svelte` + `valibot` via `#lib/form.js` (`fieldProps`, `textControlProps`, `selectControlProps`), or SvelteKit 3 native `form()` remote functions.',
+		'- Runtime AI agents inspect and drive every interactive component via `createAgent()` from `@ui-sdk/svelte/agent` and WebMCP. Protect destructive actions with `data-agent-confirm`.',
 		'',
 		`## Components (${COMPONENTS.length})`,
 		''
 	];
 
 	for (const c of COMPONENTS) {
-		const meta = [c.kind, c.uiSdkEntry].filter(Boolean).join(' · ');
+		const meta = [
+			c.kind,
+			c.uiSdkEntry,
+			c.variants ? `data-variant: ${c.variants.join('|')}` : null,
+			c.sizes ? `data-size: ${c.sizes.join('|')}` : null
+		]
+			.filter(Boolean)
+			.join(' · ');
 		lines.push(`- [${c.name}](/docs/components/${c.slug}): ${c.description} (${meta})`);
 	}
 

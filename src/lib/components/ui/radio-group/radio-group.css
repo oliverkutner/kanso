@@ -20,7 +20,7 @@
 		height: 1rem;
 		padding: 0;
 		border: var(--border-width) solid var(--input);
-		border-radius: calc(var(--radius) * 999);
+		border-radius: 9999px;
 		background-color: var(--background);
 		cursor: pointer;
 

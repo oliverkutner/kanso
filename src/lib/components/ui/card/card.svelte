@@ -2,29 +2,18 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 	import type { WithElementRef } from '#lib/utils.js';
 
-	export type CardVariant = 'default' | 'muted' | 'dash';
-	export type CardSize = 'sm' | 'md' | 'lg';
+	export type CardSize = 'default' | 'sm';
 
-	interface Props extends WithElementRef<HTMLAttributes<HTMLElement>, HTMLElement> {
-		variant?: CardVariant;
-		size?: CardSize;
+	interface Props extends Omit<
+		WithElementRef<HTMLAttributes<HTMLElement>, HTMLElement>,
+		'data-size'
+	> {
+		'data-size'?: CardSize;
 	}
 
-	let {
-		ref = $bindable(null),
-		variant = 'default',
-		size = 'md',
-		children,
-		...rest
-	}: Props = $props();
+	let { ref = $bindable(null), children, ...rest }: Props = $props();
 </script>
 
-<article
-	bind:this={ref}
-	data-slot="card"
-	data-variant={variant === 'default' ? undefined : variant}
-	data-size={size === 'md' ? undefined : size}
-	{...rest}
->
+<article bind:this={ref} data-slot="card" {...rest}>
 	{@render children?.()}
 </article>
