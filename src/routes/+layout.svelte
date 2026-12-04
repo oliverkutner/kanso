@@ -8,6 +8,7 @@
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 	import { radiusPreference, themePreference } from '#lib/preferences.js';
+	import { scrollFades } from '#lib/docs/scroll-fades.js';
 	import RadiusToggle from '#lib/docs/RadiusToggle.svelte';
 	import { Preferences, usePreference } from '@ui-sdk/svelte/preferences';
 	import { COMPONENTS } from '#lib/docs/registry.js';
@@ -138,8 +139,9 @@
 					</div>
 				</div>
 
-				<div class="relative min-h-0 flex-1">
+				<div class="group/fades relative min-h-0 flex-1">
 					<nav
+						{@attach scrollFades}
 						aria-label="Mobile navigation"
 						class="kanso-no-scrollbar flex h-full flex-col overflow-y-auto overscroll-contain px-5 pt-2 pb-12"
 					>
@@ -171,7 +173,7 @@
 						{/each}
 					</nav>
 					<div
-						class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-sidebar to-transparent"
+						class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-sidebar to-transparent opacity-0 transition-opacity group-data-scroll-bottom/fades:opacity-100"
 						aria-hidden="true"
 					></div>
 				</div>
@@ -274,8 +276,9 @@
 						</div>
 					</div>
 
-					<div class="relative min-h-0 flex-1">
+					<div class="group/fades relative min-h-0 flex-1">
 						<nav
+							{@attach scrollFades}
 							aria-label="Main navigation"
 							class="kanso-no-scrollbar relative flex h-full flex-col gap-6 overflow-y-auto overscroll-contain pt-2 pb-10"
 						>
@@ -346,11 +349,11 @@
 							</div>
 						</nav>
 						<div
-							class="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-sidebar to-transparent"
+							class="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-sidebar to-transparent opacity-0 transition-opacity group-data-scroll-top/fades:opacity-100"
 							aria-hidden="true"
 						></div>
 						<div
-							class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-sidebar to-transparent"
+							class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-sidebar to-transparent opacity-0 transition-opacity group-data-scroll-bottom/fades:opacity-100"
 							aria-hidden="true"
 						></div>
 					</div>
