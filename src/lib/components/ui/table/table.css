@@ -40,13 +40,13 @@
 		border-bottom: var(--border-width) solid var(--border);
 		transition: background-color 120ms ease;
 
-		&:hover {
-			background-color: color-mix(in oklch, var(--muted) 65%, transparent);
-		}
-
 		&[data-state='selected'] {
 			background-color: var(--muted);
 		}
+	}
+
+	[data-slot='table-body'] [data-slot='table-row']:hover {
+		background-color: color-mix(in oklch, var(--muted) 65%, transparent);
 	}
 
 	[data-slot='table-head'] {
@@ -63,6 +63,7 @@
 		padding: calc(var(--spacing-unit) * 3);
 		color: var(--foreground);
 		vertical-align: middle;
+		white-space: nowrap;
 	}
 
 	[data-slot='table-caption'] {
@@ -70,5 +71,11 @@
 		color: var(--muted-foreground);
 		font-size: 0.875rem;
 		text-align: start;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='table-row'] {
+			transition: none;
+		}
 	}
 }

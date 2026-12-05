@@ -1,0 +1,161 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='pagination'] {
+		display: flex;
+		/* safe: an overflowing list scrolls from its start instead of being clipped */
+		justify-content: safe center;
+		width: 100%;
+		container-type: inline-size;
+	}
+
+	[data-slot='pagination-list'] {
+		display: inline-flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(
+		[data-slot='pagination-link'],
+		[data-slot='pagination-previous'],
+		[data-slot='pagination-next'],
+		[data-slot='pagination-first'],
+		[data-slot='pagination-last']
+	) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--spacing-unit) * 1.5);
+		min-width: calc(var(--spacing-unit) * 9);
+		height: calc(var(--spacing-unit) * 9);
+		padding-inline: calc(var(--spacing-unit) * 2.5);
+		border: var(--border-width) solid transparent;
+		border-radius: var(--radius-md);
+		background: transparent;
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			background-color 120ms ease,
+			border-color 120ms ease;
+
+		&:hover:not([data-disabled], [data-current], [aria-current='page']) {
+			background-color: var(--accent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+
+		&:is([data-current], [aria-current='page']) {
+			border-color: var(--input);
+			background-color: var(--background);
+		}
+
+		&[data-disabled] {
+			opacity: 0.45;
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='pagination-ellipsis'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--spacing-unit) * 9);
+		height: calc(var(--spacing-unit) * 9);
+		color: var(--muted-foreground);
+		user-select: none;
+
+		&:empty::before {
+			content: '…';
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(
+			[data-slot='pagination-link'],
+			[data-slot='pagination-previous'],
+			[data-slot='pagination-next'],
+			[data-slot='pagination-first'],
+			[data-slot='pagination-last']
+		) {
+			transition: none;
+		}
+	}
+
+	/* Steps draw their chevron unless you pass an icon; with text it reads "‹ Previous", "Next ›". */
+	:is([data-slot='pagination-previous'], [data-slot='pagination-first']):not(:has(svg))::before,
+	:is([data-slot='pagination-next'], [data-slot='pagination-last']):not(:has(svg))::after {
+		content: '';
+		flex-shrink: 0;
+		width: 1rem;
+		height: 1rem;
+		background-color: currentColor;
+	}
+
+	[data-slot='pagination-previous']:not(:has(svg))::before {
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+	}
+
+	[data-slot='pagination-next']:not(:has(svg))::after {
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+	}
+
+	[data-slot='pagination-first']:not(:has(svg))::before {
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m11 17-5-5 5-5M18 17l-5-5 5-5'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+	}
+
+	[data-slot='pagination-last']:not(:has(svg))::after {
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m6 17 5-5-5-5M13 17l5-5-5-5'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+	}
+
+	:is(
+			[data-slot='pagination-previous'],
+			[data-slot='pagination-next'],
+			[data-slot='pagination-first'],
+			[data-slot='pagination-last']
+		):dir(rtl)::before,
+	:is(
+			[data-slot='pagination-previous'],
+			[data-slot='pagination-next'],
+			[data-slot='pagination-first'],
+			[data-slot='pagination-last']
+		):dir(rtl)::after {
+		scale: -1 1;
+	}
+
+	/* Narrow containers tighten the links rather than wrapping the list onto two lines.
+	   Last in the layer so it outranks the base sizes above. */
+	@container (width < 36rem) {
+		[data-slot='pagination-list'] {
+			gap: 0;
+		}
+
+		:is(
+			[data-slot='pagination-link'],
+			[data-slot='pagination-previous'],
+			[data-slot='pagination-next'],
+			[data-slot='pagination-first'],
+			[data-slot='pagination-last']
+		) {
+			min-width: calc(var(--spacing-unit) * 8);
+			padding-inline: calc(var(--spacing-unit) * 1.5);
+		}
+	}
+}

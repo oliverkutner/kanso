@@ -1,5 +1,7 @@
+import '../button/button.css';
 import './dropdown-menu.css';
 import {
+	MenuTrigger as UiMenuTrigger,
 	MenuItem as UiMenuItem,
 	MenuCheckboxItem as UiMenuCheckboxItem,
 	MenuRadioItem as UiMenuRadioItem
@@ -7,6 +9,12 @@ import {
 import type { Styled } from '#lib/utils.js';
 import type { SizeOf, VariantOf } from '../contract.js';
 
+const MenuTrigger = UiMenuTrigger as Styled<
+	typeof UiMenuTrigger,
+	VariantOf<'menu-trigger'>,
+	SizeOf<'menu-trigger'>
+>;
+export { MenuTrigger as Trigger };
 const MenuItem = UiMenuItem as Styled<
 	typeof UiMenuItem,
 	VariantOf<'menu-item'>,
@@ -28,7 +36,6 @@ export { MenuRadioItem as RadioItem };
 
 export {
 	Menu as Root,
-	MenuTrigger as Trigger,
 	MenuContextTrigger as ContextTrigger,
 	MenuContent as Content,
 	MenuItemIcon as ItemIcon,

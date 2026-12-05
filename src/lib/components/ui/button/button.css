@@ -14,10 +14,14 @@
 		[data-slot='dialog-close'],
 		[data-slot='alert-dialog-trigger'],
 		[data-slot='alert-dialog-close'],
+		[data-slot='drawer-trigger'],
+		[data-slot='drawer-close'],
 		[data-slot='popover-trigger'],
 		[data-slot='popover-close'],
 		[data-slot='toast-action'],
-		[data-slot='toast-close']
+		[data-slot='toast-close'],
+		/* Opt-in: these triggers keep their own look until given a variant or size. */
+		:where([data-slot='menu-trigger'], [data-slot='tooltip-trigger']):is([data-variant], [data-size])
 	) {
 		--btn-h: calc(var(--spacing-unit) * 9);
 		--btn-px: calc(var(--spacing-unit) * 4);
@@ -163,10 +167,16 @@
 			[data-slot='dialog-close'],
 			[data-slot='alert-dialog-trigger'],
 			[data-slot='alert-dialog-close'],
+			[data-slot='drawer-trigger'],
+			[data-slot='drawer-close'],
 			[data-slot='popover-trigger'],
 			[data-slot='popover-close'],
 			[data-slot='toast-action'],
-			[data-slot='toast-close']
+			[data-slot='toast-close'],
+			:where([data-slot='menu-trigger'], [data-slot='tooltip-trigger']):is(
+				[data-variant],
+				[data-size]
+			)
 		) {
 			transition: none;
 		}

@@ -61,5 +61,17 @@
 				background-color: var(--accent);
 			}
 		}
+
+		& svg {
+			width: 0.75rem;
+			height: 0.75rem;
+			flex-shrink: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='badge'] {
+			transition: none;
+		}
 	}
 }

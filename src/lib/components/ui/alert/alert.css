@@ -27,7 +27,7 @@
 		}
 
 		&:is([data-variant='destructive'], [data-variant='success'], [data-variant='warning']) {
-			border-color: color-mix(in oklch, var(--alert-tone) 45%, var(--border));
+			border-color: color-mix(in oklab, var(--alert-tone) 45%, var(--border));
 			color: var(--alert-tone);
 		}
 	}

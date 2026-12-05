@@ -55,7 +55,9 @@
 		{ label: 'Introduction', href: '/docs' },
 		{ label: 'Installation', href: '/docs/installation' },
 		{ label: 'Theming', href: '/docs/theming' },
-		{ label: 'AI & Agents', href: '/docs/agents' }
+		{ label: 'Utilities', href: '/docs/utilities' },
+		{ label: 'AI & Agents', href: '/docs/agents' },
+		{ label: 'Benchmarks', href: '/docs/benchmarks' }
 	] as const;
 
 	const prefersDark = new MediaQuery('prefers-color-scheme: dark');

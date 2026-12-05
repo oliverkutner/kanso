@@ -99,7 +99,7 @@ ${cssVariablesSnippet}
 				<DocsPageActions
 					markdown={pageMarkdown}
 					prev={{ label: 'Installation', route: '/docs/installation' }}
-					next={{ label: 'AI & Agents', route: '/docs/agents' }}
+					next={{ label: 'Utilities', route: '/docs/utilities' }}
 				/>
 			</div>
 			<p class="text-base leading-relaxed text-muted-foreground">

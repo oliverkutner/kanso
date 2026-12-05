@@ -7,7 +7,7 @@
 	import { fieldProps, selectControlProps, textControlProps } from '#lib/form.js';
 	import DocsPageActions from '#lib/docs/DocsPageActions.svelte';
 	import DocsToc from '#lib/docs/DocsToc.svelte';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton, Button } from '#lib/components/ui/button/index.js';
 
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
@@ -122,8 +122,8 @@ ${agentFiles.map((f) => `- [${f.name}](${f.href}): ${f.text}`).join('\n')}`;
 				<h1 class="text-3xl font-semibold tracking-tight">AI & Agents</h1>
 				<DocsPageActions
 					markdown={pageMarkdown}
-					prev={{ label: 'Theming', route: '/docs/theming' }}
-					next={{ label: 'Components', route: '/docs/components' }}
+					prev={{ label: 'Utilities', route: '/docs/utilities' }}
+					next={{ label: 'Benchmarks', route: '/docs/benchmarks' }}
 				/>
 			</div>
 			<p class="text-base leading-relaxed text-muted-foreground">
@@ -207,7 +207,7 @@ ${agentFiles.map((f) => `- [${f.name}](${f.href}): ${f.text}`).join('\n')}`;
 							</FormField>
 
 							<div class="flex justify-end pt-2">
-								<Button type="submit">Create project</Button>
+								<ActionButton type="submit">Create project</ActionButton>
 							</div>
 
 							{#if submitted}

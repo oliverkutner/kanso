@@ -30,16 +30,25 @@
 		}
 
 		&[data-variant='underline'] {
+			width: 100%;
 			padding: 0;
 			border: 0;
 			border-bottom: var(--border-width) solid var(--border);
 			background-color: transparent;
 
 			&[data-orientation='vertical'] {
+				width: fit-content;
 				border-bottom: 0;
 				border-inline-end: var(--border-width) solid var(--border);
 			}
 		}
+	}
+
+	[data-slot='tabs-tab-icon'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
 	}
 
 	[data-slot='tabs-tab'] {
@@ -84,8 +93,9 @@
 	/* Default boxed active fill when no TabsIndicator is present */
 	[data-slot='tabs-list']:not(:has([data-slot='tabs-indicator']), [data-variant='underline'])
 		[data-slot='tabs-tab'][data-selected] {
-		background-color: var(--primary);
-		color: var(--primary-foreground);
+		border: var(--border-width) solid var(--border);
+		background-color: var(--background);
+		color: var(--foreground);
 	}
 
 	[data-slot='tabs-list'][data-variant='underline']:not(:has([data-slot='tabs-indicator']))

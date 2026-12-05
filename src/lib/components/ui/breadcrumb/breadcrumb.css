@@ -1,0 +1,77 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='breadcrumb-list'] {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1.5);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+		line-height: 1.5;
+		word-break: break-word;
+	}
+
+	[data-slot='breadcrumb-item'] {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1.5);
+	}
+
+	[data-slot='breadcrumb-link'] {
+		color: var(--muted-foreground);
+		text-decoration: none;
+		transition: color 120ms ease;
+
+		&:hover {
+			color: var(--foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+	}
+
+	[data-slot='breadcrumb-page'] {
+		color: var(--foreground);
+		font-weight: 500;
+	}
+
+	[data-slot='breadcrumb-separator'] {
+		display: inline-flex;
+		align-items: center;
+		color: var(--muted-foreground);
+		user-select: none;
+
+		& svg {
+			width: 0.875rem;
+			height: 0.875rem;
+		}
+	}
+
+	[data-slot='breadcrumb-ellipsis'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--spacing-unit) * 6);
+		height: calc(var(--spacing-unit) * 6);
+		color: var(--muted-foreground);
+
+		& svg {
+			width: 1rem;
+			height: 1rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='breadcrumb-link'] {
+			transition: none;
+		}
+	}
+}

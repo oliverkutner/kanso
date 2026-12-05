@@ -17,7 +17,9 @@
 					| '/blocks'
 					| '/docs/installation'
 					| '/docs/theming'
-					| '/docs/agents';
+					| '/docs/utilities'
+					| '/docs/agents'
+					| '/docs/benchmarks';
 		  }
 		| { label: string; slug: string };
 
@@ -106,42 +108,30 @@
 	</div>
 
 	{#if prev}
-		<Button data-variant="secondary" data-size="icon-sm" class="border-0">
-			{#snippet render({ props })}
-				{#if 'slug' in prev}
-					<a
-						{...props}
-						href={resolve('/docs/components/[slug]', { slug: prev.slug })}
-						aria-label="Previous: {prev.label}"
-					>
-						<ArrowLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
-					</a>
-				{:else}
-					<a {...props} href={resolve(prev.route)} aria-label="Previous: {prev.label}">
-						<ArrowLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
-					</a>
-				{/if}
-			{/snippet}
+		<Button
+			data-variant="secondary"
+			data-size="icon-sm"
+			class="border-0"
+			href={'slug' in prev
+				? resolve('/docs/components/[slug]', { slug: prev.slug })
+				: resolve(prev.route)}
+			aria-label="Previous: {prev.label}"
+		>
+			<ArrowLeftIcon class="h-3.5 w-3.5" aria-hidden="true" />
 		</Button>
 	{/if}
 
 	{#if next}
-		<Button data-variant="secondary" data-size="icon-sm" class="border-0">
-			{#snippet render({ props })}
-				{#if 'slug' in next}
-					<a
-						{...props}
-						href={resolve('/docs/components/[slug]', { slug: next.slug })}
-						aria-label="Next: {next.label}"
-					>
-						<ArrowRightIcon class="h-3.5 w-3.5" aria-hidden="true" />
-					</a>
-				{:else}
-					<a {...props} href={resolve(next.route)} aria-label="Next: {next.label}">
-						<ArrowRightIcon class="h-3.5 w-3.5" aria-hidden="true" />
-					</a>
-				{/if}
-			{/snippet}
+		<Button
+			data-variant="secondary"
+			data-size="icon-sm"
+			class="border-0"
+			href={'slug' in next
+				? resolve('/docs/components/[slug]', { slug: next.slug })
+				: resolve(next.route)}
+			aria-label="Next: {next.label}"
+		>
+			<ArrowRightIcon class="h-3.5 w-3.5" aria-hidden="true" />
 		</Button>
 	{/if}
 </div>

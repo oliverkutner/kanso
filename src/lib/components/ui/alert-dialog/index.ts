@@ -19,6 +19,10 @@ const AlertDialogClose = UiAlertDialogClose as Styled<
 >;
 export { AlertDialogClose as Close };
 
+/* Layout parts Kanso adds (plain <div>s), so shadcn-style markup works unchanged. */
+export { default as Header } from './alert-dialog-header.svelte';
+export { default as Footer } from './alert-dialog-footer.svelte';
+
 export {
 	AlertDialog as Root,
 	AlertDialogBackdrop as Backdrop,

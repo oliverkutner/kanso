@@ -1,7 +1,11 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+	import BenchmarkShowcase from '#lib/docs/BenchmarkShowcase.svelte';
 	import CodeBlock from '#lib/docs/CodeBlock.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Table from '#lib/components/ui/table/index.js';
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
+	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 
 	const rows = [
 		{
@@ -12,13 +16,13 @@
 		},
 		{
 			dimension: 'Class merging at runtime',
-			kanso: 'None. CSS cascade layers',
-			shadcn: 'cn(): tailwind-merge + clsx',
-			daisy: 'None'
+			kanso: 'None. CSS cascade layers (0 B)',
+			shadcn: 'cn(): tailwind-merge + clsx (14.2 kB gzip)',
+			daisy: 'None (0 B)'
 		},
 		{
 			dimension: 'Keyboard, focus, ARIA',
-			kanso: '@ui-sdk/svelte primitives',
+			kanso: '@ui-sdk/svelte primitives + zero-JS Button',
 			shadcn: 'Bits UI primitives',
 			daisy: 'CSS only. You add behavior'
 		},
@@ -72,13 +76,21 @@ ${closeScript}
 </script>
 
 <section id="comparison" class="flex flex-col gap-6">
-	<div class="flex flex-col gap-1.5">
-		<h2 class="text-xl font-semibold tracking-tight">How Kanso compares</h2>
-		<p class="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-			Short markup like daisyUI, files you own like shadcn-svelte, and behavior from @ui-sdk/svelte.
-			The trade-off: Kanso is young and its foundation is still in beta.
-		</p>
+	<div class="flex flex-wrap items-end justify-between gap-4">
+		<div class="flex flex-col gap-1.5">
+			<h2 class="text-xl font-semibold tracking-tight">How Kanso compares</h2>
+			<p class="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+				Short markup like daisyUI, files you own like shadcn-svelte, and behavior from
+				@ui-sdk/svelte. The trade-off: Kanso is young and its foundation is still in beta.
+			</p>
+		</div>
+		<Button href={resolve('/docs/benchmarks')} data-variant="outline" data-size="sm">
+			<span>Full benchmarks &amp; live race</span>
+			<ArrowRightIcon class="h-3.5 w-3.5" aria-hidden="true" />
+		</Button>
 	</div>
+
+	<BenchmarkShowcase showLink />
 
 	<Table.Root>
 		<Table.Header>

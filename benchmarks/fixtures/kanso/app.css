@@ -1,0 +1,42 @@
+@import '@ui-sdk/core/layer.css';
+@import 'tailwindcss';
+
+:root {
+	color-scheme: light dark;
+	--radius: 0px;
+	--radius-sm: calc(var(--radius) * 0.5);
+	--radius-md: var(--radius);
+	--radius-lg: calc(var(--radius) * 1.5);
+	--border-width: 1px;
+	--spacing-unit: 0.25rem;
+}
+
+:root,
+.light,
+.dark,
+[data-theme] {
+	--background: light-dark(oklch(1 0 0), oklch(0.155 0 0));
+	--foreground: light-dark(oklch(0.145 0 0), oklch(0.97 0 0));
+	--card: light-dark(oklch(1 0 0), oklch(0.185 0 0));
+	--card-foreground: var(--foreground);
+	--popover: light-dark(oklch(1 0 0), oklch(0.185 0 0));
+	--popover-foreground: var(--foreground);
+	--primary: light-dark(oklch(0.205 0 0), oklch(0.922 0 0));
+	--primary-foreground: light-dark(oklch(0.985 0 0), oklch(0.145 0 0));
+	--secondary: light-dark(oklch(0.967 0 0), oklch(0.24 0 0));
+	--secondary-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
+	--muted: light-dark(oklch(0.967 0 0), oklch(0.225 0 0));
+	--muted-foreground: light-dark(oklch(0.45 0 0), oklch(0.708 0 0));
+	--accent: light-dark(oklch(0.95 0 0), oklch(0.269 0 0));
+	--accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
+	--destructive: light-dark(oklch(0.505 0.213 27.518), oklch(0.52 0.14 25));
+	--destructive-foreground: oklch(0.985 0 0);
+	--destructive-text: light-dark(oklch(0.505 0.213 27.518), oklch(0.74 0.12 22));
+	--border: light-dark(oklch(0.91 0 0), oklch(0.285 0 0));
+	--input: light-dark(oklch(0.64 0 0), oklch(0.52 0 0));
+	--ring: light-dark(oklch(0.205 0 0), oklch(0.87 0 0));
+	--overlay: light-dark(oklch(0.145 0 0 / 0.45), oklch(0 0 0 / 0.72));
+	--shadow-popover:
+		0 1px 2px light-dark(oklch(0 0 0 / 0.06), oklch(0 0 0 / 0.4)),
+		0 8px 24px -8px light-dark(oklch(0 0 0 / 0.14), oklch(0 0 0 / 0.6));
+}

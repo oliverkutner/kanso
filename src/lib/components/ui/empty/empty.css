@@ -1,0 +1,73 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='empty'] {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--spacing-unit) * 5);
+		width: 100%;
+		padding: calc(var(--spacing-unit) * 10) calc(var(--spacing-unit) * 6);
+		border: var(--border-width) dashed var(--border);
+		border-radius: var(--radius-lg);
+		text-align: center;
+	}
+
+	[data-slot='empty-header'] {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 2);
+		max-width: 24rem;
+	}
+
+	[data-slot='empty-media'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: calc(var(--spacing-unit) * 1);
+		color: var(--muted-foreground);
+
+		&[data-variant='icon'] {
+			width: calc(var(--spacing-unit) * 10);
+			height: calc(var(--spacing-unit) * 10);
+			border: var(--border-width) solid var(--border);
+			border-radius: var(--radius-md);
+			background-color: var(--muted);
+			color: var(--foreground);
+		}
+
+		& svg {
+			width: 1.25rem;
+			height: 1.25rem;
+			flex-shrink: 0;
+		}
+	}
+
+	[data-slot='empty-title'] {
+		margin: 0;
+		color: var(--foreground);
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.375;
+		letter-spacing: -0.025em;
+	}
+
+	[data-slot='empty-description'] {
+		margin: 0;
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	[data-slot='empty-content'] {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--spacing-unit) * 2);
+	}
+}

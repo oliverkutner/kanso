@@ -1,4 +1,5 @@
 import { createLocalStorage, createPreference } from '@ui-sdk/core';
+export { Preferences, usePreference } from '@ui-sdk/svelte/preferences';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 export type RadiusMode = 'none' | 'sm' | 'md';

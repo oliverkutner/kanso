@@ -33,23 +33,13 @@
 			<code>data-size</code>, so a wrong guess fails the type check instead of shipping unstyled.
 		</p>
 		<div class="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
-			<Button data-size="lg">
-				{#snippet render({ props })}
-					<a {...props} href={resolve('/docs/installation')}>Get started</a>
-				{/snippet}
+			<Button href={resolve('/docs/installation')} data-size="lg">Get started</Button>
+			<Button href={resolve('/docs/components')} data-variant="outline" data-size="lg">
+				Browse {COMPONENTS.length} components
 			</Button>
-			<Button data-variant="outline" data-size="lg">
-				{#snippet render({ props })}
-					<a {...props} href={resolve('/docs/components')}>Browse {COMPONENTS.length} components</a>
-				{/snippet}
-			</Button>
-			<Button data-variant="ghost" data-size="lg">
-				{#snippet render({ props })}
-					<a {...props} href={resolve('/docs/agents')}>
-						<span>Watch an agent fill a form</span>
-						<ArrowRightIcon aria-hidden="true" />
-					</a>
-				{/snippet}
+			<Button href={resolve('/docs/agents')} data-variant="ghost" data-size="lg">
+				<span>Watch an agent fill a form</span>
+				<ArrowRightIcon aria-hidden="true" />
 			</Button>
 		</div>
 	</section>

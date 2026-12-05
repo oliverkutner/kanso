@@ -20,6 +20,10 @@
 			background-color 120ms ease,
 			border-color 120ms ease;
 
+		&:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
+			border-color: var(--foreground);
+		}
+
 		&:focus-visible {
 			outline: 2px solid var(--ring);
 			outline-offset: 2px;
@@ -64,5 +68,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: calc(var(--spacing-unit) * 2);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='checkbox'] {
+			transition: none;
+		}
 	}
 }

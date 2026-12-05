@@ -1,0 +1,89 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='segmented-control'] {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		padding: calc(var(--spacing-unit) * 1);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--muted);
+
+		&[data-orientation='vertical'] {
+			flex-direction: column;
+			align-items: stretch;
+		}
+	}
+
+	[data-slot='segmented-control-indicator'] {
+		position: absolute;
+		inset-block-start: var(--segmented-control-indicator-top, 0);
+		inset-inline-start: var(--segmented-control-indicator-left, 0);
+		width: var(--segmented-control-indicator-width, 0);
+		height: var(--segmented-control-indicator-height, 0);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-sm);
+		background-color: var(--background);
+		transition:
+			inset-inline-start 160ms cubic-bezier(0.22, 1, 0.36, 1),
+			inset-block-start 160ms cubic-bezier(0.22, 1, 0.36, 1),
+			width 160ms cubic-bezier(0.22, 1, 0.36, 1),
+			height 160ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	/* The indicator is measured after hydration; animating only while the pointer or focus is
+	   on the control keeps it from sliding in from the corner on page load. */
+	[data-slot='segmented-control']:not(:hover, :focus-within)
+		> [data-slot='segmented-control-indicator'] {
+		transition: none;
+	}
+
+	[data-slot='segmented-control-item'] {
+		position: relative;
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--spacing-unit) * 1.5);
+		height: calc(var(--spacing-unit) * 7.5);
+		padding-inline: calc(var(--spacing-unit) * 3);
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--muted-foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 500;
+		white-space: nowrap;
+		cursor: pointer;
+		transition: color 120ms ease;
+
+		&:hover:not([data-disabled]) {
+			color: var(--foreground);
+		}
+
+		&[data-checked] {
+			color: var(--foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+
+		&[data-disabled] {
+			opacity: 0.45;
+			cursor: not-allowed;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='segmented-control-indicator'],
+		[data-slot='segmented-control-item'] {
+			transition: none;
+		}
+	}
+}

@@ -58,4 +58,24 @@
 		padding-top: calc(var(--spacing-unit) * 2);
 		border-top: var(--border-width) solid var(--border);
 	}
+
+	/* Card.Action sits top-right of the header, beside the title and description (shadcn's CardAction). */
+	[data-slot='card-header']:has(> [data-slot='card-action']) {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: start;
+		column-gap: calc(var(--spacing-unit) * 4);
+		row-gap: calc(var(--spacing-unit) * 1.5);
+
+		& > :not([data-slot='card-action']) {
+			grid-column: 1;
+		}
+	}
+
+	[data-slot='card-action'] {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: start;
+		justify-self: end;
+	}
 }

@@ -2,25 +2,35 @@
 	import { resolve } from '$app/paths';
 	import { componentToMarkdown } from '#lib/docs/registry.js';
 	import CodeBlock from '#lib/docs/CodeBlock.svelte';
-	import ComponentPreview from '#lib/docs/ComponentPreview.svelte';
+	import ExampleFrame from '#lib/docs/ExampleFrame.svelte';
 	import DocsPageActions from '#lib/docs/DocsPageActions.svelte';
 	import DocsToc from '#lib/docs/DocsToc.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
-	import { Button } from '#lib/components/ui/button/index.js';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
-	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
 	import CodeIcon from '@lucide/svelte/icons/code';
+	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	const markdown = $derived(componentToMarkdown(data.doc));
+	const markdown = $derived(componentToMarkdown(data.doc, data.examples, data.uiSdk));
+	const hasExamples = $derived(data.examples.length > 0);
 	const tocItems = $derived([
 		{ id: 'preview', label: 'Preview' },
 		{ id: 'installation', label: 'Installation' },
 		{ id: 'usage', label: 'Usage' },
-		...(data.doc.slug === 'button' ? [{ id: 'examples', label: 'Examples' }] : []),
+		...(hasExamples
+			? [
+					{ id: 'examples', label: 'Examples' },
+					...data.examples.map((example) => ({
+						id: `example-${example.id}`,
+						label: example.title,
+						indent: true
+					}))
+				]
+			: []),
+		{ id: 'api', label: 'API reference' },
 		{ id: 'modifiers', label: 'Variants & agent notes' }
 	]);
 </script>
@@ -67,11 +77,9 @@
 		</header>
 
 		<section id="preview" aria-label="Preview" class="flex flex-col">
-			<div
-				class="flex min-h-[280px] w-full items-center justify-center overflow-x-auto rounded-lg border border-border bg-background p-6 sm:min-h-[360px] sm:p-10"
-			>
-				<ComponentPreview slug={data.doc.slug} />
-			</div>
+			{#if data.demo}
+				<ExampleFrame example={data.demo} hero />
+			{/if}
 		</section>
 
 		<section id="installation" class="gap-heading flex flex-col">
@@ -97,46 +105,106 @@
 			<CodeBlock title="{data.doc.slug}.svelte" code={data.doc.usage} />
 		</section>
 
-		{#if data.doc.slug === 'button'}
+		{#if hasExamples}
 			<section id="examples" class="gap-heading flex flex-col">
 				<h2 class="text-xl font-semibold tracking-tight">Examples</h2>
-				<div class="flex flex-col gap-6">
-					<div class="flex flex-col gap-3">
-						<h3 class="text-sm font-medium text-muted-foreground">Variants</h3>
-						<div
-							class="p-frame flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-lg border border-border bg-card"
-						>
-							<Button>Default</Button>
-							<Button data-variant="outline">Outline</Button>
-							<Button data-variant="secondary">Secondary</Button>
-							<Button data-variant="ghost">Ghost</Button>
-							<Button data-variant="destructive">Destructive</Button>
-							<Button data-variant="link">Link</Button>
+				<div class="flex flex-col gap-10">
+					{#each data.examples as example (example.id)}
+						<div id="example-{example.id}" class="flex scroll-mt-20 flex-col gap-3">
+							<div class="flex flex-col gap-1">
+								<h3 class="text-base font-semibold tracking-tight">{example.title}</h3>
+								{#if example.description}
+									<p class="text-sm leading-relaxed text-muted-foreground">
+										{example.description}
+									</p>
+								{/if}
+							</div>
+							<ExampleFrame {example} />
 						</div>
-					</div>
-
-					<div class="flex flex-col gap-3">
-						<h3 class="text-sm font-medium text-muted-foreground">Sizes</h3>
-						<div
-							class="p-frame flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-lg border border-border bg-card"
-						>
-							<Button data-variant="outline" data-size="sm">Small</Button>
-							<Button data-variant="outline">Default</Button>
-							<Button data-variant="outline" data-size="lg">Large</Button>
-							<Button data-variant="outline" data-size="icon-sm" aria-label="Small icon">
-								<ArrowUpIcon aria-hidden="true" />
-							</Button>
-							<Button data-variant="outline" data-size="icon" aria-label="Default icon">
-								<ArrowUpIcon aria-hidden="true" />
-							</Button>
-							<Button data-variant="outline" data-size="icon-lg" aria-label="Large icon">
-								<ArrowUpIcon aria-hidden="true" />
-							</Button>
-						</div>
-					</div>
+					{/each}
 				</div>
 			</section>
 		{/if}
+
+		<section id="api" class="gap-heading flex flex-col">
+			<h2 class="text-xl font-semibold tracking-tight">API reference</h2>
+			{#if data.uiSdk}
+				<p class="text-sm leading-relaxed text-muted-foreground">
+					Kanso re-exports
+					<code>{data.uiSdk.entry}</code>
+					unchanged and only adds CSS, so every prop, event and keyboard behavior is ui-sdk's. Each part
+					links to its props on ui-sdk.dev (docs for v{data.uiSdk.version}).
+				</p>
+			{:else}
+				<p class="text-sm leading-relaxed text-muted-foreground">
+					Plain Svelte components that render native elements and pass every attribute through.
+				</p>
+			{/if}
+			{#if data.uiSdk?.parts.length || data.kansoParts.length}
+				<div class="overflow-x-auto rounded-md border border-border">
+					<table class="w-full text-sm">
+						<thead class="bg-muted text-left text-muted-foreground">
+							<tr>
+								<th class="h-9 px-3 font-medium">Part</th>
+								<th class="h-9 px-3 font-medium">{data.uiSdk ? 'ui-sdk part' : 'Renders'}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each data.kansoParts as part (part)}
+								<tr class="border-t border-border">
+									<td class="px-3 py-2 font-mono text-xs whitespace-nowrap">{part}</td>
+									<td class="px-3 py-2 text-xs text-muted-foreground">Kanso, plain Svelte</td>
+								</tr>
+							{/each}
+							{#each data.uiSdk?.parts ?? [] as part (part.uiSdk)}
+								<tr class="border-t border-border">
+									<td class="px-3 py-2 font-mono text-xs whitespace-nowrap">
+										{part.kanso ?? '—'}
+									</td>
+									<td class="px-3 py-2 font-mono text-xs whitespace-nowrap">
+										<!-- eslint-disable svelte/no-navigation-without-resolve -- external docs -->
+										<a
+											href={part.href}
+											target="_blank"
+											rel="noreferrer"
+											class="inline-flex items-center gap-1 underline-offset-4 hover:underline"
+										>
+											{part.uiSdk}
+											<ExternalLinkIcon class="h-3 w-3 text-muted-foreground" aria-hidden="true" />
+										</a>
+										<!-- eslint-enable svelte/no-navigation-without-resolve -->
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			{/if}
+			{#if data.uiSdk?.guides.length}
+				<div class="flex flex-col gap-2">
+					<h3 class="text-sm font-medium">More patterns on ui-sdk.dev</h3>
+					<p class="text-sm leading-relaxed text-muted-foreground">
+						Behavior guides that need no extra styling. The Kanso CSS already covers their parts.
+					</p>
+					<ul class="flex flex-wrap gap-2">
+						{#each data.uiSdk.guides as guide (guide.href)}
+							<li>
+								<!-- eslint-disable svelte/no-navigation-without-resolve -- external docs -->
+								<a
+									href={guide.href}
+									target="_blank"
+									rel="noreferrer"
+									class="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+								>
+									{guide.title}
+								</a>
+								<!-- eslint-enable svelte/no-navigation-without-resolve -->
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{/if}
+		</section>
 
 		<section id="modifiers" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Variants & agent notes</h2>

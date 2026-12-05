@@ -1,7 +1,7 @@
 <script lang="ts">
 	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton, Button } from '#lib/components/ui/button/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import * as Input from '#lib/components/ui/input/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
@@ -61,7 +61,7 @@
 			</Select.Root>
 		</Field.Root>
 
-		<Button type="submit">Save project</Button>
+		<ActionButton type="submit">Save project</ActionButton>
 	</form>
 
 	{#if submitted}

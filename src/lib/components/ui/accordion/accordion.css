@@ -70,4 +70,10 @@
 		font-size: 0.875rem;
 		line-height: 1.5;
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='accordion-trigger']::after {
+			transition: none;
+		}
+	}
 }

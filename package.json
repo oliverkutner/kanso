@@ -21,7 +21,8 @@
 		"format": "prettier --write .",
 		"test:registry": "node --test tests/registry.test.mjs",
 		"test:browser": "vitest run",
-		"test": "pnpm run test:registry && pnpm run test:browser"
+		"test": "pnpm run test:registry && pnpm run test:browser",
+		"bench": "node benchmarks/run.mjs"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

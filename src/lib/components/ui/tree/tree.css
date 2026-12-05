@@ -1,0 +1,124 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='tree'] {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		width: 100%;
+		padding: calc(var(--spacing-unit) * 1.5);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--card);
+		color: var(--card-foreground);
+		font-size: 0.875rem;
+		user-select: none;
+	}
+
+	[data-slot='tree-item'] {
+		outline: none;
+
+		&:focus-visible > [data-slot='tree-label'],
+		&:focus-visible > :not([data-slot]) > [data-slot='tree-label'] {
+			outline: 2px solid var(--ring);
+			outline-offset: -1px;
+		}
+	}
+
+	[data-slot='tree-group'] {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		margin-top: 1px;
+	}
+
+	[data-slot='tree-label'] {
+		--kanso-tree-indent: calc((var(--tree-level, 1) - 1) * var(--spacing-unit) * 4);
+		display: flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 2);
+		min-width: 0;
+		height: calc(var(--spacing-unit) * 8);
+		padding-inline: calc(var(--spacing-unit) * 2 + var(--kanso-tree-indent))
+			calc(var(--spacing-unit) * 2);
+		border-radius: var(--radius-sm);
+		color: var(--foreground);
+		line-height: 1.5;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+
+		&:not([data-branch], :has([data-slot='tree-indicator'])) {
+			padding-inline-start: calc(var(--spacing-unit) * 4 + 1rem + var(--kanso-tree-indent));
+		}
+
+		&:hover:not([data-disabled]) {
+			background-color: var(--muted);
+		}
+
+		&:is([data-selected], [data-current]) {
+			background-color: var(--accent);
+			color: var(--accent-foreground);
+			font-weight: 500;
+		}
+
+		&[data-disabled] {
+			opacity: 0.45;
+			cursor: not-allowed;
+		}
+
+		& > svg {
+			flex-shrink: 0;
+			width: 1rem;
+			height: 1rem;
+			color: var(--muted-foreground);
+		}
+
+		& > span:not([data-slot]) {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+
+	[data-slot='tree-indicator'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 1rem;
+		height: 1rem;
+		color: var(--muted-foreground);
+		rotate: -90deg;
+		transition: rotate 140ms ease;
+
+		&:empty::before {
+			content: '';
+			width: 1rem;
+			height: 1rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+		}
+
+		&:is([dir='rtl'] *) {
+			rotate: 90deg;
+		}
+
+		&[data-expanded] {
+			rotate: none;
+		}
+
+		& > svg {
+			width: 1rem;
+			height: 1rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='tree-indicator'] {
+			transition: none;
+		}
+	}
+}

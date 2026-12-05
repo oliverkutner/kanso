@@ -1,7 +1,7 @@
 <script lang="ts">
 	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Dialog from '#lib/components/ui/dialog/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
@@ -123,7 +123,7 @@
 
 						<div class="flex justify-end gap-2 pt-2">
 							<Dialog.Close data-variant="outline">Cancel</Dialog.Close>
-							<Button type="submit">Save workspace</Button>
+							<ActionButton type="submit">Save workspace</ActionButton>
 						</div>
 					</form>
 				</Dialog.Content>

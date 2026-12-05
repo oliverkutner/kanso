@@ -3,7 +3,8 @@
 @layer ui-sdk, theme, base, components, utilities;
 
 @layer components {
-	[data-slot='menu-trigger'] {
+	/* With data-variant or data-size the trigger takes the button recipe instead (button.css). */
+	[data-slot='menu-trigger']:where(:not([data-variant], [data-size])) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -31,6 +32,11 @@
 		&:focus-visible {
 			outline: 2px solid var(--ring);
 			outline-offset: 2px;
+		}
+
+		&[aria-label]:not([data-slot='menu-content'] *):has(> svg:only-child) {
+			width: calc(var(--spacing-unit) * 9);
+			padding: 0;
 		}
 	}
 
@@ -96,11 +102,11 @@
 			color: var(--accent-foreground);
 		}
 
-		&[data-variant='destructive'] {
+		&:is([data-variant='destructive'], [data-destructive]) {
 			color: var(--destructive-text);
 
 			&[data-highlighted] {
-				background-color: color-mix(in oklch, var(--destructive) 12%, transparent);
+				background-color: color-mix(in oklab, var(--destructive) 12%, transparent);
 				color: var(--destructive-text);
 			}
 		}

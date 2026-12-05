@@ -3,13 +3,37 @@
 	import { COMPONENTS, allComponentsToMarkdown, getNewComponents } from '#lib/docs/registry.js';
 	import DocsPageActions from '#lib/docs/DocsPageActions.svelte';
 	import DocsToc from '#lib/docs/DocsToc.svelte';
+	import * as Table from '#lib/components/ui/table/index.js';
+
+	/* shadcn-svelte names that differ in Kanso. Same-named components are left out. */
+	const SHADCN_MAP: { shadcn: string; kanso: string; slug?: string }[] = [
+		{ shadcn: 'Sheet', kanso: 'Drawer with side="left | right | top | bottom"', slug: 'drawer' },
+		{ shadcn: 'Sonner', kanso: 'Toast — toast(), toast.success(), toast.promise()', slug: 'toast' },
+		{ shadcn: 'Context Menu', kanso: 'DropdownMenu.ContextTrigger', slug: 'dropdown-menu' },
+		{ shadcn: 'Toggle Group', kanso: 'Toggle.Group', slug: 'toggle' },
+		{ shadcn: 'Range Calendar', kanso: 'Calendar with mode="range"', slug: 'calendar' },
+		{ shadcn: 'Input OTP', kanso: 'OTPInput', slug: 'otp-input' },
+		{ shadcn: 'Radio Group', kanso: 'RadioGroup', slug: 'radio-group' },
+		{
+			shadcn: 'Data Table',
+			kanso: 'Table, plus the CRUD block for sorting and filtering',
+			slug: 'table'
+		},
+		{ shadcn: 'Chart', kanso: 'The chart blocks (layerchart) and the --chart-* tokens' },
+		{
+			shadcn: 'Aspect Ratio, Typography',
+			kanso: 'Tailwind utilities such as aspect-video and text-sm'
+		},
+		{ shadcn: 'Sidebar', kanso: 'Not yet — use the dashboard block layout' }
+	];
 
 	const newComponents = getNewComponents();
 	const firstComponent = COMPONENTS[0];
 	const pageMarkdown = allComponentsToMarkdown();
 	const tocItems = [
 		{ id: 'new', label: 'New' },
-		{ id: 'all', label: 'All components' }
+		{ id: 'all', label: 'All components' },
+		{ id: 'shadcn', label: 'Coming from shadcn-svelte' }
 	];
 </script>
 
@@ -68,6 +92,43 @@
 						{/if}
 					</a>
 				{/each}
+			</div>
+		</section>
+		<section id="shadcn" class="gap-heading flex flex-col">
+			<h2 class="text-xl font-semibold tracking-tight">Coming from shadcn-svelte</h2>
+			<p class="text-sm leading-relaxed text-muted-foreground">
+				Most names match. These are the ones that differ. Kanso styles parts with
+				<code>data-variant</code> and <code>data-size</code> instead of <code>variant</code> props,
+				and has no <code>cn()</code>: pass Tailwind classes and they win.
+			</p>
+			<div class="overflow-x-auto">
+				<Table.Root>
+					<Table.Header>
+						<Table.Row>
+							<Table.Head>shadcn-svelte</Table.Head>
+							<Table.Head>Kanso</Table.Head>
+						</Table.Row>
+					</Table.Header>
+					<Table.Body>
+						{#each SHADCN_MAP as row (row.shadcn)}
+							<Table.Row>
+								<Table.Cell>{row.shadcn}</Table.Cell>
+								<Table.Cell class="whitespace-normal">
+									{#if row.slug}
+										<a
+											href={resolve('/docs/components/[slug]', { slug: row.slug })}
+											class="underline underline-offset-4"
+										>
+											{row.kanso}
+										</a>
+									{:else}
+										{row.kanso}
+									{/if}
+								</Table.Cell>
+							</Table.Row>
+						{/each}
+					</Table.Body>
+				</Table.Root>
 			</div>
 		</section>
 	</article>

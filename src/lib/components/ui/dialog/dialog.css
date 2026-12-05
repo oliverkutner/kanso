@@ -98,4 +98,43 @@
 			transition: none;
 		}
 	}
+
+	/* Header and Footer are Kanso layout parts: title + description stack, actions end-aligned
+	   (stacked full-width on small screens, primary action on top). */
+	:is([data-slot='dialog-header'], [data-slot='alert-dialog-header']) {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 1.5);
+		text-align: start;
+	}
+
+	:is([data-slot='dialog-footer'], [data-slot='alert-dialog-footer']) {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: calc(var(--spacing-unit) * 2);
+
+		@media (min-width: 40rem) {
+			flex-direction: row;
+			justify-content: flex-end;
+		}
+	}
+
+	/* An icon-size Close placed directly in Content becomes the corner X. Left empty, it draws one. */
+	:is(
+		[data-slot='dialog-content']
+			> [data-slot='dialog-close']:is([data-size='icon'], [data-size='icon-sm'])
+	) {
+		position: absolute;
+		top: calc(var(--spacing-unit) * 3);
+		inset-inline-end: calc(var(--spacing-unit) * 3);
+
+		&:empty::before {
+			content: '';
+			width: 1rem;
+			height: 1rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+		}
+	}
 }

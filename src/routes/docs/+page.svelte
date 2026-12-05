@@ -89,24 +89,12 @@ Kanso (簡素) means simplicity. It is a set of Svelte 5 components you copy int
 		<section id="next" class="gap-heading flex flex-col">
 			<h2 class="text-xl font-semibold tracking-tight">Next steps</h2>
 			<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-				<Button>
-					{#snippet render({ props })}
-						<a {...props} href={resolve('/docs/installation')}>Install Kanso</a>
-					{/snippet}
+				<Button href={resolve('/docs/installation')}>Install Kanso</Button>
+				<Button href={resolve('/docs/components')} data-variant="outline">
+					Browse {COMPONENTS.length} components
 				</Button>
-				<Button data-variant="outline">
-					{#snippet render({ props })}
-						<a {...props} href={resolve('/docs/components')}>
-							Browse {COMPONENTS.length} components
-						</a>
-					{/snippet}
-				</Button>
-				<Button data-variant="ghost">
-					{#snippet render({ props })}
-						<a {...props} href="{resolve('/')}#comparison">
-							Compare with shadcn-svelte and daisyUI
-						</a>
-					{/snippet}
+				<Button href={resolve('/docs/benchmarks')} data-variant="ghost">
+					Benchmarks vs. shadcn-svelte and daisyUI
 				</Button>
 			</div>
 		</section>

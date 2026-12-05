@@ -3,6 +3,8 @@ import rawSkillMd from '../../../skills/kanso/SKILL.md?raw';
 import rawUtilsTs from '../utils.ts?raw';
 import rawContractTs from '../components/ui/contract.ts?raw';
 import rawFormTs from '../form.ts?raw';
+import rawShortcutsTs from '../shortcuts.ts?raw';
+import rawAsyncOptionsTs from '../async-options.ts?raw';
 import rawAppDts from '../../app.d.ts?raw';
 import rawLayoutCss from '../../routes/layout.css?raw';
 
@@ -45,9 +47,15 @@ const REGISTRY_DEPS: Record<string, string[]> = {
 	'alert-dialog': ['dialog'],
 	/* Their triggers and close buttons are styled by the shared recipe in button.css. */
 	dialog: ['button'],
+	drawer: ['button'],
 	popover: ['button'],
+	tooltip: ['button'],
 	toast: ['button'],
-	textarea: ['input']
+	textarea: ['input'],
+	'date-picker': ['calendar'],
+	menubar: ['dropdown-menu'],
+	'dropdown-menu': ['button'],
+	'time-input': ['date-input']
 };
 
 function getNpmDependencies(doc: ComponentDoc): string[] {
@@ -110,6 +118,8 @@ export function buildRegistryIndex() {
 		coreFiles: [
 			...SHARED_UI_FILES,
 			{ path: 'src/lib/form.ts', content: rawFormTs },
+			{ path: 'src/lib/shortcuts.ts', content: rawShortcutsTs },
+			{ path: 'src/lib/async-options.ts', content: rawAsyncOptionsTs },
 			{ path: 'src/app.d.ts', content: rawAppDts },
 			{ path: 'src/routes/layout.css', content: rawLayoutCss },
 			{ path: '.agents/skills/kanso/SKILL.md', content: rawSkillMd }
@@ -130,7 +140,11 @@ export function buildRegistryIndex() {
 	};
 }
 
-export function buildLlmsFullText(): string {
+export function buildLlmsFullText(
+	extras: (
+		doc: (typeof COMPONENTS)[number]
+	) => Parameters<typeof componentToMarkdown>[1 | 2][] = () => []
+): string {
 	const sections = [
 		rawSkillMd.trim(),
 		'',
@@ -141,7 +155,11 @@ export function buildLlmsFullText(): string {
 	];
 
 	for (const doc of COMPONENTS) {
-		sections.push(componentToMarkdown(doc));
+		const [examples, uiSdk] = extras(doc) as [
+			Parameters<typeof componentToMarkdown>[1],
+			Parameters<typeof componentToMarkdown>[2]
+		];
+		sections.push(componentToMarkdown(doc, examples, uiSdk));
 		sections.push('');
 	}
 

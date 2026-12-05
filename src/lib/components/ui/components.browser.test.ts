@@ -3,8 +3,17 @@ import { flushSync, mount, unmount, type Component } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { createAgent } from '@ui-sdk/svelte/agent';
-import ComponentPreview from '#lib/docs/ComponentPreview.svelte';
 import { COMPONENTS } from '#lib/docs/registry.js';
+
+/* Each component's docs preview lives in src/lib/docs/examples/<slug>/00-demo.svelte. */
+const demos = import.meta.glob<{ default: Component }>('/src/lib/docs/examples/*/00-demo.svelte', {
+	eager: true
+});
+function demo(slug: string): Component {
+	const mod = demos[`/src/lib/docs/examples/${slug}/00-demo.svelte`];
+	if (!mod) throw new Error(`No demo for ${slug}`);
+	return mod.default;
+}
 import AnalyticsChartBlock from '#lib/blocks/AnalyticsChartBlock.svelte';
 import CrudTableBlock from '#lib/blocks/CrudTableBlock.svelte';
 import AgentFormFixture from '#lib/test-fixtures/AgentFormFixture.svelte';
@@ -47,7 +56,7 @@ describe('Kanso CSS cascade & unified contract', () => {
 describe('Kanso component visual & interaction regressions', () => {
 	it('renders every registered component preview with non-zero dimensions', () => {
 		for (const doc of COMPONENTS) {
-			const root = renderComponent(ComponentPreview, { slug: doc.slug });
+			const root = renderComponent(demo(doc.slug), {});
 			const rect = root.getBoundingClientRect();
 			expect(rect.height, `${doc.slug} rendered with 0 height`).toBeGreaterThan(0);
 			expect(root.children.length, `${doc.slug} rendered empty`).toBeGreaterThan(0);
@@ -55,7 +64,7 @@ describe('Kanso component visual & interaction regressions', () => {
 	});
 
 	it('renders DropdownMenu sub-trigger cleanly without button box borders', async () => {
-		const root = renderComponent(ComponentPreview, { slug: 'dropdown-menu' });
+		const root = renderComponent(demo('dropdown-menu'), {});
 		const trigger = root.querySelector('[data-slot="menu-trigger"]') as HTMLButtonElement;
 		trigger.click();
 		flushSync();
@@ -88,7 +97,7 @@ describe('Kanso component visual & interaction regressions', () => {
 	});
 
 	it('keeps Dialog content fit-content instead of stretching full viewport height', async () => {
-		const root = renderComponent(ComponentPreview, { slug: 'dialog' });
+		const root = renderComponent(demo('dialog'), {});
 		const trigger = root.querySelector('[data-slot="dialog-trigger"]') as HTMLButtonElement;
 		trigger.click();
 		flushSync();
@@ -103,7 +112,7 @@ describe('Kanso component visual & interaction regressions', () => {
 	});
 
 	it('renders determinate Progress bar width, updates interactively, and animates indeterminate', async () => {
-		const root = renderComponent(ComponentPreview, { slug: 'progress' });
+		const root = renderComponent(demo('progress'), {});
 		const tracks = root.querySelectorAll('[data-slot="progress-track"]');
 		const indicators = root.querySelectorAll('[data-slot="progress-indicator"]');
 
@@ -133,7 +142,7 @@ describe('Kanso component visual & interaction regressions', () => {
 	it('keeps Popover.Close[data-variant="default"] high-contrast on hover in dark mode', async () => {
 		document.documentElement.setAttribute('data-theme', 'dark');
 		try {
-			const root = renderComponent(ComponentPreview, { slug: 'popover' });
+			const root = renderComponent(demo('popover'), {});
 			const trigger = root.querySelector('[data-slot="popover-trigger"]') as HTMLButtonElement;
 			trigger.click();
 			flushSync();
@@ -153,17 +162,17 @@ describe('Kanso component visual & interaction regressions', () => {
 	});
 
 	it('keeps Avatar and Radio circles rounded at --radius: 0px', () => {
-		const avatarRoot = renderComponent(ComponentPreview, { slug: 'avatar' });
+		const avatarRoot = renderComponent(demo('avatar'), {});
 		const avatar = avatarRoot.querySelector('[data-slot="avatar"]') as HTMLElement;
 		expect(getComputedStyle(avatar).borderRadius).toBe('9999px');
 
-		const radioRoot = renderComponent(ComponentPreview, { slug: 'radio-group' });
+		const radioRoot = renderComponent(demo('radio-group'), {});
 		const radio = radioRoot.querySelector('[data-slot="radio"]') as HTMLElement;
 		expect(getComputedStyle(radio).borderRadius).toBe('9999px');
 	});
 
 	it('aligns sibling outline and filled buttons to identical top and height', async () => {
-		const cardRoot = renderComponent(ComponentPreview, { slug: 'card' });
+		const cardRoot = renderComponent(demo('card'), {});
 		const [cardCancel, cardContinue] = Array.from(
 			cardRoot.querySelectorAll<HTMLElement>('[data-slot="button"]')
 		);
@@ -172,7 +181,7 @@ describe('Kanso component visual & interaction regressions', () => {
 			cardContinue.getBoundingClientRect().height
 		);
 
-		const alertRoot = renderComponent(ComponentPreview, { slug: 'alert-dialog' });
+		const alertRoot = renderComponent(demo('alert-dialog'), {});
 		const trigger = alertRoot.querySelector('[data-slot="alert-dialog-trigger"]') as HTMLElement;
 		trigger.click();
 		flushSync();
@@ -248,7 +257,7 @@ describe('Kanso runtime AI agent integration (@ui-sdk/svelte/agent)', () => {
 describe('Kanso data-variant / data-size contract', () => {
 	it('uses only contract values in every component preview', () => {
 		for (const doc of COMPONENTS) {
-			const root = renderComponent(ComponentPreview, { slug: doc.slug });
+			const root = renderComponent(demo(doc.slug), {});
 			const bad = findContractViolations(root).map((v) => `${v.slot} ${v.attribute}="${v.value}"`);
 			expect(bad, `${doc.slug} preview`).toEqual([]);
 		}

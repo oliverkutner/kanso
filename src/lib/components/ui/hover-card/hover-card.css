@@ -1,0 +1,59 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='hover-card-trigger'] {
+		color: var(--foreground);
+		font-weight: 500;
+		text-decoration: underline;
+		text-decoration-color: var(--border);
+		text-underline-offset: 0.25rem;
+		transition: text-decoration-color 120ms ease;
+
+		&:hover,
+		&[data-open] {
+			text-decoration-color: var(--foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+	}
+
+	[data-slot='hover-card-content'] {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 3);
+		width: min(calc(100vw - 2rem), 18rem);
+		margin: 0;
+		padding: calc(var(--spacing-unit) * 4);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--popover);
+		color: var(--popover-foreground);
+		box-shadow: var(--shadow-popover);
+		font-size: 0.875rem;
+		line-height: 1.5;
+		outline: none;
+		transform-origin: var(--transform-origin, top);
+		opacity: 1;
+		scale: 1;
+		transition:
+			opacity 140ms ease,
+			scale 140ms ease;
+
+		&:is([data-starting-style], [data-ending-style]) {
+			opacity: 0;
+			scale: 0.97;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='hover-card-trigger'],
+		[data-slot='hover-card-content'] {
+			transition: none;
+		}
+	}
+}
