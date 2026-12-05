@@ -19,6 +19,8 @@ export const SLOT_CONTRACT = {
 	avatar: { variants: [], sizes: ['default', 'sm', 'lg'] },
 	card: { variants: [], sizes: ['default', 'sm'] },
 	'dialog-trigger': BUTTON,
+	'image-cropper-rotate': BUTTON,
+	'image-cropper-flip': BUTTON,
 	'dialog-close': BUTTON,
 	'alert-dialog-trigger': BUTTON,
 	'alert-dialog-close': BUTTON,

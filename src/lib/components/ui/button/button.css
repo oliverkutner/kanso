@@ -20,6 +20,8 @@
 		[data-slot='popover-close'],
 		[data-slot='toast-action'],
 		[data-slot='toast-close'],
+		[data-slot='image-cropper-rotate'],
+		[data-slot='image-cropper-flip'],
 		/* Opt-in: these triggers keep their own look until given a variant or size. */
 		:where([data-slot='menu-trigger'], [data-slot='tooltip-trigger']):is([data-variant], [data-size])
 	) {
@@ -173,6 +175,8 @@
 			[data-slot='popover-close'],
 			[data-slot='toast-action'],
 			[data-slot='toast-close'],
+			[data-slot='image-cropper-rotate'],
+			[data-slot='image-cropper-flip'],
 			:where([data-slot='menu-trigger'], [data-slot='tooltip-trigger']):is(
 				[data-variant],
 				[data-size]

@@ -51,6 +51,7 @@ const REGISTRY_DEPS: Record<string, string[]> = {
 	popover: ['button'],
 	tooltip: ['button'],
 	toast: ['button'],
+	'image-cropper': ['button'],
 	textarea: ['input'],
 	'date-picker': ['calendar'],
 	menubar: ['dropdown-menu'],

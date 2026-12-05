@@ -36,6 +36,12 @@
 			flex-shrink: 0;
 		}
 
+		/* An icon-only toggle is square at every size, like an icon button. */
+		&:has(> svg:only-child, > [data-slot='toggle-icon']:only-child) {
+			aspect-ratio: 1;
+			padding-inline: 0;
+		}
+
 		&:focus-visible {
 			outline: 2px solid var(--ring);
 			outline-offset: 2px;

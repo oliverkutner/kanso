@@ -15,6 +15,7 @@ const REGISTRY_DEPS = {
 	popover: ['button'],
 	tooltip: ['button'],
 	toast: ['button'],
+	'image-cropper': ['button'],
 	textarea: ['input'],
 	'date-picker': ['calendar'],
 	menubar: ['dropdown-menu'],
