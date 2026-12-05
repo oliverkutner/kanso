@@ -2,6 +2,8 @@
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 	import type { WithElementRef } from '#lib/utils.js';
 	import type { SizeOf, VariantOf } from '../contract.js';
+	import * as Tooltip from '../tooltip/index.js';
+	import { getSidebar } from './context.svelte.js';
 
 	interface Props extends Omit<
 		WithElementRef<HTMLButtonAttributes, HTMLButtonElement | HTMLAnchorElement>,
@@ -15,6 +17,8 @@
 		href?: string;
 		target?: HTMLAnchorAttributes['target'];
 		rel?: HTMLAnchorAttributes['rel'];
+		/** Shown beside the button while the sidebar is a collapsed icon rail. */
+		tooltip?: string;
 	}
 
 	let {
@@ -22,33 +26,51 @@
 		isActive = false,
 		href,
 		type = 'button',
+		tooltip,
 		children,
 		...rest
 	}: Props = $props();
+
+	const sidebar = getSidebar();
 </script>
 
-{#if href}
-	<!-- Callers pass already-resolved hrefs (e.g. resolve('/docs')). -->
-	<!-- eslint-disable svelte/no-navigation-without-resolve -->
-	<a
-		bind:this={ref}
-		data-slot="sidebar-menu-button"
-		data-active={isActive ? '' : undefined}
-		aria-current={isActive ? 'page' : undefined}
-		{href}
-		{...rest as unknown as HTMLAnchorAttributes}
-	>
-		{@render children?.()}
-	</a>
-	<!-- eslint-enable svelte/no-navigation-without-resolve -->
+{#snippet element(props: Record<string, unknown>)}
+	{#if href}
+		<!-- Callers pass already-resolved hrefs (e.g. resolve('/docs')). -->
+		<!-- eslint-disable svelte/no-navigation-without-resolve -->
+		<a
+			{...props as HTMLAnchorAttributes}
+			bind:this={ref}
+			data-slot="sidebar-menu-button"
+			data-active={isActive ? '' : undefined}
+			aria-current={isActive ? 'page' : undefined}
+			{href}
+		>
+			{@render children?.()}
+		</a>
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
+	{:else}
+		<button
+			{...props as HTMLButtonAttributes}
+			bind:this={ref}
+			data-slot="sidebar-menu-button"
+			data-active={isActive ? '' : undefined}
+			{type}
+		>
+			{@render children?.()}
+		</button>
+	{/if}
+{/snippet}
+
+{#if tooltip && sidebar}
+	<Tooltip.Root disabled={!sidebar.isIconRail}>
+		<Tooltip.Trigger {...rest as Record<string, unknown>}>
+			{#snippet render({ props })}
+				{@render element(props)}
+			{/snippet}
+		</Tooltip.Trigger>
+		<Tooltip.Content side={sidebar.side === 'left' ? 'right' : 'left'}>{tooltip}</Tooltip.Content>
+	</Tooltip.Root>
 {:else}
-	<button
-		bind:this={ref}
-		data-slot="sidebar-menu-button"
-		data-active={isActive ? '' : undefined}
-		{type}
-		{...rest as HTMLButtonAttributes}
-	>
-		{@render children?.()}
-	</button>
+	{@render element(rest)}
 {/if}

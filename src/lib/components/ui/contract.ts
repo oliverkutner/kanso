@@ -38,6 +38,7 @@ export const SLOT_CONTRACT = {
 	'popover-close': BUTTON,
 	sidebar: { variants: ['default', 'floating', 'inset'], sizes: [] },
 	'sidebar-menu-button': { variants: ['default', 'outline'], sizes: ['default', 'sm', 'lg'] },
+	'sidebar-menu-sub-button': { variants: [], sizes: ['default', 'sm'] },
 	'select-trigger': { variants: [], sizes: ['default', 'sm', 'lg'] },
 	spinner: { variants: [], sizes: ['default', 'sm', 'lg'] },
 	'tabs-list': { variants: ['default', 'underline'], sizes: [] },

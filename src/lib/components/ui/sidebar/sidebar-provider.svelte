@@ -9,6 +9,11 @@
 		onOpenChange?: (open: boolean) => void;
 		/** Key that toggles the sidebar with Cmd/Ctrl. `false` turns the shortcut off. */
 		keyboardShortcut?: string | false;
+		/**
+		 * Cookie that remembers the desktop state for a week, read it in a server load and pass
+		 * it back as `open` so the first render matches. `false` stores nothing.
+		 */
+		cookieName?: string | false;
 	}
 
 	let {
@@ -16,6 +21,7 @@
 		open = $bindable(true),
 		onOpenChange,
 		keyboardShortcut = 'b',
+		cookieName = 'sidebar_state',
 		children,
 		...rest
 	}: Props = $props();
@@ -27,6 +33,9 @@
 			() => open,
 			(value) => {
 				open = value;
+				if (cookieName) {
+					document.cookie = `${cookieName}=${value}; path=/; max-age=${60 * 60 * 24 * 7}; samesite=lax`;
+				}
 				onOpenChange?.(value);
 			}
 		)
@@ -49,6 +58,6 @@
 
 <svelte:window {onkeydown} />
 
-<div bind:this={ref} data-slot="sidebar-provider" data-state={sidebar.state} {...rest}>
+<div {...rest} bind:this={ref} data-slot="sidebar-provider" data-state={sidebar.state}>
 	{@render children?.()}
 </div>

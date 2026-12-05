@@ -13,6 +13,9 @@ const KEY = Symbol('kanso-sidebar');
 export class SidebarState {
 	readonly id: string;
 	openMobile = $state(false);
+	/* Written by Sidebar.Root, so parts like MenuButton's tooltip know the layout. */
+	side = $state<'left' | 'right'>('left');
+	collapsible = $state<'offcanvas' | 'icon' | 'none'>('offcanvas');
 	#getOpen: () => boolean;
 	#setOpen: (open: boolean) => void;
 	#mobile = new MediaQuery(SIDEBAR_MOBILE_QUERY, false);
@@ -39,6 +42,11 @@ export class SidebarState {
 		return this.open ? 'expanded' : 'collapsed';
 	}
 
+	/* True while the column is a collapsed icon rail: labels are hidden, tooltips take over. */
+	get isIconRail(): boolean {
+		return !this.isMobile && !this.open && this.collapsible === 'icon';
+	}
+
 	toggle = (): void => {
 		if (this.isMobile) this.openMobile = !this.openMobile;
 		else this.open = !this.open;
@@ -47,6 +55,11 @@ export class SidebarState {
 
 export function setSidebar(state: SidebarState): SidebarState {
 	return setContext(KEY, state);
+}
+
+/* For parts that also work outside a provider, like a MenuButton in a plain list. */
+export function getSidebar(): SidebarState | undefined {
+	return getContext<SidebarState | undefined>(KEY);
 }
 
 /* Read the nearest Sidebar.Provider, e.g. to build your own trigger or close the drawer after navigating. */

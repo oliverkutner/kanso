@@ -19,6 +19,7 @@
 </script>
 
 <Sidebar.Provider
+	cookieName={false}
 	bind:open
 	keyboardShortcut={false}
 	class="h-80 min-h-0 overflow-hidden border border-border"

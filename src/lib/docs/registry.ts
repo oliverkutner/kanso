@@ -1277,6 +1277,17 @@ export const COMPONENTS: ComponentDoc[] = [
 			'sidebar/sidebar-menu.svelte',
 			'sidebar/sidebar-menu-item.svelte',
 			'sidebar/sidebar-menu-button.svelte',
+			'sidebar/sidebar-group-action.svelte',
+			'sidebar/sidebar-group-content.svelte',
+			'sidebar/sidebar-menu-action.svelte',
+			'sidebar/sidebar-menu-badge.svelte',
+			'sidebar/sidebar-menu-skeleton.svelte',
+			'sidebar/sidebar-menu-sub.svelte',
+			'sidebar/sidebar-menu-sub-item.svelte',
+			'sidebar/sidebar-menu-sub-button.svelte',
+			'sidebar/sidebar-separator.svelte',
+			'sidebar/sidebar-input.svelte',
+			'sidebar/sidebar-rail.svelte',
 			'sidebar/sidebar-trigger.svelte',
 			'sidebar/sidebar-inset.svelte',
 			'sidebar/index.ts'
@@ -1297,22 +1308,24 @@ export const COMPONENTS: ComponentDoc[] = [
         <Sidebar.GroupLabel>Platform</Sidebar.GroupLabel>
         <Sidebar.Menu>
           <Sidebar.MenuItem>
-            <Sidebar.MenuButton href="/" isActive>
+            <Sidebar.MenuButton href="/" isActive tooltip="Home">
               <HouseIcon aria-hidden="true" />
               <span>Home</span>
             </Sidebar.MenuButton>
+            <Sidebar.MenuBadge>3</Sidebar.MenuBadge>
           </Sidebar.MenuItem>
         </Sidebar.Menu>
       </Sidebar.Group>
     </Sidebar.Content>
     <Sidebar.Footer>Signed in as Ada</Sidebar.Footer>
+    <Sidebar.Rail />
   </Sidebar.Root>
   <Sidebar.Inset>
     <header><Sidebar.Trigger /></header>
   </Sidebar.Inset>
 </Sidebar.Provider>`,
 		aiNotes:
-			'Sidebar.Trigger reports aria-expanded and aria-controls; Cmd/Ctrl+B toggles it (keyboardShortcut={false} turns that off). Below 768px Sidebar.Root renders as a left or right Drawer; use useSidebar().openMobile to close it after navigating. Put the label of every MenuButton in a <span> so the icon rail keeps its accessible name.'
+			'Sidebar.Trigger reports aria-expanded and aria-controls; Cmd/Ctrl+B toggles it (keyboardShortcut={false} turns that off). Below 768px Sidebar.Root renders as a left or right Drawer; use useSidebar().openMobile to close it after navigating. Put the label of every MenuButton in a <span> so the icon rail keeps its accessible name, and pass tooltip to show it beside the rail. Parts match shadcn-svelte: Rail, Separator, Input, GroupAction, GroupContent, MenuAction (showOnHover), MenuBadge, MenuSkeleton, MenuSub/MenuSubItem/MenuSubButton. Render a DropdownMenu.Trigger or Collapsible.Trigger as MenuAction/MenuButton through its render snippet. Provider writes the sidebar_state cookie (cookieName={false} turns it off); read it in a server load and pass open.'
 	},
 	{
 		slug: 'skeleton',

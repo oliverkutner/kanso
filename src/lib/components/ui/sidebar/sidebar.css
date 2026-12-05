@@ -276,6 +276,278 @@
 		}
 	}
 
+	/* Leave room for an action or badge pinned to the button's end. */
+	[data-slot='sidebar-menu-item']:has(
+			> :is([data-slot='sidebar-menu-action'], [data-slot='sidebar-menu-badge'])
+		)
+		> [data-slot='sidebar-menu-button'] {
+		padding-inline-end: calc(var(--spacing-unit) * 8);
+	}
+
+	[data-slot='sidebar-group-content'] {
+		width: 100%;
+		font-size: 0.875rem;
+	}
+
+	[data-slot='sidebar-group'] {
+		position: relative;
+	}
+
+	/* Icon buttons pinned to the end of a group label or a menu item. */
+	[data-slot='sidebar-group-action'],
+	[data-slot='sidebar-menu-action'] {
+		position: absolute;
+		inset-inline-end: calc(var(--spacing-unit) * 3);
+		top: calc(var(--spacing-unit) * 3.5);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--spacing-unit) * 5);
+		height: calc(var(--spacing-unit) * 5);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-md);
+		background-color: transparent;
+		color: inherit;
+		cursor: pointer;
+		outline: none;
+		transition:
+			opacity 120ms ease,
+			background-color 120ms ease;
+
+		&:hover {
+			background-color: var(--accent);
+			color: var(--accent-foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+
+		/* A bigger hit area on touch screens, without changing the drawn size. */
+		&::after {
+			content: '';
+			position: absolute;
+			inset: -0.5rem;
+		}
+
+		& > svg {
+			width: 1rem;
+			height: 1rem;
+			flex-shrink: 0;
+		}
+	}
+
+	[data-slot='sidebar-menu-action'] {
+		inset-inline-end: calc(var(--spacing-unit) * 1);
+		top: calc(var(--spacing-unit) * 1.5);
+
+		[data-slot='sidebar-menu-button'][data-size='sm'] ~ & {
+			top: calc(var(--spacing-unit) * 1);
+		}
+
+		[data-slot='sidebar-menu-button'][data-size='lg'] ~ & {
+			top: calc(var(--spacing-unit) * 3.5);
+		}
+
+		/* Hover-only on devices that hover; always shown on touch, where there is no hover. */
+		@media (hover: hover) {
+			&[data-show-on-hover]:not([aria-expanded='true'], [data-popup-open]) {
+				opacity: 0;
+
+				[data-slot='sidebar-menu-item']:is(:hover, :focus-within) > & {
+					opacity: 1;
+				}
+			}
+		}
+	}
+
+	[data-slot='sidebar-menu-badge'] {
+		position: absolute;
+		inset-inline-end: calc(var(--spacing-unit) * 1);
+		top: calc(var(--spacing-unit) * 1.5);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-width: calc(var(--spacing-unit) * 5);
+		height: calc(var(--spacing-unit) * 5);
+		padding-inline: calc(var(--spacing-unit) * 1);
+		border-radius: var(--radius-md);
+		font-size: 0.75rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		pointer-events: none;
+		user-select: none;
+
+		[data-slot='sidebar-menu-button'][data-active] ~ & {
+			color: var(--accent-foreground);
+		}
+	}
+
+	[data-slot='sidebar-menu-skeleton'] {
+		display: flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 2);
+		height: calc(var(--spacing-unit) * 8);
+		padding-inline: calc(var(--spacing-unit) * 2);
+
+		& > [data-sidebar='menu-skeleton-icon'] {
+			width: 1rem;
+			height: 1rem;
+			flex-shrink: 0;
+		}
+
+		& > [data-sidebar='menu-skeleton-text'] {
+			flex: 1;
+			max-width: var(--skeleton-width, 70%);
+			height: 1rem;
+		}
+	}
+
+	[data-slot='sidebar-menu-sub'] {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 1);
+		min-width: 0;
+		margin: 0;
+		margin-inline-start: calc(var(--spacing-unit) * 3.5);
+		padding: calc(var(--spacing-unit) * 0.5) calc(var(--spacing-unit) * 2.5);
+		padding-inline-end: 0;
+		border-inline-start: var(--border-width) solid var(--sidebar-border);
+		list-style: none;
+	}
+
+	[data-slot='sidebar-menu-sub-item'] {
+		position: relative;
+		min-width: 0;
+	}
+
+	[data-slot='sidebar-menu-sub-button'] {
+		display: flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 2);
+		width: 100%;
+		height: calc(var(--spacing-unit) * 7);
+		padding-inline: calc(var(--spacing-unit) * 2);
+		overflow: hidden;
+		border: 0;
+		border-radius: var(--radius-md);
+		background-color: transparent;
+		color: var(--sidebar-foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		text-align: start;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		outline: none;
+
+		&:hover:not(:disabled, [aria-disabled='true']) {
+			background-color: var(--accent);
+			color: var(--accent-foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+
+		&:disabled,
+		&[aria-disabled='true'] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+
+		&[data-active] {
+			background-color: var(--accent);
+			color: var(--accent-foreground);
+			font-weight: 500;
+		}
+
+		& > svg {
+			width: 1rem;
+			height: 1rem;
+			flex-shrink: 0;
+		}
+
+		& > span:last-child {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		&[data-size='sm'] {
+			font-size: 0.75rem;
+		}
+	}
+
+	/* Parts that need a label's width fold away on the icon rail. */
+	[data-collapsible='icon'][data-state='collapsed']
+		:is(
+			[data-slot='sidebar-group-action'],
+			[data-slot='sidebar-menu-action'],
+			[data-slot='sidebar-menu-badge'],
+			[data-slot='sidebar-menu-sub'],
+			[data-sidebar='input']
+		) {
+		display: none;
+	}
+
+	[data-slot='separator'][data-sidebar='separator'] {
+		width: auto;
+		margin-inline: calc(var(--spacing-unit) * 2);
+		background-color: var(--sidebar-border);
+	}
+
+	[data-slot='input'][data-sidebar='input'] {
+		width: 100%;
+		background-color: var(--background);
+		box-shadow: none;
+	}
+
+	/* A thin strip on the column's edge: click it to collapse or expand. */
+	[data-slot='sidebar-rail'] {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-end: 0;
+		z-index: 1;
+		width: calc(var(--spacing-unit) * 3);
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: w-resize;
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 0;
+			width: 2px;
+			transition: background-color 120ms ease;
+		}
+
+		&:hover::after {
+			background-color: var(--sidebar-border);
+		}
+
+		[data-side='right'] & {
+			inset-inline: 0 auto;
+			cursor: e-resize;
+
+			&::after {
+				inset-inline: 0 auto;
+			}
+		}
+
+		[data-state='collapsed'] & {
+			cursor: e-resize;
+		}
+
+		[data-side='right'][data-state='collapsed'] & {
+			cursor: w-resize;
+		}
+	}
+
 	[data-slot='sidebar-inset'] {
 		display: flex;
 		flex: 1;

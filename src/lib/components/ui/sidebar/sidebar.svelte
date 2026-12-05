@@ -31,6 +31,10 @@
 	}: Props = $props();
 
 	const sidebar = useSidebar();
+	$effect.pre(() => {
+		sidebar.side = side;
+		sidebar.collapsible = collapsible;
+	});
 	const collapsed = $derived(collapsible !== 'none' && !sidebar.open);
 </script>
 
