@@ -1,0 +1,136 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='command'] {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		overflow: hidden;
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--popover);
+		color: var(--popover-foreground);
+	}
+
+	/* A wrapper with a search icon beside the input owns the bottom border. */
+	[data-slot='command'] :has(> svg):has([data-slot='command-input']) {
+		display: flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 2);
+		padding-inline: calc(var(--spacing-unit) * 3);
+		border-bottom: var(--border-width) solid var(--border);
+		color: var(--muted-foreground);
+
+		& > svg {
+			flex-shrink: 0;
+			width: 1rem;
+			height: 1rem;
+		}
+
+		& [data-slot='command-input'] {
+			padding-inline: 0;
+			border-bottom: 0;
+			color: var(--foreground);
+		}
+	}
+
+	[data-slot='command-input'] {
+		width: 100%;
+		height: calc(var(--spacing-unit) * 10);
+		padding-inline: calc(var(--spacing-unit) * 3.5);
+		border: 0;
+		border-bottom: var(--border-width) solid var(--border);
+		background: transparent;
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		line-height: 1.5;
+		outline: none;
+
+		&::placeholder {
+			color: var(--muted-foreground);
+		}
+	}
+
+	[data-slot='command-list'] {
+		max-height: 18rem;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: calc(var(--spacing-unit) * 1);
+	}
+
+	[data-slot='command-empty']:not(:empty) {
+		padding: calc(var(--spacing-unit) * 6) calc(var(--spacing-unit) * 3);
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+		text-align: center;
+	}
+
+	[data-slot='command-item-icon'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		color: var(--muted-foreground);
+	}
+
+	[data-slot='command-group-label'] {
+		padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2.5);
+		color: var(--muted-foreground);
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.5;
+	}
+
+	[data-slot='command-item'] {
+		display: flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 2);
+		padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 2.5);
+		border-radius: var(--radius-sm);
+		color: var(--popover-foreground);
+		font-size: 0.875rem;
+		line-height: 1.5;
+		cursor: pointer;
+		user-select: none;
+
+		&[data-highlighted] {
+			background-color: var(--accent);
+			color: var(--accent-foreground);
+		}
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+
+		&[data-pending] {
+			opacity: 0.7;
+			cursor: wait;
+		}
+
+		& svg {
+			width: 1rem;
+			height: 1rem;
+			color: var(--muted-foreground);
+			flex-shrink: 0;
+		}
+	}
+
+	[data-slot='command-shortcut'] {
+		margin-inline-start: auto;
+		color: var(--muted-foreground);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+	}
+
+	[data-slot='command-separator'] {
+		height: var(--border-width);
+		margin-inline: calc(var(--spacing-unit) * -1);
+		margin-block: calc(var(--spacing-unit) * 1);
+		background-color: var(--border);
+	}
+}

@@ -18,24 +18,24 @@
 
 <div class="flex min-h-dvh flex-col">
 	<div
-		class="flex flex-wrap items-center justify-between gap-4 border-b border-border/70 px-6 py-3.5"
+		class="px-page flex flex-wrap items-center justify-between gap-4 border-b border-border py-2"
 	>
-		<div class="flex items-center gap-2 text-xs">
+		<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs">
 			<a
 				href={resolve('/blocks')}
 				class="text-muted-foreground transition-colors hover:text-foreground"
 			>
 				Blocks
 			</a>
-			<span class="text-muted-foreground/60">/</span>
-			<span class="font-medium text-foreground">{data.block.category}</span>
-		</div>
+			<span class="text-muted-foreground">/</span>
+			<span class="font-medium text-foreground" aria-current="page">{data.block.category}</span>
+		</nav>
 
 		<div class="flex items-center gap-3 text-xs">
 			{#if data.prev}
 				<a
 					href={resolve('/blocks/[slug]', { slug: data.prev.slug })}
-					class="inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
+					class="inline-flex items-center gap-1 py-2 text-muted-foreground transition-colors hover:text-foreground"
 				>
 					<ArrowLeftIcon class="h-3 w-3" aria-hidden="true" />
 					<span>{data.prev.category}</span>
@@ -44,7 +44,7 @@
 			{#if data.next}
 				<a
 					href={resolve('/blocks/[slug]', { slug: data.next.slug })}
-					class="inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
+					class="inline-flex items-center gap-1 py-2 text-muted-foreground transition-colors hover:text-foreground"
 				>
 					<span>{data.next.category}</span>
 					<ArrowRightIcon class="h-3 w-3" aria-hidden="true" />
@@ -53,15 +53,14 @@
 		</div>
 	</div>
 
-	<div class="mx-auto flex w-full max-w-[1360px] flex-col gap-8 p-6 lg:p-8">
-		<header class="flex flex-col gap-1.5">
-			<h1 class="text-2xl font-semibold tracking-tight">{data.block.name}</h1>
-			<p class="text-sm text-muted-foreground">{data.block.description}</p>
+	<div class="px-page pt-page pb-page mx-auto flex w-full max-w-[1360px] flex-col gap-6 lg:gap-8">
+		<header class="flex max-w-2xl flex-col gap-3">
+			<h1 class="text-3xl font-semibold tracking-tight">{data.block.name}</h1>
+			<p class="text-base leading-relaxed text-muted-foreground">{data.block.description}</p>
 		</header>
 
 		<BlockShowcase
 			id={data.block.slug}
-			description={data.block.description}
 			command={data.block.command}
 			code={data.block.code}
 			padded={data.block.padded}

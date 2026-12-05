@@ -1,0 +1,121 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='trigger-menu'] {
+		display: block;
+		width: 100%;
+	}
+
+	[data-slot='trigger-menu-input'] {
+		display: block;
+		width: 100%;
+		min-height: calc(var(--spacing-unit) * 16);
+		padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 3);
+		border: var(--border-width) solid var(--input);
+		border-radius: var(--radius-md);
+		background-color: var(--background);
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		line-height: 1.5;
+		resize: vertical;
+		transition: border-color 120ms ease;
+
+		&::placeholder {
+			color: var(--muted-foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -1px;
+			border-color: var(--ring);
+		}
+	}
+
+	[data-slot='trigger-menu-content'] {
+		min-width: 13rem;
+		max-height: var(--available-height, 16rem);
+		margin: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: calc(var(--spacing-unit) * 1);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--popover);
+		color: var(--popover-foreground);
+		box-shadow: var(--shadow-popover);
+		outline: none;
+		opacity: 1;
+		scale: 1;
+		transition:
+			opacity 120ms ease,
+			scale 120ms ease;
+
+		&:is([data-starting-style], [data-ending-style]) {
+			opacity: 0;
+			scale: 0.98;
+		}
+	}
+
+	[data-slot='trigger-menu-item'] {
+		display: flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 2);
+		padding: calc(var(--spacing-unit) * 1.75) calc(var(--spacing-unit) * 2.5);
+		border-radius: var(--radius-sm);
+		font-size: 0.875rem;
+		line-height: 1.5;
+		cursor: pointer;
+		user-select: none;
+
+		&[data-highlighted] {
+			background-color: var(--accent);
+			color: var(--accent-foreground);
+		}
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='trigger-menu-empty']:not(:empty) {
+		padding: calc(var(--spacing-unit) * 3);
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+		text-align: center;
+	}
+
+	[data-slot='trigger-menu-item-icon'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		color: var(--muted-foreground);
+	}
+
+	/* Ghost text for the arguments still to type; ui-sdk puts it at the caret. */
+	[data-slot='trigger-menu-hint'] {
+		color: var(--muted-foreground);
+		font: inherit;
+		white-space: pre;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	[data-slot='trigger-menu-separator'] {
+		height: var(--border-width);
+		margin-inline: calc(var(--spacing-unit) * -1);
+		margin-block: calc(var(--spacing-unit) * 1);
+		background-color: var(--border);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='trigger-menu-input'],
+		[data-slot='trigger-menu-content'] {
+			transition: none;
+		}
+	}
+}

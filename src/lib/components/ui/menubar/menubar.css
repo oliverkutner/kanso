@@ -1,0 +1,32 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='menubar'] {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1);
+		padding: calc(var(--spacing-unit) * 1);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--background);
+
+		&[data-orientation='vertical'] {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		& [data-slot='menu-trigger'] {
+			height: calc(var(--spacing-unit) * 7.5);
+			padding-inline: calc(var(--spacing-unit) * 2.5);
+			border: 0;
+			background: transparent;
+
+			&:hover:not([data-disabled]),
+			&[data-open] {
+				background-color: var(--accent);
+			}
+		}
+	}
+}

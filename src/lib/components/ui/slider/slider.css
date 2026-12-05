@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='slider'] {
 		display: flex;
@@ -24,7 +28,7 @@
 		cursor: pointer;
 
 		&[data-disabled] {
-			opacity: 0.45;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 	}

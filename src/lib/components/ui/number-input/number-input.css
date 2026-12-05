@@ -1,0 +1,115 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='number-input'] {
+		display: inline-flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 1.5);
+	}
+
+	[data-slot='number-input-group'] {
+		display: inline-flex;
+		align-items: stretch;
+		height: calc(var(--spacing-unit) * 9);
+		border: var(--border-width) solid var(--input);
+		border-radius: var(--radius-md);
+		background-color: var(--background);
+		overflow: hidden;
+		transition: border-color 120ms ease;
+
+		&:has([data-slot='number-input-control']:focus-visible) {
+			outline: 2px solid var(--ring);
+			outline-offset: -1px;
+			border-color: var(--ring);
+		}
+
+		&:has([data-invalid], [aria-invalid='true']) {
+			border-color: var(--destructive-text);
+		}
+	}
+
+	/* Grows when a Field stretches the group, so the buttons stay at its ends. */
+	[data-slot='number-input-control'] {
+		flex: 1 0 auto;
+		width: 5.5rem;
+		min-width: 0;
+		padding-inline: calc(var(--spacing-unit) * 3);
+		border: 0;
+		background: transparent;
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+		outline: none;
+	}
+
+	:is([data-slot='number-input-decrement'], [data-slot='number-input-increment']) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--spacing-unit) * 9);
+		border: 0;
+		background: transparent;
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 1rem;
+		line-height: 1;
+		cursor: pointer;
+		user-select: none;
+		transition: background-color 120ms ease;
+
+		&:hover:not([data-disabled]) {
+			background-color: var(--accent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+
+		&[data-disabled] {
+			opacity: 0.4;
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='number-input-decrement'] {
+		border-inline-end: var(--border-width) solid var(--border);
+	}
+
+	[data-slot='number-input-increment'] {
+		border-inline-start: var(--border-width) solid var(--border);
+	}
+
+	[data-slot='number-input-scrub-area'] {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1.5);
+		color: var(--foreground);
+		font-size: 0.875rem;
+		font-weight: 500;
+		cursor: ew-resize;
+		user-select: none;
+	}
+
+	[data-slot='number-input-scrub-area-cursor'] {
+		margin: -0.625rem 0 0 -0.625rem;
+		color: var(--foreground);
+
+		& > svg {
+			width: 1.25rem;
+			height: 1.25rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='number-input-group'],
+		[data-slot='number-input-decrement'],
+		[data-slot='number-input-increment'] {
+			transition: none;
+		}
+	}
+}

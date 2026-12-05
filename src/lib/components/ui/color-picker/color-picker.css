@@ -1,0 +1,204 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='color-picker'] {
+		--kanso-checker: repeating-conic-gradient(var(--muted) 0 25%, var(--background) 0 50%) 0 0 / 8px
+			8px;
+		display: inline-flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 3);
+		width: 16rem;
+		max-width: 100%;
+		padding: calc(var(--spacing-unit) * 3.5);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--card);
+		color: var(--card-foreground);
+	}
+
+	[data-slot='color-picker-area'] {
+		position: relative;
+		width: 100%;
+		height: 10rem;
+		border-radius: var(--radius-sm);
+		background: var(--color-area-background, var(--kanso-checker));
+		box-shadow: inset 0 0 0 1px var(--border);
+		cursor: crosshair;
+		touch-action: none;
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='color-picker-slider'] {
+		position: relative;
+		width: 100%;
+		height: 0.75rem;
+		border-radius: calc(var(--radius) * 999);
+		background: var(--color-slider-background);
+		box-shadow: inset 0 0 0 1px var(--border);
+		cursor: pointer;
+		touch-action: none;
+
+		&[data-channel='alpha'] {
+			background: var(--color-slider-background), var(--kanso-checker);
+		}
+
+		&[data-orientation='vertical'] {
+			width: 0.75rem;
+			height: 10rem;
+		}
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	:is([data-slot='color-picker-area-thumb'], [data-slot='color-picker-slider-thumb']) {
+		width: 1rem;
+		height: 1rem;
+		border: 2px solid oklch(1 0 0);
+		border-radius: calc(var(--radius) * 999);
+		background: var(--color-picker-color, var(--foreground));
+		box-shadow: 0 0 0 1px oklch(0 0 0 / 0.45);
+		translate: -50% -50%;
+		cursor: grab;
+
+		&:is([dir='rtl'] *) {
+			translate: 50% -50%;
+		}
+
+		&:active {
+			cursor: grabbing;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+
+		&[data-out-of-gamut] {
+			border-style: dashed;
+		}
+	}
+
+	[data-slot='color-picker-slider-thumb'] {
+		&[data-orientation='horizontal'] {
+			top: 50%;
+			translate: calc(var(--color-slider-thumb-position, 50%) * -1) -50%;
+
+			&:is([dir='rtl'] *) {
+				translate: var(--color-slider-thumb-position, 50%) -50%;
+			}
+		}
+
+		&[data-orientation='vertical'] {
+			left: 50%;
+			translate: -50% var(--color-slider-thumb-position, 50%);
+		}
+	}
+
+	:is([data-slot='color-picker-swatch'], [data-slot='color-picker-swatch-item']) {
+		flex-shrink: 0;
+		width: calc(var(--spacing-unit) * 8.5);
+		height: calc(var(--spacing-unit) * 8.5);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background:
+			linear-gradient(var(--color-picker-color), var(--color-picker-color)), var(--kanso-checker);
+		box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.14);
+	}
+
+	[data-slot='color-picker-swatches'] {
+		display: grid;
+		grid-template-columns: repeat(8, 1fr);
+		gap: calc(var(--spacing-unit) * 1.5);
+	}
+
+	[data-slot='color-picker-swatch-item'] {
+		width: auto;
+		height: auto;
+		aspect-ratio: 1;
+		cursor: pointer;
+
+		&[data-selected] {
+			outline: 2px solid var(--foreground);
+			outline-offset: 2px;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+	}
+
+	[data-slot='color-picker-eye-dropper'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--spacing-unit) * 8.5);
+		height: calc(var(--spacing-unit) * 8.5);
+		padding: 0;
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-sm);
+		background-color: var(--background);
+		color: var(--foreground);
+		cursor: pointer;
+
+		&:empty::before {
+			content: '';
+			width: 1rem;
+			height: 1rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m2 22 1-1h3l9-9'/%3E%3Cpath d='M3 21v-3l9-9'/%3E%3Cpath d='m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+		}
+
+		&:hover:not([data-disabled]) {
+			background-color: var(--accent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+	}
+
+	:is([data-slot='color-picker-input'], [data-slot='color-picker-channel-input']) {
+		width: 100%;
+		min-width: 0;
+		height: calc(var(--spacing-unit) * 8.5);
+		padding-inline: calc(var(--spacing-unit) * 2.5);
+		border: var(--border-width) solid var(--input);
+		border-radius: var(--radius-sm);
+		background-color: var(--background);
+		color: var(--foreground);
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -1px;
+			border-color: var(--ring);
+		}
+	}
+	/* Paints the area for channels no gradient can draw (OKLCH). It fills the area under the thumb,
+	   keeps its rounding, and leaves the pointer to the area. */
+	[data-slot='color-picker-area-canvas'] {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		border-radius: inherit;
+		pointer-events: none;
+	}
+}

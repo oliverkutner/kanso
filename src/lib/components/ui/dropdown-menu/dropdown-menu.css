@@ -1,11 +1,17 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
-	[data-slot='menu-trigger'] {
+	/* With data-variant or data-size the trigger takes the button recipe instead (button.css).
+	   Bare, it keeps Button's default measurements, so the two line up side by side. */
+	[data-slot='menu-trigger']:where(:not([data-variant], [data-size])) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: calc(var(--spacing-unit) * 2);
 		height: calc(var(--spacing-unit) * 9);
-		padding-inline: calc(var(--spacing-unit) * 3.5);
+		padding-inline: calc(var(--spacing-unit) * 4);
 		border: var(--border-width) solid var(--border);
 		border-radius: var(--radius-md);
 		background-color: var(--surface-outline, var(--background));
@@ -27,6 +33,18 @@
 		&:focus-visible {
 			outline: 2px solid var(--ring);
 			outline-offset: 2px;
+		}
+
+		/* Same icon size as the button recipe, so a bare trigger matches the buttons beside it. */
+		& svg {
+			width: 1rem;
+			height: 1rem;
+			flex-shrink: 0;
+		}
+
+		&[aria-label]:not([data-slot='menu-content'] *):has(> svg:only-child) {
+			width: calc(var(--spacing-unit) * 9);
+			padding: 0;
 		}
 	}
 
@@ -77,7 +95,7 @@
 		font-family: inherit;
 		font-size: 0.875rem;
 		font-weight: 400;
-		line-height: 1.4;
+		line-height: 1.5;
 		text-align: start;
 		text-decoration: none;
 		cursor: pointer;
@@ -92,11 +110,11 @@
 			color: var(--accent-foreground);
 		}
 
-		&[data-variant='destructive'] {
+		&:is([data-variant='destructive'], [data-destructive]) {
 			color: var(--destructive-text);
 
 			&[data-highlighted] {
-				background-color: color-mix(in oklch, var(--destructive) 12%, transparent);
+				background-color: color-mix(in oklab, var(--destructive) 12%, transparent);
 				color: var(--destructive-text);
 			}
 		}
@@ -134,7 +152,7 @@
 		color: var(--muted-foreground);
 		font-size: 0.75rem;
 		font-weight: 500;
-		line-height: 1.4;
+		line-height: 1.5;
 	}
 
 	[data-slot='menu-separator'] {
@@ -149,7 +167,7 @@
 		padding-inline-start: calc(var(--spacing-unit) * 4);
 		color: var(--muted-foreground);
 		font-size: 0.75rem;
-		letter-spacing: 0.06em;
+		letter-spacing: 0.05em;
 	}
 
 	[data-slot='menu-item-indicator'] {

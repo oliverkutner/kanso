@@ -1,0 +1,401 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='combobox-label'] {
+		display: block;
+		margin-bottom: calc(var(--spacing-unit) * 1.5);
+		color: var(--foreground);
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1.5;
+	}
+
+	[data-slot='combobox-input'] {
+		display: block;
+		width: 100%;
+		min-width: 12rem;
+		height: calc(var(--spacing-unit) * 9);
+		padding-inline: calc(var(--spacing-unit) * 3);
+		border: var(--border-width) solid var(--input);
+		border-radius: var(--radius-md);
+		background-color: var(--background);
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		line-height: 1.5;
+		transition: border-color 120ms ease;
+
+		&::placeholder {
+			color: var(--muted-foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -1px;
+			border-color: var(--ring);
+		}
+
+		&:is([data-invalid], [aria-invalid='true']) {
+			border-color: var(--destructive-text);
+		}
+
+		&:is([data-disabled], :disabled) {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='combobox-content'] {
+		min-width: var(--anchor-width, 14rem);
+		max-height: var(--available-height, 20rem);
+		margin: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: calc(var(--spacing-unit) * 1);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--popover);
+		color: var(--popover-foreground);
+		box-shadow: var(--shadow-popover);
+		outline: none;
+		transform-origin: var(--transform-origin, top);
+		opacity: 1;
+		scale: 1;
+		transition:
+			opacity 120ms ease,
+			scale 120ms ease;
+
+		&:is([data-starting-style], [data-ending-style]) {
+			opacity: 0;
+			scale: 0.98;
+		}
+	}
+
+	[data-slot='combobox-item'] {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: calc(var(--spacing-unit) * 2);
+		padding: calc(var(--spacing-unit) * 1.75) calc(var(--spacing-unit) * 2.5);
+		border-radius: var(--radius-sm);
+		color: var(--popover-foreground);
+		font-size: 0.875rem;
+		line-height: 1.5;
+		cursor: pointer;
+		user-select: none;
+
+		&[data-highlighted] {
+			background-color: var(--accent);
+			color: var(--accent-foreground);
+		}
+
+		&[data-selected] {
+			font-weight: 500;
+		}
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='combobox-item-indicator'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin-inline-start: auto;
+
+		&:not(:has(svg))::after {
+			content: '';
+			width: 0.875rem;
+			height: 0.875rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='square'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+		}
+	}
+
+	[data-slot='combobox-empty']:not(:empty) {
+		padding: calc(var(--spacing-unit) * 4) calc(var(--spacing-unit) * 2.5);
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+		text-align: center;
+	}
+
+	:is([data-slot='combobox-item-icon'], [data-slot='combobox-value-icon']) {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		color: var(--muted-foreground);
+	}
+
+	[data-slot='combobox-trigger'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--spacing-unit) * 9);
+		height: calc(var(--spacing-unit) * 9);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--muted-foreground);
+		cursor: pointer;
+
+		&[hidden] {
+			display: none;
+		}
+
+		& > svg {
+			width: 1rem;
+			height: 1rem;
+		}
+
+		&:not(:has(> svg))::after {
+			content: '';
+			width: 1rem;
+			height: 1rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+			transition: rotate 140ms ease;
+		}
+
+		&[data-open]:not(:has(> svg))::after {
+			rotate: 180deg;
+		}
+
+		&:hover:not([data-disabled]) {
+			color: var(--foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='combobox-clear'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--spacing-unit) * 7);
+		height: calc(var(--spacing-unit) * 9);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--muted-foreground);
+		cursor: pointer;
+
+		&[hidden] {
+			display: none;
+		}
+
+		& > svg {
+			width: 0.875rem;
+			height: 0.875rem;
+		}
+
+		&:not(:has(> svg))::after {
+			content: '';
+			width: 0.875rem;
+			height: 0.875rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+		}
+
+		&:hover:not([data-disabled]) {
+			color: var(--foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	/* Clear and Trigger sit over the input's end; the input keeps room for whichever are mounted,
+	   so the text never runs under them. Clear unmounts while the field is empty. */
+	:not([data-slot='field']):has(
+		> [data-slot='combobox-input']
+			+ :is([data-slot='combobox-clear'], [data-slot='combobox-trigger'])
+	) {
+		display: flex;
+		align-items: center;
+
+		&:has(> [data-slot='combobox-clear']) {
+			--combobox-clear-space: calc(var(--spacing-unit) * 7);
+		}
+
+		&:has(> [data-slot='combobox-trigger']) {
+			--combobox-trigger-space: calc(var(--spacing-unit) * 9);
+		}
+
+		& > [data-slot='combobox-input'] {
+			flex: 1;
+			min-width: 0;
+			padding-inline-end: calc(
+				var(--combobox-clear-space, 0px) + var(--combobox-trigger-space, 0px)
+			);
+		}
+
+		& > [data-slot='combobox-input'] + * {
+			margin-inline-start: calc(
+				(var(--combobox-clear-space, 0px) + var(--combobox-trigger-space, 0px)) * -1
+			);
+		}
+
+		& > :is([data-slot='combobox-clear'], [data-slot='combobox-trigger']) {
+			position: relative;
+		}
+	}
+
+	[data-slot='combobox-group-label'] {
+		padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2);
+		color: var(--muted-foreground);
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.5;
+	}
+
+	[data-slot='combobox-separator'] {
+		height: var(--border-width);
+		margin-inline: calc(var(--spacing-unit) * -1);
+		margin-block: calc(var(--spacing-unit) * 1);
+		background-color: var(--border);
+	}
+
+	[data-slot='combobox-chips'] {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1.5);
+		min-height: calc(var(--spacing-unit) * 9);
+		padding: calc(var(--spacing-unit) * 1.25) calc(var(--spacing-unit) * 2);
+		border: var(--border-width) solid var(--input);
+		border-radius: var(--radius-md);
+		background-color: var(--background);
+
+		& [data-slot='combobox-input'] {
+			flex: 1;
+			min-width: 6rem;
+			height: auto;
+			padding: 0;
+			border: 0;
+
+			&:focus-visible {
+				outline: none;
+			}
+		}
+
+		&:focus-within {
+			outline: 2px solid var(--ring);
+			outline-offset: -1px;
+			border-color: var(--ring);
+		}
+	}
+
+	[data-slot='combobox-chip'] {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1);
+		height: calc(var(--spacing-unit) * 6);
+		padding-inline: calc(var(--spacing-unit) * 2);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-sm);
+		background-color: var(--secondary);
+		color: var(--secondary-foreground);
+		font-size: 0.75rem;
+		font-weight: 500;
+	}
+
+	[data-slot='combobox-chip-remove'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 0;
+		padding: 0;
+		background: transparent;
+		color: var(--muted-foreground);
+		cursor: pointer;
+
+		&:hover {
+			color: var(--foreground);
+		}
+	}
+
+	/* With an arrow (or scroll arrows) the list scrolls instead of the panel: ui-sdk watches the
+	   list's scroll position, and the panel must not clip the arrow. */
+	[data-slot='combobox-content']:has(> [data-slot='combobox-arrow']) {
+		display: flex;
+		flex-direction: column;
+		overflow: visible;
+
+		& > [data-slot='combobox-list'] {
+			min-height: 0;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+		}
+	}
+
+	/* A turned square on the edge that faces the input; ui-sdk places it and sets data-side. */
+	[data-slot='combobox-arrow'] {
+		--arrow-size: 0.625rem;
+		--arrow-edge: calc(var(--arrow-size) / -2 - var(--border-width));
+		width: var(--arrow-size);
+		height: var(--arrow-size);
+		border: var(--border-width) solid var(--border);
+		background-color: inherit;
+		rotate: 45deg;
+		pointer-events: none;
+
+		&[data-side='bottom'] {
+			top: var(--arrow-edge);
+			border-right-color: transparent;
+			border-bottom-color: transparent;
+		}
+
+		&[data-side='top'] {
+			bottom: var(--arrow-edge);
+			border-left-color: transparent;
+			border-top-color: transparent;
+		}
+
+		&[data-side='right'] {
+			left: var(--arrow-edge);
+			border-top-color: transparent;
+			border-right-color: transparent;
+		}
+
+		&[data-side='left'] {
+			right: var(--arrow-edge);
+			border-bottom-color: transparent;
+			border-left-color: transparent;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='combobox-input'],
+		[data-slot='combobox-content'],
+		[data-slot='combobox-trigger']::after {
+			transition: none;
+		}
+	}
+}

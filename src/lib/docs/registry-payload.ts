@@ -3,6 +3,8 @@ import rawSkillMd from '../../../skills/kanso/SKILL.md?raw';
 import rawUtilsTs from '../utils.ts?raw';
 import rawContractTs from '../components/ui/contract.ts?raw';
 import rawFormTs from '../form.ts?raw';
+import rawShortcutsTs from '../shortcuts.ts?raw';
+import rawAsyncOptionsTs from '../async-options.ts?raw';
 import rawAppDts from '../../app.d.ts?raw';
 import rawLayoutCss from '../../routes/layout.css?raw';
 
@@ -35,14 +37,30 @@ export interface RegistryItemPayload {
 	registryDependencies: string[];
 	variants?: string[];
 	sizes?: string[];
+	variantsOn?: string[];
+	sizesOn?: string[];
 	aiNotes: string;
 	usage: string;
 	files: RegistryFile[];
 }
 
+/* Keep in sync with the other copy (bin/kanso.mjs ↔ src/lib/docs/registry-payload.ts). */
 const REGISTRY_DEPS: Record<string, string[]> = {
 	'alert-dialog': ['dialog'],
-	textarea: ['input']
+	/* Their triggers and close buttons are styled by the shared recipe in button.css. */
+	dialog: ['button'],
+	drawer: ['button'],
+	popover: ['button'],
+	tooltip: ['button'],
+	toast: ['button'],
+	'image-cropper': ['button'],
+	textarea: ['input'],
+	'date-picker': ['calendar'],
+	menubar: ['dropdown-menu'],
+	'dropdown-menu': ['button'],
+	'time-input': ['date-input'],
+	/* Phones get the Drawer; its Trigger is a Button. */
+	sidebar: ['drawer', 'button', 'collapsible']
 };
 
 function getNpmDependencies(doc: ComponentDoc): string[] {
@@ -84,6 +102,8 @@ export function buildRegistryItem(slug: string): RegistryItemPayload | undefined
 		registryDependencies: getRegistryDependencies(doc),
 		variants: doc.variants,
 		sizes: doc.sizes,
+		variantsOn: doc.variantsOn,
+		sizesOn: doc.sizesOn,
 		aiNotes: doc.aiNotes,
 		usage: doc.usage,
 		files
@@ -105,6 +125,8 @@ export function buildRegistryIndex() {
 		coreFiles: [
 			...SHARED_UI_FILES,
 			{ path: 'src/lib/form.ts', content: rawFormTs },
+			{ path: 'src/lib/shortcuts.ts', content: rawShortcutsTs },
+			{ path: 'src/lib/async-options.ts', content: rawAsyncOptionsTs },
 			{ path: 'src/app.d.ts', content: rawAppDts },
 			{ path: 'src/routes/layout.css', content: rawLayoutCss },
 			{ path: '.agents/skills/kanso/SKILL.md', content: rawSkillMd }
@@ -119,15 +141,23 @@ export function buildRegistryIndex() {
 			registryDependencies: getRegistryDependencies(doc),
 			variants: doc.variants,
 			sizes: doc.sizes,
+			variantsOn: doc.variantsOn,
+			sizesOn: doc.sizesOn,
 			files: doc.files.map((f) => `src/lib/components/ui/${f}`),
 			url: `/r/${doc.slug}.json`
 		}))
 	};
 }
 
-export function buildLlmsFullText(): string {
+export function buildLlmsFullText(
+	extras: (
+		doc: (typeof COMPONENTS)[number]
+	) => Parameters<typeof componentToMarkdown>[1 | 2][] = () => []
+): string {
 	const sections = [
 		rawSkillMd.trim(),
+		'',
+		'Forms guide (Formisch + Valibot, one example per control, server validation, arrays, remote form()): /docs/forms',
 		'',
 		'---',
 		'',
@@ -136,7 +166,11 @@ export function buildLlmsFullText(): string {
 	];
 
 	for (const doc of COMPONENTS) {
-		sections.push(componentToMarkdown(doc));
+		const [examples, uiSdk] = extras(doc) as [
+			Parameters<typeof componentToMarkdown>[1],
+			Parameters<typeof componentToMarkdown>[2]
+		];
+		sections.push(componentToMarkdown(doc, examples, uiSdk));
 		sections.push('');
 	}
 

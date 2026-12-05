@@ -19,9 +19,12 @@ describe('Kanso registry & AI distribution layer', () => {
 
 		assert.match(llms, /Unified Component Contract/);
 		assert.match(llms, /\/skill\.md/);
+		assert.match(llms, /\/docs\/benchmarks/);
 		assert.match(llmsFull, /Full Component Reference/);
 		assert.match(skill, /name: kanso/);
 		assert.match(skill, /data-variant/);
+		assert.match(skill, /ActionButton/);
+		assert.match(skill, /href=/);
 		assert.equal(registry.name, 'kanso');
 
 		const uiFolders = readdirSync(UI_DIR, { withFileTypes: true })
@@ -81,6 +84,13 @@ describe('Kanso registry & AI distribution layer', () => {
 			assert.match(addOut, /alert-dialog\/index\.ts/);
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/alert-dialog/index.ts')));
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/dialog/dialog.css')));
+			assert.ok(
+				existsSync(join(tempDir, 'src/lib/components/ui/button/button.css')),
+				'alert-dialog → dialog → button: the shared button recipe must be installed'
+			);
+			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/button/button.svelte')));
+			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/button/action-button.ts')));
+			assert.match(addOut, /@ui-sdk\/svelte/);
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/textarea/index.ts')));
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/input/input.css')));
 			assert.ok(existsSync(join(tempDir, 'src/lib/components/ui/badge/badge.svelte')));

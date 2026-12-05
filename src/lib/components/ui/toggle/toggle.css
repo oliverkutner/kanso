@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='toggle'] {
 		display: inline-flex;
@@ -13,7 +17,9 @@
 		font-family: inherit;
 		font-size: 0.875rem;
 		font-weight: 500;
+		white-space: nowrap;
 		cursor: pointer;
+		user-select: none;
 		transition:
 			background-color 120ms ease,
 			border-color 120ms ease,
@@ -21,7 +27,19 @@
 
 		&:hover:not([data-disabled], [data-pressed]) {
 			background-color: var(--muted);
-			color: var(--muted-foreground);
+			color: var(--foreground);
+		}
+
+		& svg {
+			width: 1rem;
+			height: 1rem;
+			flex-shrink: 0;
+		}
+
+		/* An icon-only toggle is square at every size, like an icon button. */
+		&:has(> svg:only-child, > [data-slot='toggle-icon']:only-child) {
+			aspect-ratio: 1;
+			padding-inline: 0;
 		}
 
 		&:focus-visible {
@@ -29,19 +47,33 @@
 			outline-offset: 2px;
 		}
 
+		/* Pressed must read apart from hover (--muted), so it mixes in more foreground than
+		   --accent does. The border never changes: in a group every segment keeps the same edge. */
+		--toggle-on: color-mix(in oklch, var(--foreground) 12%, var(--background));
+
 		&[data-pressed] {
-			background-color: var(--accent);
-			color: var(--accent-foreground);
+			background-color: var(--toggle-on);
+			color: var(--foreground);
 		}
 
 		&[data-variant='outline'] {
 			border-color: var(--border);
+			background-color: var(--background);
+
+			&:hover:not([data-disabled], [data-pressed]) {
+				background-color: var(--muted);
+			}
+
+			&[data-pressed] {
+				background-color: var(--toggle-on);
+				color: var(--foreground);
+			}
 		}
 
 		&[data-size='sm'] {
 			height: calc(var(--spacing-unit) * 8);
 			padding-inline: calc(var(--spacing-unit) * 2.5);
-			font-size: 0.8125rem;
+			font-size: 0.875rem;
 		}
 
 		&[data-size='lg'] {
@@ -50,14 +82,63 @@
 		}
 
 		&[data-disabled] {
-			opacity: 0.45;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
+	}
+
+	[data-slot='toggle-icon'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
 	}
 
 	[data-slot='toggle-group'] {
 		display: inline-flex;
 		align-items: center;
-		gap: calc(var(--spacing-unit) * 1);
+		gap: 0;
+
+		& > [data-slot='toggle'] {
+			position: relative;
+
+			&:not(:first-child) {
+				margin-inline-start: calc(var(--border-width) * -1);
+				border-start-start-radius: 0;
+				border-end-start-radius: 0;
+			}
+
+			&:not(:last-child) {
+				border-start-end-radius: 0;
+				border-end-end-radius: 0;
+			}
+
+			&:is([data-pressed], :hover, :focus-visible) {
+				z-index: 1;
+			}
+		}
+
+		&[data-orientation='vertical'] {
+			flex-direction: column;
+			align-items: stretch;
+
+			& > [data-slot='toggle']:not(:first-child) {
+				margin-inline-start: 0;
+				margin-block-start: calc(var(--border-width) * -1);
+				border-start-start-radius: 0;
+				border-start-end-radius: 0;
+			}
+
+			& > [data-slot='toggle']:not(:last-child) {
+				border-end-start-radius: 0;
+				border-end-end-radius: 0;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='toggle'] {
+			transition: none;
+		}
 	}
 }

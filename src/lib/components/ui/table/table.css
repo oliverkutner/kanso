@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='table-container'] {
 		position: relative;
@@ -28,7 +32,7 @@
 
 	[data-slot='table-footer'] {
 		border-top: var(--border-width) solid var(--border);
-		background-color: var(--muted);
+		background-color: color-mix(in oklch, var(--muted) 50%, transparent);
 		font-weight: 500;
 	}
 
@@ -36,20 +40,21 @@
 		border-bottom: var(--border-width) solid var(--border);
 		transition: background-color 120ms ease;
 
-		&:hover {
-			background-color: color-mix(in oklch, var(--muted) 65%, transparent);
-		}
-
+		/* Accent, not muted: the header and footer already use muted, and a selection must stand out. */
 		&[data-state='selected'] {
-			background-color: var(--muted);
+			background-color: var(--accent);
 		}
+	}
+
+	[data-slot='table-body'] [data-slot='table-row']:hover:not([data-state='selected']) {
+		background-color: color-mix(in oklch, var(--muted) 65%, transparent);
 	}
 
 	[data-slot='table-head'] {
 		height: calc(var(--spacing-unit) * 10);
 		padding-inline: calc(var(--spacing-unit) * 3);
 		color: var(--muted-foreground);
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 		font-weight: 500;
 		text-align: start;
 		white-space: nowrap;
@@ -59,12 +64,19 @@
 		padding: calc(var(--spacing-unit) * 3);
 		color: var(--foreground);
 		vertical-align: middle;
+		white-space: nowrap;
 	}
 
 	[data-slot='table-caption'] {
 		padding: calc(var(--spacing-unit) * 3);
 		color: var(--muted-foreground);
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 		text-align: start;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='table-row'] {
+			transition: none;
+		}
 	}
 }

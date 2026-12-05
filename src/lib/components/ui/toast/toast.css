@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='toast-region'] {
 		--toast-gap: 10px;
@@ -68,6 +72,14 @@
 
 		&:not([data-front], [data-expanded]) {
 			height: var(--toast-front-height);
+
+			& > * {
+				opacity: 0;
+			}
+		}
+
+		& > * {
+			transition: opacity 200ms ease;
 		}
 
 		&[data-expanded] {
@@ -93,13 +105,18 @@
 		}
 
 		&[data-type='error'] {
-			border-color: var(--destructive);
+			border-color: var(--destructive-text);
 			border-inline-start-width: 3px;
 		}
 
 		&[data-type='success'] {
 			border-inline-start-width: 3px;
-			border-inline-start-color: var(--primary);
+			border-inline-start-color: var(--success-text);
+		}
+
+		&[data-type='warning'] {
+			border-inline-start-width: 3px;
+			border-inline-start-color: var(--warning-text);
 		}
 	}
 
@@ -122,57 +139,22 @@
 		color: var(--foreground);
 		font-size: 0.875rem;
 		font-weight: 600;
-		line-height: 1.35;
+		line-height: 1.375;
 	}
 
 	[data-slot='toast-description'] {
 		margin: 0;
 		color: var(--muted-foreground);
-		font-size: 0.8125rem;
-		line-height: 1.4;
+		font-size: 0.875rem;
+		line-height: 1.5;
 	}
 
-	[data-slot='toast-action'],
-	[data-slot='toast-close'] {
-		--btn-bg: var(--background);
-		--btn-bg-hover: var(--accent);
-		--btn-fg: var(--foreground);
-		--btn-border: var(--input);
-
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		height: calc(var(--spacing-unit) * 7);
-		padding-inline: calc(var(--spacing-unit) * 2.5);
-		border: var(--border-width) solid var(--btn-border);
+	/* Action and Close use the shared button recipe in button/button.css; toasts only make it compact. */
+	:is([data-slot='toast-action'], [data-slot='toast-close']):not([data-size]) {
+		--btn-h: calc(var(--spacing-unit) * 7);
+		--btn-px: calc(var(--spacing-unit) * 2.5);
 		border-radius: var(--radius-sm);
-		background-color: var(--btn-bg);
-		color: var(--btn-fg);
-		font-family: inherit;
 		font-size: 0.75rem;
-		font-weight: 500;
-		white-space: nowrap;
-		cursor: pointer;
-		transition:
-			background-color 120ms ease,
-			border-color 120ms ease,
-			color 120ms ease;
-
-		&:hover:not([data-disabled], :disabled) {
-			background-color: var(--btn-bg-hover);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--ring);
-			outline-offset: 2px;
-		}
-
-		&[data-variant='default'] {
-			--btn-bg: var(--primary);
-			--btn-bg-hover: color-mix(in oklch, var(--primary) 88%, var(--background));
-			--btn-fg: var(--primary-foreground);
-			--btn-border: var(--primary);
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

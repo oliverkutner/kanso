@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='accordion'] {
 		width: 100%;
@@ -39,7 +43,7 @@
 		}
 
 		&[data-disabled] {
-			opacity: 0.5;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 
@@ -64,6 +68,12 @@
 		padding-bottom: calc(var(--spacing-unit) * 4);
 		color: var(--muted-foreground);
 		font-size: 0.875rem;
-		line-height: 1.55;
+		line-height: 1.5;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='accordion-trigger']::after {
+			transition: none;
+		}
 	}
 }

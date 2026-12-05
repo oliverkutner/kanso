@@ -7,7 +7,6 @@ export interface BlockEntry {
 	slug: 'dashboard' | 'analytics' | 'tables' | 'agents';
 	name: string;
 	category: string;
-	countLabel: string;
 	description: string;
 	command: string;
 	code: string;
@@ -20,8 +19,7 @@ export const BLOCK_CATALOG: BlockEntry[] = [
 		slug: 'dashboard',
 		name: 'AI Ops Dashboard',
 		category: 'Dashboard',
-		countLabel: '1 Block · Full Layout',
-		description: 'An AI-operable dashboard with sidebar, LayerChart analytics, and CRUD table',
+		description: 'A full app layout: sidebar, chart and a workspaces table an agent can operate.',
 		command: 'kanso add card button badge tabs table dialog alert-dialog select input avatar',
 		code: dashboardCode,
 		tall: true
@@ -30,8 +28,7 @@ export const BLOCK_CATALOG: BlockEntry[] = [
 		slug: 'analytics',
 		name: 'Analytics Card',
 		category: 'Analytics',
-		countLabel: '1 Block · LayerChart',
-		description: 'Monochrome LayerChart analytics card with agent-controllable timeframe tabs',
+		description: 'A chart card whose timeframe tabs an agent can switch.',
 		command: 'kanso add card badge tabs',
 		code: analyticsChartCode,
 		padded: true
@@ -40,8 +37,7 @@ export const BLOCK_CATALOG: BlockEntry[] = [
 		slug: 'tables',
 		name: 'Workspaces CRUD',
 		category: 'Tables',
-		countLabel: '1 Block · data-agent-confirm',
-		description: 'Filterable workspaces CRUD table with modal create and guarded deletion',
+		description: 'A filterable table with a create dialog and a delete that agents must confirm.',
 		command: 'kanso add card table input select dialog alert-dialog field badge button',
 		code: crudTableCode,
 		padded: true
@@ -50,8 +46,7 @@ export const BLOCK_CATALOG: BlockEntry[] = [
 		slug: 'agents',
 		name: 'AI Action Bar',
 		category: 'AI Agents',
-		countLabel: '1 Block · createAgent()',
-		description: 'Drop-in in-app AI action bar driving live page components via createAgent()',
+		description: 'A command bar that lets an in-page agent drive the components around it.',
 		command: 'kanso add card badge button',
 		code: agentBarCode,
 		padded: true

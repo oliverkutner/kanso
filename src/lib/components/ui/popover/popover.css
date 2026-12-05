@@ -1,46 +1,9 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
-	:is([data-slot='popover-trigger'], [data-slot='popover-close']) {
-		--btn-bg: var(--surface-outline, var(--background));
-		--btn-bg-hover: var(--accent);
-		--btn-fg: var(--foreground);
-		--btn-border: var(--input);
-
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: calc(var(--spacing-unit) * 2);
-		height: calc(var(--spacing-unit) * 9);
-		padding-inline: calc(var(--spacing-unit) * 3.5);
-		border: var(--border-width) solid var(--btn-border);
-		border-radius: var(--radius-md);
-		background-color: var(--btn-bg);
-		color: var(--btn-fg);
-		font-family: inherit;
-		font-size: 0.875rem;
-		font-weight: 500;
-		cursor: pointer;
-		transition:
-			background-color 120ms ease,
-			border-color 120ms ease,
-			color 120ms ease;
-
-		&:hover:not([data-disabled], :disabled) {
-			background-color: var(--btn-bg-hover);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--ring);
-			outline-offset: 2px;
-		}
-
-		&[data-variant='default'] {
-			--btn-bg: var(--primary);
-			--btn-bg-hover: color-mix(in oklch, var(--primary) 88%, var(--background));
-			--btn-fg: var(--primary-foreground);
-			--btn-border: var(--primary);
-		}
-	}
-
+	/* Trigger and Close use the shared button recipe in button/button.css. */
 	[data-slot='popover-content'] {
 		display: flex;
 		flex-direction: column;
@@ -72,15 +35,69 @@
 
 	[data-slot='popover-title'] {
 		margin: 0;
-		font-size: 0.9375rem;
+		font-size: 1rem;
 		font-weight: 600;
-		line-height: 1.35;
+		line-height: 1.375;
+		letter-spacing: -0.025em;
 	}
 
 	[data-slot='popover-description'] {
 		margin: 0;
 		color: var(--muted-foreground);
-		font-size: 0.8125rem;
-		line-height: 1.45;
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	/* Title and description read as one header: the 6px gap of Card, Dialog and Drawer
+	   headers, not the 12px between the panel's blocks. */
+	[data-slot='popover-title'] + [data-slot='popover-description'] {
+		margin-top: calc(var(--spacing-unit) * -1.5);
+	}
+
+	/* The arrow is a turned square on the edge that faces the trigger. ui-sdk places it along
+	   that edge and sets data-side; the panel stops clipping so the point can show. */
+	[data-slot='popover-content']:has(> [data-slot='popover-arrow']) {
+		overflow: visible;
+	}
+
+	[data-slot='popover-arrow'] {
+		--arrow-size: 0.625rem;
+		--arrow-edge: calc(var(--arrow-size) / -2 - var(--border-width));
+		width: var(--arrow-size);
+		height: var(--arrow-size);
+		border: var(--border-width) solid var(--border);
+		background-color: inherit;
+		rotate: 45deg;
+		pointer-events: none;
+
+		&[data-side='bottom'] {
+			top: var(--arrow-edge);
+			border-right-color: transparent;
+			border-bottom-color: transparent;
+		}
+
+		&[data-side='top'] {
+			bottom: var(--arrow-edge);
+			border-left-color: transparent;
+			border-top-color: transparent;
+		}
+
+		&[data-side='right'] {
+			left: var(--arrow-edge);
+			border-top-color: transparent;
+			border-right-color: transparent;
+		}
+
+		&[data-side='left'] {
+			right: var(--arrow-edge);
+			border-bottom-color: transparent;
+			border-left-color: transparent;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='popover-content'] {
+			transition: none;
+		}
 	}
 }

@@ -6,33 +6,30 @@ import {
 import type { Styled } from '#lib/utils.js';
 import type { SizeOf, VariantOf } from '../contract.js';
 
-export const DialogTrigger = UiDialogTrigger as Styled<
+const DialogTrigger = UiDialogTrigger as Styled<
 	typeof UiDialogTrigger,
 	VariantOf<'dialog-trigger'>,
 	SizeOf<'dialog-trigger'>
 >;
 export { DialogTrigger as Trigger };
-export const DialogClose = UiDialogClose as Styled<
+const DialogClose = UiDialogClose as Styled<
 	typeof UiDialogClose,
 	VariantOf<'dialog-close'>,
 	SizeOf<'dialog-close'>
 >;
 export { DialogClose as Close };
 
+/* Layout parts Kanso adds (plain <div>s), so shadcn-style markup works unchanged. */
+export { default as Header } from './dialog-header.svelte';
+export { default as Footer } from './dialog-footer.svelte';
+
 export {
-	Dialog,
 	Dialog as Root,
-	DialogBackdrop,
 	DialogBackdrop as Backdrop,
-	DialogContent,
 	DialogContent as Content,
-	DialogTitle,
 	DialogTitle as Title,
-	DialogDescription,
 	DialogDescription as Description,
-	DialogShortcut,
 	DialogShortcut as Shortcut,
-	createDialogController,
 	createDialogController as createController
 } from '@ui-sdk/svelte/dialog';
 export type {

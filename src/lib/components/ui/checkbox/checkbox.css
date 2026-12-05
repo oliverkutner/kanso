@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='checkbox'] {
 		display: inline-flex;
@@ -16,6 +20,10 @@
 			background-color 120ms ease,
 			border-color 120ms ease;
 
+		&:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
+			border-color: var(--foreground);
+		}
+
 		&:focus-visible {
 			outline: 2px solid var(--ring);
 			outline-offset: 2px;
@@ -27,11 +35,11 @@
 		}
 
 		&[data-invalid] {
-			border-color: var(--destructive);
+			border-color: var(--destructive-text);
 		}
 
 		&[data-disabled] {
-			opacity: 0.45;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 	}
@@ -60,5 +68,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: calc(var(--spacing-unit) * 2);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='checkbox'] {
+			transition: none;
+		}
 	}
 }

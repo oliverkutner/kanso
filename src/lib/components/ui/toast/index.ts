@@ -3,13 +3,13 @@ import { ToastAction as UiToastAction, ToastClose as UiToastClose } from '@ui-sd
 import type { Styled } from '#lib/utils.js';
 import type { SizeOf, VariantOf } from '../contract.js';
 
-export const ToastAction = UiToastAction as Styled<
+const ToastAction = UiToastAction as Styled<
 	typeof UiToastAction,
 	VariantOf<'toast-action'>,
 	SizeOf<'toast-action'>
 >;
 export { ToastAction as Action };
-export const ToastClose = UiToastClose as Styled<
+const ToastClose = UiToastClose as Styled<
 	typeof UiToastClose,
 	VariantOf<'toast-close'>,
 	SizeOf<'toast-close'>
@@ -17,13 +17,9 @@ export const ToastClose = UiToastClose as Styled<
 export { ToastClose as Close };
 
 export {
-	Toast,
 	Toast as Root,
-	ToastRegion,
 	ToastRegion as Region,
-	ToastTitle,
 	ToastTitle as Title,
-	ToastDescription,
 	ToastDescription as Description,
 	toast,
 	createToaster

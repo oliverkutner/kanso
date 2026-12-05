@@ -1,0 +1,99 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='toolbar'] {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1);
+		padding: calc(var(--spacing-unit) * 1);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--background);
+
+		&[data-orientation='vertical'] {
+			flex-direction: column;
+			align-items: stretch;
+		}
+	}
+
+	[data-slot='toolbar-group'] {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1);
+	}
+
+	:is([data-slot='toolbar-button'], [data-slot='toolbar-link']) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--spacing-unit) * 1.5);
+		height: calc(var(--spacing-unit) * 8);
+		padding-inline: calc(var(--spacing-unit) * 2.5);
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 500;
+		text-decoration: none;
+		cursor: pointer;
+		transition: background-color 120ms ease;
+
+		&:hover:not([data-disabled]) {
+			background-color: var(--accent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -1px;
+		}
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='toolbar-input'] {
+		width: 9rem;
+		height: calc(var(--spacing-unit) * 8);
+		padding-inline: calc(var(--spacing-unit) * 2.5);
+		border: var(--border-width) solid var(--input);
+		border-radius: var(--radius-sm);
+		background-color: var(--background);
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -1px;
+		}
+	}
+
+	[data-slot='toolbar-separator'] {
+		align-self: stretch;
+		width: var(--border-width);
+		margin-inline: calc(var(--spacing-unit) * 0.5);
+		margin-block: calc(var(--spacing-unit) * 1);
+		background-color: var(--border);
+
+		&[data-orientation='horizontal'] {
+			width: 100%;
+			height: var(--border-width);
+			margin-inline: 0;
+			margin-block: calc(var(--spacing-unit) * 0.5);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='toolbar-button'],
+		[data-slot='toolbar-link'] {
+			transition: none;
+		}
+	}
+}

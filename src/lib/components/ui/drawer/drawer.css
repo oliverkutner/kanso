@@ -1,0 +1,168 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	/* Trigger and Close use the shared button recipe in button/button.css. */
+	[data-slot='drawer-backdrop'] {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		background-color: var(--overlay);
+
+		&[data-hidden] {
+			display: none;
+		}
+	}
+
+	[data-slot='drawer-viewport'] {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		pointer-events: none;
+
+		&[data-side='top'] {
+			justify-content: flex-start;
+		}
+
+		&:is([data-side='left'], [data-side='right']) {
+			flex-direction: row;
+		}
+
+		&[data-side='left'] > * {
+			margin-inline-end: auto;
+		}
+
+		&[data-side='right'] > * {
+			margin-inline-start: auto;
+		}
+
+		& > * {
+			pointer-events: auto;
+		}
+	}
+
+	[data-slot='drawer-content'] {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 4);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: calc(var(--spacing-unit) * 6);
+		border: var(--border-width) solid var(--border);
+		background-color: var(--popover);
+		color: var(--popover-foreground);
+		box-shadow: var(--shadow-popover);
+		outline: none;
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+
+		&[data-side='bottom'] {
+			width: 100%;
+			max-height: 85dvh;
+			border-inline: 0;
+			border-bottom: 0;
+			border-start-start-radius: var(--radius-lg);
+			border-start-end-radius: var(--radius-lg);
+		}
+
+		&[data-side='top'] {
+			width: 100%;
+			max-height: 85dvh;
+			border-inline: 0;
+			border-top: 0;
+			border-end-start-radius: var(--radius-lg);
+			border-end-end-radius: var(--radius-lg);
+		}
+
+		&[data-side='right'] {
+			width: min(calc(100vw - 2rem), 26rem);
+			height: 100dvh;
+			border-block: 0;
+			border-inline-end: 0;
+		}
+
+		&[data-side='left'] {
+			width: min(calc(100vw - 2rem), 26rem);
+			height: 100dvh;
+			border-block: 0;
+			border-inline-start: 0;
+		}
+	}
+
+	[data-slot='drawer-handle'] {
+		align-self: center;
+		width: 2.5rem;
+		height: 0.25rem;
+		border-radius: calc(var(--radius) * 999);
+		background-color: var(--border);
+		flex-shrink: 0;
+		cursor: grab;
+
+		&:active {
+			cursor: grabbing;
+		}
+	}
+
+	[data-slot='drawer-title'] {
+		margin: 0;
+		color: var(--foreground);
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.375;
+		letter-spacing: -0.025em;
+	}
+
+	[data-slot='drawer-description'] {
+		margin: 0;
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	/* Header and Footer are Kanso layout parts: title + description stack, actions end-aligned
+	   (stacked full-width on small screens, primary action on top). */
+	:is([data-slot='drawer-header']) {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 1.5);
+		text-align: start;
+	}
+
+	:is([data-slot='drawer-footer']) {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: calc(var(--spacing-unit) * 2);
+
+		@media (min-width: 40rem) {
+			flex-direction: row;
+			justify-content: flex-end;
+		}
+	}
+
+	/* An icon-size Close placed directly in Content becomes the corner X. Left empty, it draws one. */
+	:is(
+		[data-slot='drawer-content']
+			> [data-slot='drawer-close']:is([data-size='icon'], [data-size='icon-sm'])
+	) {
+		position: absolute;
+		top: calc(var(--spacing-unit) * 3);
+		inset-inline-end: calc(var(--spacing-unit) * 3);
+
+		&:empty::before {
+			content: '';
+			width: 1rem;
+			height: 1rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+		}
+	}
+}

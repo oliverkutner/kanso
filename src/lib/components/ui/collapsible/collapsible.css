@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='collapsible'] {
 		display: flex;
@@ -13,7 +17,7 @@
 		gap: calc(var(--spacing-unit) * 2);
 		height: calc(var(--spacing-unit) * 8);
 		padding-inline: calc(var(--spacing-unit) * 3);
-		border: var(--border-width) solid var(--input);
+		border: var(--border-width) solid var(--border);
 		border-radius: var(--radius-md);
 		background-color: var(--background);
 		color: var(--foreground);
@@ -51,5 +55,11 @@
 		overflow: hidden;
 		font-size: 0.875rem;
 		line-height: 1.5;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='collapsible-trigger']::after {
+			transition: none;
+		}
 	}
 }

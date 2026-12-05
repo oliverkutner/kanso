@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='avatar'] {
 		--avatar-size: calc(var(--spacing-unit) * 9);
@@ -20,7 +24,7 @@
 
 		&[data-size='sm'] {
 			--avatar-size: calc(var(--spacing-unit) * 7);
-			font-size: 0.6875rem;
+			font-size: 0.75rem;
 		}
 
 		&[data-size='lg'] {

@@ -6,15 +6,31 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UI_ROOT = join(ROOT, 'src', 'lib', 'components', 'ui');
 
+/* Keep in sync with the other copy (bin/kanso.mjs ↔ src/lib/docs/registry-payload.ts). */
 const REGISTRY_DEPS = {
 	'alert-dialog': ['dialog'],
-	textarea: ['input']
+	/* Their triggers and close buttons are styled by the shared recipe in button.css. */
+	dialog: ['button'],
+	drawer: ['button'],
+	popover: ['button'],
+	tooltip: ['button'],
+	toast: ['button'],
+	'image-cropper': ['button'],
+	textarea: ['input'],
+	'date-picker': ['calendar'],
+	menubar: ['dropdown-menu'],
+	'dropdown-menu': ['button'],
+	'time-input': ['date-input'],
+	/* Phones get the Drawer; its Trigger is a Button. */
+	sidebar: ['drawer', 'button', 'collapsible']
 };
 
 const CORE_FILES = [
 	['src/lib/utils.ts', 'src/lib/utils.ts'],
 	['src/lib/components/ui/contract.ts', 'src/lib/components/ui/contract.ts'],
 	['src/lib/form.ts', 'src/lib/form.ts'],
+	['src/lib/shortcuts.ts', 'src/lib/shortcuts.ts'],
+	['src/lib/async-options.ts', 'src/lib/async-options.ts'],
 	['src/app.d.ts', 'src/app.d.ts'],
 	['src/routes/layout.css', 'src/routes/layout.css'],
 	['skills/kanso/SKILL.md', '.agents/skills/kanso/SKILL.md']
@@ -67,14 +83,16 @@ function loadLocalItem(slug) {
 		content: readFileSync(join(dir, name), 'utf8')
 	}));
 
-	const isPresentational = names.some((n) => n.endsWith('.svelte'));
+	const usesUiSdk = files.some(
+		(f) => f.content.includes("'@ui-sdk/svelte") || f.content.includes('"@ui-sdk/svelte')
+	);
 	for (const shared of ['src/lib/utils.ts', 'src/lib/components/ui/contract.ts']) {
 		files.push({ path: shared, content: readFileSync(join(ROOT, shared), 'utf8') });
 	}
 
 	return {
 		name: slug,
-		dependencies: isPresentational ? [] : ['@ui-sdk/core', '@ui-sdk/svelte'],
+		dependencies: usesUiSdk ? ['@ui-sdk/core', '@ui-sdk/svelte'] : [],
 		registryDependencies: REGISTRY_DEPS[slug] ?? [],
 		files
 	};
@@ -155,7 +173,7 @@ Options:
 			console.log(`${res.status === 'written' ? '+' : '='} ${res.path}`);
 		}
 		console.log(
-			'\nNext: pnpm add @ui-sdk/core @ui-sdk/svelte @lucide/svelte @fontsource-variable/geist-mono'
+			'\nNext: pnpm add @ui-sdk/core @ui-sdk/svelte @lucide/svelte @fontsource-variable/inter @fontsource-variable/geist-mono'
 		);
 		return;
 	}

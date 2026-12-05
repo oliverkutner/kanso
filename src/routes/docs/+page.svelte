@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { COMPONENTS } from '#lib/docs/registry.js';
-	import ComparisonSection from '#lib/docs/ComparisonSection.svelte';
 	import DocsPageActions from '#lib/docs/DocsPageActions.svelte';
 	import DocsToc from '#lib/docs/DocsToc.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -9,17 +8,17 @@
 
 	const tocItems = [
 		{ id: 'principles', label: 'Principles' },
-		{ id: 'comparison', label: 'Comparison' }
+		{ id: 'next', label: 'Next steps' }
 	];
 
 	const pageMarkdown = `# Introduction — Kanso UI
 
-Kanso combines the semantic simplicity of daisyUI, the code-ownership model of shadcn-svelte, and the accessible, agent-ready primitives of Vercel's @ui-sdk/svelte — built natively for Svelte 5, SvelteKit 3, and Tailwind CSS v4.
+Kanso (簡素) means simplicity. It is a set of Svelte 5 components you copy into your project: behavior from @ui-sdk/svelte, styles in plain CSS layers, and one typed style API.
 
-- CSS-First, Zero Merge Runtime (@layer components + Tailwind v4 utilities)
-- Zero-Wrapper @ui-sdk/svelte re-exports with colocated CSS
-- Dual AI-Readiness (createAgent() + WebMCP + /llms.txt)
-- Monochrome OKLCH tokens with --radius: 0px default`;
+- Plain CSS, no merge runtime: component styles live in @layer components; any Tailwind class overrides them.
+- Behavior you don't maintain: interactive parts are @ui-sdk/svelte re-exported with a CSS file next to them.
+- Readable by agents twice: at runtime through createAgent() and WebMCP, at coding time through /llms.txt and a typed data-variant / data-size API.
+- Monochrome and square: neutral OKLCH tokens, --radius: 0px by default.`;
 </script>
 
 <svelte:head>
@@ -29,76 +28,76 @@ Kanso combines the semantic simplicity of daisyUI, the code-ownership model of s
 <div class="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_200px]">
 	<article class="mx-auto flex w-full max-w-[42rem] min-w-0 flex-col gap-10">
 		<header class="flex flex-col gap-3">
-			<div class="flex items-center justify-between gap-4">
+			<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
 				<h1 class="text-3xl font-semibold tracking-tight">Introduction</h1>
 				<DocsPageActions
 					markdown={pageMarkdown}
-					next={{ label: 'Components', route: '/docs/components' }}
+					next={{ label: 'Installation', route: '/docs/installation' }}
 				/>
 			</div>
-			<p class="text-[15px] leading-relaxed text-muted-foreground">
-				Kanso (簡素) combines the semantic simplicity of daisyUI, the code-ownership model of
-				shadcn-svelte, and the accessible, agent-ready primitives of Vercel's @ui-sdk/svelte — built
-				natively for Svelte 5, SvelteKit 3, and Tailwind CSS v4.
+			<p class="text-base leading-relaxed text-muted-foreground">
+				Kanso (簡素) means simplicity. It's a set of Svelte 5 components you copy into your project:
+				behavior from @ui-sdk/svelte, styles in plain CSS layers, and one typed style API your
+				coding agent can't get wrong.
 			</p>
 		</header>
 
 		<section id="principles" class="grid gap-4 sm:grid-cols-2">
 			<Card.Root data-size="sm">
 				<Card.Header>
-					<Card.Title>CSS-First, Zero Merge Runtime</Card.Title>
+					<Card.Title>Plain CSS, no merge runtime</Card.Title>
 					<Card.Description>
-						All base styles and modifiers live in @layer components. Tailwind v4 utilities override
-						them natively — no tailwind-merge, no clsx, no tailwind-variants.
+						Component styles live in <code>@layer components</code>. Any Tailwind class you add wins
+						by the cascade, so there's no <code>cn()</code>, tailwind-merge or tailwind-variants.
 					</Card.Description>
 				</Card.Header>
 			</Card.Root>
 
 			<Card.Root data-size="sm">
 				<Card.Header>
-					<Card.Title>Zero-Wrapper @ui-sdk/svelte</Card.Title>
+					<Card.Title>Behavior you don't maintain</Card.Title>
 					<Card.Description>
-						Interactive primitives re-export directly from @ui-sdk/svelte/* with colocated CSS. Full
-						bind:*, render snippets, top-layer popups, and RTL work untouched.
+						Interactive parts are @ui-sdk/svelte, re-exported with a CSS file next to them.
+						Keyboard, focus, ARIA, <code>bind:</code> and right-to-left come from ui-sdk.
 					</Card.Description>
 				</Card.Header>
 			</Card.Root>
 
 			<Card.Root data-size="sm">
 				<Card.Header>
-					<Card.Title>Dual AI-Readiness</Card.Title>
+					<Card.Title>Readable by agents, twice</Card.Title>
 					<Card.Description>
-						Runtime agents inspect and act via createAgent() and WebMCP; coding agents consume crisp
-						low-token markup and /llms.txt.
+						At runtime, agents read and operate the page through <code>createAgent()</code> and
+						WebMCP. At coding time, they read <code>/llms.txt</code> and a typed
+						<code>data-variant</code>
+						/ <code>data-size</code> API.
 					</Card.Description>
 				</Card.Header>
 			</Card.Root>
 
 			<Card.Root data-size="sm">
 				<Card.Header>
-					<Card.Title>Monochrome & Zero Radius</Card.Title>
+					<Card.Title>Monochrome and square</Card.Title>
 					<Card.Description>
-						High-contrast OKLCH neutral tokens with --radius: 0px by default. Flip one token in
-						layout.css to transform the entire system.
+						Neutral OKLCH tokens and <code>--radius: 0px</code> by default. Change one token in
+						<code>layout.css</code> to round every component.
 					</Card.Description>
 				</Card.Header>
 			</Card.Root>
 		</section>
 
-		<ComparisonSection />
-
-		<div class="flex flex-wrap gap-3">
-			<Button>
-				{#snippet render({ props })}
-					<a {...props} href={resolve('/docs/installation')}>Installation</a>
-				{/snippet}
-			</Button>
-			<Button data-variant="outline">
-				{#snippet render({ props })}
-					<a {...props} href={resolve('/docs/components')}>Browse {COMPONENTS.length} Components</a>
-				{/snippet}
-			</Button>
-		</div>
+		<section id="next" class="gap-heading flex flex-col">
+			<h2 class="text-xl font-semibold tracking-tight">Next steps</h2>
+			<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+				<Button href={resolve('/docs/installation')}>Install Kanso</Button>
+				<Button href={resolve('/docs/components')} data-variant="outline">
+					Browse {COMPONENTS.length} components
+				</Button>
+				<Button href={resolve('/docs/benchmarks')} data-variant="ghost">
+					Benchmarks vs. shadcn-svelte and daisyUI
+				</Button>
+			</div>
+		</section>
 	</article>
 
 	<DocsToc items={tocItems} />

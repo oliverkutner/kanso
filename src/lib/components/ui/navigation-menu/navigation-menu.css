@@ -1,0 +1,185 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='navigation-menu'] {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+	}
+
+	[data-slot='navigation-menu-list'] {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		&[data-orientation='vertical'] {
+			flex-direction: column;
+			align-items: stretch;
+		}
+	}
+
+	:is(
+		[data-slot='navigation-menu-trigger'],
+		[data-slot='navigation-menu-link']:not([data-slot='navigation-menu-content'] *)
+	) {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1.5);
+		height: calc(var(--spacing-unit) * 9);
+		padding-inline: calc(var(--spacing-unit) * 3);
+		border: 0;
+		border-radius: var(--radius-md);
+		background: transparent;
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		transition: background-color 120ms ease;
+
+		&:is(:hover, [data-open], [data-current], [data-active]) {
+			background-color: var(--accent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+	}
+
+	[data-slot='navigation-menu-trigger']:not(:has(> svg))::after {
+		content: '';
+		flex-shrink: 0;
+		width: 0.875rem;
+		height: 0.875rem;
+		background-color: var(--muted-foreground);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+		transition: rotate 140ms ease;
+	}
+
+	[data-slot='navigation-menu-trigger'][data-open]:not(:has(> svg))::after {
+		rotate: 180deg;
+	}
+
+	:is([data-slot='navigation-menu-viewport'], [data-slot='navigation-menu-content'][popover]) {
+		margin: 0;
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--popover);
+		color: var(--popover-foreground);
+		box-shadow: var(--shadow-popover);
+		outline: none;
+	}
+
+	[data-slot='navigation-menu-viewport'] {
+		position: relative;
+		overflow: hidden;
+		width: var(--viewport-width, max-content);
+		height: var(--viewport-height, auto);
+		padding: 0;
+		transition:
+			width 180ms cubic-bezier(0.22, 1, 0.36, 1),
+			height 180ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 140ms ease;
+
+		&:is([data-starting-style], [data-ending-style]) {
+			opacity: 0;
+		}
+
+		& [data-slot='navigation-menu-content']:not([popover]) {
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline-start: 0;
+		}
+	}
+
+	[data-slot='navigation-menu-content'] {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 1);
+		width: max-content;
+		min-width: 14rem;
+		max-width: calc(100vw - 2rem);
+		padding: calc(var(--spacing-unit) * 1.5);
+
+		& [data-slot='navigation-menu-link'] {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 2.5);
+			border-radius: var(--radius-sm);
+			color: var(--foreground);
+			font-size: 0.875rem;
+			font-weight: 500;
+			text-decoration: none;
+			transition: background-color 120ms ease;
+
+			&:is(:hover, [data-highlighted], [data-active]) {
+				background-color: var(--accent);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--ring);
+				outline-offset: -1px;
+			}
+		}
+	}
+
+	[data-slot='navigation-menu-link-icon'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+	}
+
+	/* A bar under the open trigger, or the current page's link; ui-sdk measures the item. */
+	[data-slot='navigation-menu-indicator'] {
+		position: absolute;
+		bottom: calc(var(--active-item-bottom) - var(--spacing-unit) * 1);
+		left: var(--active-item-left);
+		width: var(--active-item-width);
+		height: 2px;
+		border-radius: calc(var(--radius) * 999);
+		background-color: var(--foreground);
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			left 200ms ease,
+			width 200ms ease,
+			opacity 140ms ease;
+
+		&[data-visible] {
+			opacity: 1;
+		}
+
+		&[data-orientation='vertical'] {
+			top: var(--active-item-top);
+			bottom: auto;
+			left: calc(var(--active-item-left) - var(--spacing-unit) * 1);
+			width: 2px;
+			height: var(--active-item-height);
+			transition:
+				top 200ms ease,
+				height 200ms ease,
+				opacity 140ms ease;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='navigation-menu-trigger'],
+		[data-slot='navigation-menu-trigger']::after,
+		[data-slot='navigation-menu-viewport'],
+		[data-slot='navigation-menu-content'] [data-slot='navigation-menu-link'] {
+			transition: none;
+		}
+	}
+}

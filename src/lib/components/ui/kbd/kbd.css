@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='kbd'] {
 		display: inline-flex;
@@ -11,7 +15,7 @@
 		border-radius: var(--radius-sm);
 		background-color: var(--muted);
 		color: var(--foreground);
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
 		font-size: 0.75rem;
 		font-weight: 500;
 		line-height: 1;

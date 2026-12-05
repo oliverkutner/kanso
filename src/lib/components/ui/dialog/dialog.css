@@ -1,79 +1,9 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
-	:is(
-		[data-slot='dialog-trigger'],
-		[data-slot='dialog-close'],
-		[data-slot='alert-dialog-trigger'],
-		[data-slot='alert-dialog-close']
-	) {
-		--btn-h: calc(var(--spacing-unit) * 9);
-		--btn-px: calc(var(--spacing-unit) * 3.5);
-		--btn-bg: var(--surface-outline, var(--background));
-		--btn-bg-hover: var(--accent);
-		--btn-fg: var(--foreground);
-		--btn-border: var(--input);
-
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: calc(var(--spacing-unit) * 2);
-		height: var(--btn-h);
-		padding-inline: var(--btn-px);
-		border: var(--border-width) solid var(--btn-border);
-		border-radius: var(--radius-md);
-		background-color: var(--btn-bg);
-		color: var(--btn-fg);
-		font-family: inherit;
-		font-size: 0.875rem;
-		font-weight: 500;
-		line-height: 1;
-		white-space: nowrap;
-		cursor: pointer;
-		user-select: none;
-		transition:
-			background-color 120ms ease,
-			border-color 120ms ease,
-			color 120ms ease;
-
-		&:hover:not([data-disabled], :disabled) {
-			background-color: var(--btn-bg-hover);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--ring);
-			outline-offset: 2px;
-		}
-
-		&[data-variant='default'] {
-			--btn-bg: var(--primary);
-			--btn-bg-hover: color-mix(in oklch, var(--primary) 88%, var(--background));
-			--btn-fg: var(--primary-foreground);
-			--btn-border: var(--primary);
-		}
-
-		&[data-variant='destructive'] {
-			--btn-bg: var(--destructive);
-			--btn-bg-hover: color-mix(in oklch, var(--destructive) 86%, black);
-			--btn-fg: var(--destructive-foreground);
-			--btn-border: var(--destructive);
-		}
-
-		&[data-variant='ghost'] {
-			--btn-bg: transparent;
-			--btn-border: transparent;
-		}
-
-		&[data-size='sm'] {
-			--btn-h: calc(var(--spacing-unit) * 8);
-			--btn-px: calc(var(--spacing-unit) * 3);
-			font-size: 0.8125rem;
-		}
-
-		&[data-size='icon'] {
-			--btn-px: 0px;
-			width: var(--btn-h);
-		}
-	}
-
+	/* Trigger and Close use the shared button recipe in button/button.css. */
 	:is([data-slot='dialog-backdrop'], [data-slot='alert-dialog-backdrop']) {
 		position: fixed;
 		inset: 0;
@@ -147,8 +77,8 @@
 		color: var(--foreground);
 		font-size: 1rem;
 		font-weight: 600;
-		line-height: 1.35;
-		letter-spacing: -0.01em;
+		line-height: 1.375;
+		letter-spacing: -0.025em;
 	}
 
 	:is([data-slot='dialog-description'], [data-slot='alert-dialog-description']) {
@@ -166,6 +96,45 @@
 			[data-slot='alert-dialog-content']
 		) {
 			transition: none;
+		}
+	}
+
+	/* Header and Footer are Kanso layout parts: title + description stack, actions end-aligned
+	   (stacked full-width on small screens, primary action on top). */
+	:is([data-slot='dialog-header'], [data-slot='alert-dialog-header']) {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 1.5);
+		text-align: start;
+	}
+
+	:is([data-slot='dialog-footer'], [data-slot='alert-dialog-footer']) {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: calc(var(--spacing-unit) * 2);
+
+		@media (min-width: 40rem) {
+			flex-direction: row;
+			justify-content: flex-end;
+		}
+	}
+
+	/* An icon-size Close placed directly in Content becomes the corner X. Left empty, it draws one. */
+	:is(
+		[data-slot='dialog-content']
+			> [data-slot='dialog-close']:is([data-size='icon'], [data-size='icon-sm'])
+	) {
+		position: absolute;
+		top: calc(var(--spacing-unit) * 3);
+		inset-inline-end: calc(var(--spacing-unit) * 3);
+
+		&:empty::before {
+			content: '';
+			width: 1rem;
+			height: 1rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+				center / contain no-repeat;
 		}
 	}
 }

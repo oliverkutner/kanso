@@ -2,15 +2,17 @@
 	import { resolve } from '$app/paths';
 	import { COMPONENTS, DOC_SECTIONS } from '#lib/docs/registry.js';
 	import * as Dialog from '#lib/components/ui/dialog/index.js';
-	import { Input } from '#lib/components/ui/input/index.js';
+	import * as Input from '#lib/components/ui/input/index.js';
 	import { Kbd } from '#lib/components/ui/kbd/index.js';
 	import SearchIcon from '@lucide/svelte/icons/search';
 
 	interface Props {
 		compact?: boolean;
+		/* Headers use 36px icon buttons; the sidebar row uses 28px. */
+		large?: boolean;
 	}
 
-	let { compact = false }: Props = $props();
+	let { compact = false, large = false }: Props = $props();
 
 	let open = $state(false);
 	let query = $state('');
@@ -45,14 +47,19 @@
 >
 	{#if compact}
 		<Dialog.Trigger
+			data-variant="outline"
 			shortcut="mod+k"
 			aria-label="Search documentation (⌘K)"
-			class="h-7 w-7 border-0 bg-transparent px-0 text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+			class={[
+				'border-0 bg-transparent px-0 text-muted-foreground hover:bg-secondary/70 hover:text-foreground',
+				large ? 'h-9 w-9' : 'h-7 w-7'
+			]}
 		>
-			<SearchIcon class="h-3.5 w-3.5" aria-hidden="true" />
+			<SearchIcon class={large ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden="true" />
 		</Dialog.Trigger>
 	{:else}
 		<Dialog.Trigger
+			data-variant="outline"
 			shortcut="mod+k"
 			class="h-8 w-44 justify-between border-transparent bg-secondary/80 px-2.5 text-xs font-normal text-muted-foreground hover:bg-secondary hover:text-foreground sm:w-56"
 		>
@@ -61,14 +68,14 @@
 				<span>Search documentation...</span>
 			</span>
 			<span class="hidden items-center gap-0.5 sm:inline-flex">
-				<Dialog.Shortcut class="font-mono text-[11px] opacity-75" />
+				<Dialog.Shortcut class="font-mono text-xs opacity-75" />
 			</span>
 		</Dialog.Trigger>
 	{/if}
 	<Dialog.Backdrop />
 	<Dialog.Content class="w-[min(calc(100vw-2rem),32rem)] gap-3 p-4">
 		<Dialog.Title class="sr-only">Search documentation</Dialog.Title>
-		<Input
+		<Input.Root
 			bind:value={query}
 			aria-label="Search documentation"
 			placeholder="Type a component or guide..."

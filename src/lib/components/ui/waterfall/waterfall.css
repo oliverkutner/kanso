@@ -1,0 +1,169 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='waterfall'] {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--card);
+		color: var(--card-foreground);
+		font-size: 0.875rem;
+		overflow: hidden;
+	}
+
+	[data-slot='waterfall-header-row'],
+	[data-slot='waterfall-row'] {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+		align-items: stretch;
+		border-bottom: var(--border-width) solid var(--border);
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	[data-slot='waterfall-header-row'] {
+		background-color: var(--muted);
+		color: var(--muted-foreground);
+		font-size: 0.75rem;
+		font-weight: 500;
+	}
+
+	[data-slot='waterfall-row'] {
+		cursor: pointer;
+
+		&:hover {
+			background-color: color-mix(in oklch, var(--muted) 55%, transparent);
+		}
+
+		&[data-selected] {
+			background-color: var(--accent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+	}
+
+	[data-slot='waterfall-row-header'],
+	[data-slot='waterfall-column-header'] {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1.5);
+		min-height: calc(var(--spacing-unit) * 9);
+		padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 3);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+
+		&:not(:last-child) {
+			border-inline-end: var(--border-width) solid var(--border);
+		}
+	}
+
+	[data-slot='waterfall-row-header'] {
+		padding-inline-start: calc(
+			var(--spacing-unit) * 3 + (var(--waterfall-level, 1) - 1) * var(--spacing-unit) * 4
+		);
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+	}
+
+	[data-slot='waterfall-indicator'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 1rem;
+		height: 1rem;
+		color: var(--muted-foreground);
+		transition: rotate 140ms ease;
+
+		&[data-expanded] {
+			rotate: 90deg;
+		}
+	}
+
+	[data-slot='waterfall-cell'] {
+		display: flex;
+		align-items: center;
+		padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 3);
+		border-inline-end: var(--border-width) solid var(--border);
+		color: var(--muted-foreground);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	[data-slot='waterfall-bar'] {
+		position: relative;
+		min-height: calc(var(--spacing-unit) * 9);
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset-block: calc(var(--spacing-unit) * 2.5);
+			inset-inline-start: var(--waterfall-start, 0%);
+			width: max(4px, var(--waterfall-size, 0%));
+			border-radius: var(--radius-sm);
+			background-color: var(--chart-1);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+	}
+
+	[data-slot='waterfall-axis'] {
+		position: relative;
+		width: 100%;
+		height: 1.25rem;
+		container-type: inline-size;
+	}
+
+	@container (width < 16rem) {
+		[data-slot='waterfall-tick']:not(:first-child, :last-child) {
+			display: none;
+		}
+	}
+
+	[data-slot='waterfall-tick'] {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: var(--waterfall-tick, 0%);
+		translate: -50% -50%;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+
+		&:first-child {
+			translate: 0 -50%;
+		}
+	}
+
+	[data-slot='waterfall-mark'] {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: var(--waterfall-mark, 0%);
+		border-inline-start: 1px dashed var(--foreground);
+		padding-inline-start: calc(var(--spacing-unit) * 1);
+		font-size: 0.75rem;
+		white-space: nowrap;
+		pointer-events: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='waterfall-indicator'] {
+			transition: none;
+		}
+	}
+}

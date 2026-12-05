@@ -1,11 +1,11 @@
 <script lang="ts">
 	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Dialog from '#lib/components/ui/dialog/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
-	import { Input } from '#lib/components/ui/input/index.js';
+	import * as Input from '#lib/components/ui/input/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
 	import * as Table from '#lib/components/ui/table/index.js';
 	import * as Toast from '#lib/components/ui/toast/index.js';
@@ -101,7 +101,7 @@
 					<form onsubmit={createWorkspace} class="flex flex-col gap-4">
 						<Field.Root name="workspace-name">
 							<Field.Label>Workspace name</Field.Label>
-							<Input bind:value={newName} required placeholder="Tokyo Edge" />
+							<Input.Root bind:value={newName} required placeholder="Tokyo Edge" />
 						</Field.Root>
 
 						<Field.Root name="workspace-region">
@@ -122,8 +122,8 @@
 						</Field.Root>
 
 						<div class="flex justify-end gap-2 pt-2">
-							<Dialog.Close>Cancel</Dialog.Close>
-							<Button type="submit">Save workspace</Button>
+							<Dialog.Close data-variant="outline">Cancel</Dialog.Close>
+							<ActionButton type="submit">Save workspace</ActionButton>
 						</div>
 					</form>
 				</Dialog.Content>
@@ -132,7 +132,7 @@
 
 		<div class="flex flex-wrap items-center gap-3">
 			<div class="min-w-48 flex-1">
-				<Input
+				<Input.Root
 					bind:value={search}
 					aria-label="Filter workspaces"
 					placeholder="Search by name or region..."
@@ -196,7 +196,7 @@
 										</AlertDialog.Description>
 									</div>
 									<div class="flex justify-end gap-2">
-										<AlertDialog.Close>Cancel</AlertDialog.Close>
+										<AlertDialog.Close data-variant="outline">Cancel</AlertDialog.Close>
 										<AlertDialog.Close
 											value="confirm"
 											data-variant="destructive"

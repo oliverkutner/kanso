@@ -1,5 +1,30 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
-	[data-slot='button'] {
+	/*
+	 * The one button recipe. Every button-like part is listed here and nowhere else:
+	 * to make a new part look like a button, add its slot to this list. With no
+	 * data-variant, every part is the filled default, exactly like <Button>.
+	 */
+	:is(
+		[data-slot='button'],
+		[data-slot='dialog-trigger'],
+		[data-slot='dialog-close'],
+		[data-slot='alert-dialog-trigger'],
+		[data-slot='alert-dialog-close'],
+		[data-slot='drawer-trigger'],
+		[data-slot='drawer-close'],
+		[data-slot='popover-trigger'],
+		[data-slot='popover-close'],
+		[data-slot='toast-action'],
+		[data-slot='toast-close'],
+		[data-slot='image-cropper-rotate'],
+		[data-slot='image-cropper-flip'],
+		/* Opt-in: these triggers keep their own look until given a variant or size. */
+		:where([data-slot='menu-trigger'], [data-slot='tooltip-trigger']):is([data-variant], [data-size])
+	) {
 		--btn-h: calc(var(--spacing-unit) * 9);
 		--btn-px: calc(var(--spacing-unit) * 4);
 		--btn-bg: var(--primary);
@@ -46,7 +71,7 @@
 		}
 
 		&:is([data-disabled], :disabled) {
-			opacity: 0.45;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 
@@ -65,80 +90,98 @@
 			height: 1rem;
 			flex-shrink: 0;
 		}
-	}
 
-	[data-slot='button'][data-variant='outline'] {
-		--btn-bg: var(--surface-outline, var(--background));
-		--btn-bg-hover: var(--accent);
-		--btn-fg: var(--foreground);
-		--btn-border: var(--border);
-	}
+		&[data-variant='outline'] {
+			--btn-bg: var(--surface-outline, var(--background));
+			--btn-bg-hover: var(--accent);
+			--btn-fg: var(--foreground);
+			--btn-border: var(--border);
+		}
 
-	[data-slot='button'][data-variant='secondary'] {
-		--btn-bg: var(--secondary);
-		--btn-bg-hover: var(--accent);
-		--btn-fg: var(--secondary-foreground);
-		--btn-border: transparent;
-	}
+		&[data-variant='secondary'] {
+			--btn-bg: var(--secondary);
+			--btn-bg-hover: var(--accent);
+			--btn-fg: var(--secondary-foreground);
+			--btn-border: transparent;
+		}
 
-	[data-slot='button'][data-variant='ghost'] {
-		--btn-bg: transparent;
-		--btn-bg-hover: var(--accent);
-		--btn-fg: var(--foreground);
-		--btn-border: transparent;
-	}
+		&[data-variant='ghost'] {
+			--btn-bg: transparent;
+			--btn-bg-hover: var(--accent);
+			--btn-fg: var(--foreground);
+			--btn-border: transparent;
+		}
 
-	[data-slot='button'][data-variant='destructive'] {
-		--btn-bg: var(--destructive);
-		--btn-bg-hover: color-mix(in oklch, var(--destructive) 86%, black);
-		--btn-fg: var(--destructive-foreground);
-		--btn-border: var(--destructive);
-	}
+		&[data-variant='destructive'] {
+			--btn-bg: var(--destructive);
+			--btn-bg-hover: color-mix(in oklch, var(--destructive) 86%, black);
+			--btn-fg: var(--destructive-foreground);
+			--btn-border: var(--destructive);
+		}
 
-	[data-slot='button'][data-variant='link'] {
-		--btn-bg: transparent;
-		--btn-bg-hover: transparent;
-		--btn-fg: var(--foreground);
-		--btn-border: transparent;
-		padding-inline: 0;
-		height: auto;
-		text-underline-offset: 0.25rem;
+		&[data-variant='link'] {
+			--btn-bg: transparent;
+			--btn-bg-hover: transparent;
+			--btn-fg: var(--foreground);
+			--btn-border: transparent;
+			padding-inline: 0;
+			height: auto;
+			text-underline-offset: 0.25rem;
 
-		&:hover:not([data-disabled], :disabled) {
-			text-decoration: underline;
+			&:hover:not([data-disabled], :disabled) {
+				text-decoration: underline;
+			}
+		}
+
+		&[data-size='sm'] {
+			--btn-h: calc(var(--spacing-unit) * 8);
+			--btn-px: calc(var(--spacing-unit) * 3);
+			font-size: 0.875rem;
+		}
+
+		&[data-size='lg'] {
+			--btn-h: calc(var(--spacing-unit) * 10);
+			--btn-px: calc(var(--spacing-unit) * 6);
+		}
+
+		&[data-size='icon'] {
+			--btn-px: 0px;
+			width: var(--btn-h);
+		}
+
+		&[data-size='icon-sm'] {
+			--btn-h: calc(var(--spacing-unit) * 8);
+			--btn-px: 0px;
+			width: var(--btn-h);
+		}
+
+		&[data-size='icon-lg'] {
+			--btn-h: calc(var(--spacing-unit) * 10);
+			--btn-px: 0px;
+			width: var(--btn-h);
 		}
 	}
 
-	[data-slot='button'][data-size='sm'] {
-		--btn-h: calc(var(--spacing-unit) * 8);
-		--btn-px: calc(var(--spacing-unit) * 3);
-		font-size: 0.8125rem;
-	}
-
-	[data-slot='button'][data-size='lg'] {
-		--btn-h: calc(var(--spacing-unit) * 10);
-		--btn-px: calc(var(--spacing-unit) * 6);
-	}
-
-	[data-slot='button'][data-size='icon'] {
-		--btn-px: 0px;
-		width: var(--btn-h);
-	}
-
-	[data-slot='button'][data-size='icon-sm'] {
-		--btn-h: calc(var(--spacing-unit) * 8);
-		--btn-px: 0px;
-		width: var(--btn-h);
-	}
-
-	[data-slot='button'][data-size='icon-lg'] {
-		--btn-h: calc(var(--spacing-unit) * 10);
-		--btn-px: 0px;
-		width: var(--btn-h);
-	}
-
 	@media (prefers-reduced-motion: reduce) {
-		[data-slot='button'] {
+		:is(
+			[data-slot='button'],
+			[data-slot='dialog-trigger'],
+			[data-slot='dialog-close'],
+			[data-slot='alert-dialog-trigger'],
+			[data-slot='alert-dialog-close'],
+			[data-slot='drawer-trigger'],
+			[data-slot='drawer-close'],
+			[data-slot='popover-trigger'],
+			[data-slot='popover-close'],
+			[data-slot='toast-action'],
+			[data-slot='toast-close'],
+			[data-slot='image-cropper-rotate'],
+			[data-slot='image-cropper-flip'],
+			:where([data-slot='menu-trigger'], [data-slot='tooltip-trigger']):is(
+				[data-variant],
+				[data-size]
+			)
+		) {
 			transition: none;
 		}
 	}

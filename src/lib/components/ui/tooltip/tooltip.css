@@ -1,19 +1,36 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
-	[data-slot='tooltip-trigger'] {
+	/* With data-variant or data-size the trigger takes the button recipe instead (button.css).
+	   Bare, it keeps Button's default measurements, so the two line up side by side. */
+	[data-slot='tooltip-trigger']:where(:not([data-variant], [data-size])) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: calc(var(--spacing-unit) * 1.5);
+		gap: calc(var(--spacing-unit) * 2);
 		height: calc(var(--spacing-unit) * 9);
-		padding-inline: calc(var(--spacing-unit) * 3.5);
-		border: var(--border-width) solid var(--input);
+		padding-inline: calc(var(--spacing-unit) * 4);
+		border: var(--border-width) solid var(--border);
 		border-radius: var(--radius-md);
 		background-color: var(--background);
 		color: var(--foreground);
 		font-family: inherit;
 		font-size: 0.875rem;
 		font-weight: 500;
+		line-height: 1;
 		cursor: pointer;
+
+		& svg {
+			width: 1rem;
+			height: 1rem;
+			flex-shrink: 0;
+		}
+
+		&:hover:not([data-disabled]) {
+			background-color: var(--accent);
+		}
 
 		&:focus-visible {
 			outline: 2px solid var(--ring);
@@ -31,7 +48,7 @@
 		color: var(--primary-foreground);
 		font-size: 0.75rem;
 		font-weight: 500;
-		line-height: 1.4;
+		line-height: 1.5;
 		box-shadow: var(--shadow-popover);
 		transform-origin: var(--transform-origin, top);
 		opacity: 1;
@@ -43,6 +60,44 @@
 		&:is([data-starting-style], [data-ending-style]) {
 			opacity: 0;
 			scale: 0.96;
+		}
+	}
+
+	/* The arrow is a turned square on the edge that faces the trigger. ui-sdk places it along
+	   that edge and sets data-side; the panel stops clipping so the point can show. */
+	[data-slot='tooltip-content']:has(> [data-slot='tooltip-arrow']) {
+		overflow: visible;
+	}
+
+	[data-slot='tooltip-arrow'] {
+		--arrow-size: 0.625rem;
+		--arrow-edge: calc(var(--arrow-size) / -2);
+		width: var(--arrow-size);
+		height: var(--arrow-size);
+		background-color: inherit;
+		rotate: 45deg;
+		pointer-events: none;
+
+		&[data-side='bottom'] {
+			top: var(--arrow-edge);
+		}
+
+		&[data-side='top'] {
+			bottom: var(--arrow-edge);
+		}
+
+		&[data-side='right'] {
+			left: var(--arrow-edge);
+		}
+
+		&[data-side='left'] {
+			right: var(--arrow-edge);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='tooltip-content'] {
+			transition: none;
 		}
 	}
 }

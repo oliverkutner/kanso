@@ -1,0 +1,132 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='timeline'] {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+
+		&[data-orientation='horizontal'] {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+	}
+
+	[data-slot='timeline-item'] {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1.25rem minmax(0, 1fr);
+		column-gap: calc(var(--spacing-unit) * 3);
+		row-gap: calc(var(--spacing-unit) * 0.5);
+		padding-bottom: calc(var(--spacing-unit) * 5);
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+
+		&:is([data-last], :last-child) {
+			padding-bottom: 0;
+
+			& [data-slot='timeline-connector'] {
+				display: none;
+			}
+		}
+
+		&[data-orientation='horizontal'] {
+			flex: 1;
+			grid-template-columns: 1fr;
+			row-gap: calc(var(--spacing-unit) * 1);
+			padding-bottom: 0;
+			padding-inline-end: calc(var(--spacing-unit) * 4);
+		}
+	}
+
+	[data-slot='timeline-marker'] {
+		grid-column: 1;
+		grid-row: 1;
+		justify-self: center;
+		align-self: center;
+		z-index: 1;
+		width: 0.625rem;
+		height: 0.625rem;
+		border: 2px solid var(--muted-foreground);
+		border-radius: calc(var(--radius) * 999);
+		background-color: var(--background);
+
+		&[data-complete] {
+			border-color: var(--foreground);
+			background-color: var(--foreground);
+		}
+
+		&[data-current] {
+			border-color: var(--foreground);
+			box-shadow: 0 0 0 3px color-mix(in oklch, var(--foreground) 15%, transparent);
+		}
+
+		&[data-orientation='horizontal'] {
+			justify-self: start;
+		}
+	}
+
+	[data-slot='timeline-connector'] {
+		position: absolute;
+		inset-block-start: 1rem;
+		inset-block-end: 0;
+		inset-inline-start: calc(0.625rem - 0.5px);
+		width: var(--border-width);
+		background-color: var(--border);
+
+		&[data-complete] {
+			background-color: var(--foreground);
+		}
+
+		&[data-orientation='horizontal'] {
+			inset-block-start: calc(0.3125rem - 0.5px);
+			inset-block-end: auto;
+			inset-inline-start: 0.75rem;
+			inset-inline-end: 0;
+			width: auto;
+			height: var(--border-width);
+		}
+	}
+
+	[data-slot='timeline-title'] {
+		grid-column: 2;
+		margin: 0;
+		color: var(--foreground);
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1.5;
+
+		&[data-orientation='horizontal'] {
+			grid-column: 1;
+		}
+	}
+
+	[data-slot='timeline-time'] {
+		grid-column: 2;
+		color: var(--muted-foreground);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.5;
+
+		&[data-orientation='horizontal'] {
+			grid-column: 1;
+		}
+	}
+
+	[data-slot='timeline-description'] {
+		grid-column: 2;
+		margin: 0;
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+		line-height: 1.5;
+
+		&[data-orientation='horizontal'] {
+			grid-column: 1;
+		}
+	}
+}

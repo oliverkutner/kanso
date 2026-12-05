@@ -1,0 +1,71 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='rating'] {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 1);
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+		}
+	}
+
+	/* Star fills up to --rating-fill (0..1) so whole and half ratings render cleanly. */
+	[data-slot='rating-item'] {
+		--kanso-rating-direction: to right;
+		--kanso-rating-color: var(--primary);
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.375rem;
+		height: 1.375rem;
+
+		&:is([dir='rtl'] *) {
+			--kanso-rating-direction: to left;
+		}
+
+		&[data-highlighted] {
+			--kanso-rating-color: var(--muted-foreground);
+		}
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(
+				var(--kanso-rating-direction),
+				var(--kanso-rating-color) calc(var(--rating-fill, 0) * 100%),
+				var(--border) 0
+			);
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 7.2 7.9.7-6 5.2 1.8 7.7L12 18.2l-6.8 4.1 1.8-7.7-6-5.2 7.9-.7z'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+			pointer-events: none;
+		}
+
+		& > svg {
+			width: 100%;
+			height: 100%;
+			visibility: hidden;
+		}
+	}
+
+	[data-slot='rating-radio'] {
+		position: absolute;
+		inset: 0;
+		border-radius: var(--radius-sm);
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: 2px;
+		}
+
+		[data-slot='rating']:is([data-disabled], [data-readonly]) & {
+			cursor: default;
+		}
+	}
+}

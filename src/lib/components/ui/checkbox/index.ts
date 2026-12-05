@@ -1,13 +1,9 @@
 import './checkbox.css';
 
 export {
-	Checkbox,
 	Checkbox as Root,
-	CheckboxGroup,
 	CheckboxGroup as Group,
-	CheckboxIndicator,
 	CheckboxIndicator as Indicator,
-	createCheckboxController,
 	createCheckboxController as createController,
 	createCheckboxGroupController
 } from '@ui-sdk/svelte/checkbox';

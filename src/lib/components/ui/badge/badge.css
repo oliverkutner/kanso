@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='badge'] {
 		--badge-bg: var(--primary);
@@ -27,9 +31,20 @@
 			--badge-fg: var(--secondary-foreground);
 		}
 
+		/* Status tones: a 12% tint of the fill, with the tone's -text color on top. */
 		&[data-variant='destructive'] {
 			--badge-bg: color-mix(in oklch, var(--destructive) 12%, transparent);
 			--badge-fg: var(--destructive-text);
+		}
+
+		&[data-variant='success'] {
+			--badge-bg: color-mix(in oklch, var(--success) 12%, transparent);
+			--badge-fg: var(--success-text);
+		}
+
+		&[data-variant='warning'] {
+			--badge-bg: color-mix(in oklch, var(--warning) 12%, transparent);
+			--badge-fg: var(--warning-text);
 		}
 
 		&[data-variant='outline'] {
@@ -45,6 +60,18 @@
 			&:hover {
 				background-color: var(--accent);
 			}
+		}
+
+		& svg {
+			width: 0.75rem;
+			height: 0.75rem;
+			flex-shrink: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='badge'] {
+			transition: none;
 		}
 	}
 }

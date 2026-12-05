@@ -1,0 +1,96 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='otp-input'] {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 2);
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='otp-input-group'] {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	[data-slot='otp-input-slot'] {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--spacing-unit) * 10);
+		height: calc(var(--spacing-unit) * 10);
+		border: var(--border-width) solid var(--input);
+		background-color: var(--background);
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		transition: border-color 120ms ease;
+
+		&:first-child {
+			border-start-start-radius: var(--radius-md);
+			border-end-start-radius: var(--radius-md);
+		}
+
+		&:last-child {
+			border-start-end-radius: var(--radius-md);
+			border-end-end-radius: var(--radius-md);
+		}
+
+		&:not(:first-child) {
+			margin-inline-start: calc(var(--border-width) * -1);
+		}
+
+		&[data-active] {
+			z-index: 1;
+			border-color: var(--ring);
+			outline: 2px solid var(--ring);
+			outline-offset: -1px;
+		}
+
+		&[data-fake-caret]::after {
+			content: '';
+			position: absolute;
+			width: 1px;
+			height: 1.125rem;
+			background-color: var(--foreground);
+			animation: kanso-caret-blink 1s steps(2, start) infinite;
+		}
+	}
+
+	[data-slot='otp-input-separator'] {
+		display: inline-flex;
+		align-items: center;
+		color: var(--muted-foreground);
+		user-select: none;
+	}
+
+	@keyframes kanso-caret-blink {
+		0%,
+		50% {
+			opacity: 1;
+		}
+		51%,
+		100% {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='otp-input-slot'] {
+			transition: none;
+
+			&[data-fake-caret]::after {
+				animation: none;
+			}
+		}
+	}
+}

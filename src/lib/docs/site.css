@@ -1,0 +1,45 @@
+/*
+ * Spacing for the docs site's own pages. Components never use these, and
+ * `kanso init` doesn't copy this file: it isn't part of the theme.
+ * Change a value here, not on a page.
+ */
+:root {
+	--page-x: 1rem; /* side margin */
+	--page-top: 2rem; /* above the first heading */
+	--page-bottom: 6rem;
+	--heading-gap: 0.75rem; /* section heading → its content */
+	--frame-p: 1.5rem; /* inside preview frames */
+}
+
+@media (width >= 40rem) {
+	:root {
+		--page-x: 1.5rem;
+		--frame-p: 2.5rem;
+	}
+}
+
+@media (width >= 64rem) {
+	:root {
+		--page-x: 2rem;
+		--page-top: 3.5rem;
+	}
+}
+
+/* Same layer as Tailwind's utilities, so a plain class like pt-0 can still override them. */
+@layer utilities {
+	.px-page {
+		padding-inline: var(--page-x);
+	}
+	.pt-page {
+		padding-top: var(--page-top);
+	}
+	.pb-page {
+		padding-bottom: var(--page-bottom);
+	}
+	.gap-heading {
+		gap: var(--heading-gap);
+	}
+	.p-frame {
+		padding: var(--frame-p);
+	}
+}

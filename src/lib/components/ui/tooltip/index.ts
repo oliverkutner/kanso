@@ -1,17 +1,21 @@
+import '../button/button.css';
 import './tooltip.css';
+import { TooltipTrigger as UiTooltipTrigger } from '@ui-sdk/svelte/tooltip';
+import type { Styled } from '#lib/utils.js';
+import type { SizeOf, VariantOf } from '../contract.js';
+
+const TooltipTrigger = UiTooltipTrigger as Styled<
+	typeof UiTooltipTrigger,
+	VariantOf<'tooltip-trigger'>,
+	SizeOf<'tooltip-trigger'>
+>;
+export { TooltipTrigger as Trigger };
 
 export {
-	Tooltip,
 	Tooltip as Root,
-	TooltipArrow,
 	TooltipArrow as Arrow,
-	TooltipContent,
 	TooltipContent as Content,
-	TooltipShortcut,
 	TooltipShortcut as Shortcut,
-	TooltipTrigger,
-	TooltipTrigger as Trigger,
-	createTooltipController,
 	createTooltipController as createController
 } from '@ui-sdk/svelte/tooltip';
 export type {

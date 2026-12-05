@@ -13,8 +13,16 @@
 	}
 
 	let { ref = $bindable(null), children, ...rest }: Props = $props();
+
+	/* Only urgent alerts interrupt a screen reader; the rest are announced politely.
+	   A role you pass yourself still wins, since it comes later in the spread. */
+	const role = $derived(
+		rest['data-variant'] === 'destructive' || rest['data-variant'] === 'warning'
+			? 'alert'
+			: 'status'
+	);
 </script>
 
-<div bind:this={ref} role="alert" data-slot="alert" {...rest}>
+<div bind:this={ref} {role} data-slot="alert" {...rest}>
 	{@render children?.()}
 </div>

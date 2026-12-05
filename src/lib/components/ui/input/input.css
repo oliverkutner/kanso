@@ -1,3 +1,7 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
 @layer components {
 	[data-slot='input'],
 	[data-slot='textarea'] {
@@ -27,15 +31,15 @@
 		}
 
 		&:is([data-invalid], [aria-invalid='true']) {
-			border-color: var(--destructive);
+			border-color: var(--destructive-text);
 
 			&:focus-visible {
-				outline-color: var(--destructive);
+				outline-color: var(--destructive-text);
 			}
 		}
 
 		&:is([data-disabled], :disabled) {
-			opacity: 0.5;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 
@@ -52,13 +56,13 @@
 	[data-slot='input'][data-size='sm'] {
 		--input-h: calc(var(--spacing-unit) * 8);
 		--input-px: calc(var(--spacing-unit) * 2.5);
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 	}
 
 	[data-slot='input'][data-size='lg'] {
 		--input-h: calc(var(--spacing-unit) * 10);
 		--input-px: calc(var(--spacing-unit) * 3.5);
-		font-size: 0.9375rem;
+		font-size: 1rem;
 	}
 
 	[data-slot='textarea'] {
@@ -84,25 +88,46 @@
 		}
 
 		&:has([data-invalid], [aria-invalid='true']) {
-			border-color: var(--destructive);
+			border-color: var(--destructive-text);
 		}
 
 		&[data-disabled] {
-			opacity: 0.5;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 
 		& > span {
 			display: inline-flex;
+			flex-shrink: 0;
 			align-items: center;
-			padding-inline: calc(var(--spacing-unit) * 2.5);
+			gap: calc(var(--spacing-unit) * 1.5);
+			padding-inline: calc(var(--spacing-unit) * 3);
+			white-space: nowrap;
 			color: var(--muted-foreground);
 			font-size: 0.875rem;
 			user-select: none;
 		}
 
+		& > span:has(+ [data-slot='input']) {
+			padding-inline-end: 0;
+		}
+
+		& > [data-slot='input'] + span {
+			padding-inline-start: 0;
+		}
+
+		& > span + [data-slot='input'] {
+			padding-inline-start: calc(var(--spacing-unit) * 1.5);
+		}
+
+		& > span > svg {
+			width: 1rem;
+			height: 1rem;
+		}
+
 		& [data-slot='input'] {
 			flex: 1;
+			min-width: 0;
 			height: 100%;
 			border: 0;
 			background: transparent;
@@ -134,6 +159,13 @@
 		&:focus-visible {
 			outline: 2px solid var(--ring);
 			outline-offset: 1px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-slot='input'],
+		[data-slot='textarea'] {
+			transition: none;
 		}
 	}
 }

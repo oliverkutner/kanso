@@ -12,14 +12,13 @@
 
 	interface Props {
 		id: string;
-		description: string;
 		command: string;
 		code: string;
 		padded?: boolean;
 		children: Snippet;
 	}
 
-	let { id, description, command, code, padded = false, children }: Props = $props();
+	let { id, command, code, padded = false, children }: Props = $props();
 
 	let mode = $state<'preview' | 'code'>('preview');
 	let viewport = $state<Viewport>('desktop');
@@ -51,6 +50,7 @@
 			<div class="inline-flex items-center rounded-md border border-border bg-muted/40 p-0.5">
 				<button
 					type="button"
+					aria-pressed={mode === 'preview'}
 					onclick={() => (mode = 'preview')}
 					class={[
 						'rounded-sm px-2.5 py-1 text-xs font-medium transition-colors',
@@ -63,6 +63,7 @@
 				</button>
 				<button
 					type="button"
+					aria-pressed={mode === 'code'}
 					onclick={() => (mode = 'code')}
 					class={[
 						'rounded-sm px-2.5 py-1 text-xs font-medium transition-colors',
@@ -74,12 +75,9 @@
 					Code
 				</button>
 			</div>
-
-			<span class="hidden h-4 w-px bg-border sm:block" aria-hidden="true"></span>
-			<p class="text-sm font-medium text-foreground">{description}</p>
 		</div>
 
-		<div class="flex flex-wrap items-center gap-2">
+		<div class="flex max-w-full min-w-0 flex-wrap items-center gap-2">
 			{#if mode === 'preview'}
 				<div
 					class="hidden items-center rounded-md border border-border bg-background p-0.5 md:inline-flex"
@@ -87,6 +85,7 @@
 					<button
 						type="button"
 						aria-label="Desktop viewport"
+						aria-pressed={viewport === 'desktop'}
 						onclick={() => (viewport = 'desktop')}
 						class={[
 							'inline-flex h-7 w-7 items-center justify-center rounded-sm transition-colors',
@@ -100,6 +99,7 @@
 					<button
 						type="button"
 						aria-label="Tablet viewport"
+						aria-pressed={viewport === 'tablet'}
 						onclick={() => (viewport = 'tablet')}
 						class={[
 							'inline-flex h-7 w-7 items-center justify-center rounded-sm transition-colors',
@@ -113,6 +113,7 @@
 					<button
 						type="button"
 						aria-label="Mobile viewport"
+						aria-pressed={viewport === 'mobile'}
 						onclick={() => (viewport = 'mobile')}
 						class={[
 							'inline-flex h-7 w-7 items-center justify-center rounded-sm transition-colors',
@@ -129,14 +130,15 @@
 			<button
 				type="button"
 				onclick={copyCommand}
-				class="inline-flex h-8 items-center gap-2 rounded-md border border-border bg-background px-3 font-mono text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+				aria-label="Copy command: {command}"
+				class="inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-md border border-border bg-background px-3 font-mono text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
 			>
 				{#if copiedCmd}
 					<CheckIcon class="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
 				{:else}
 					<TerminalIcon class="h-3.5 w-3.5" aria-hidden="true" />
 				{/if}
-				<span>{command}</span>
+				<span class="truncate">{command}</span>
 			</button>
 		</div>
 	</div>
@@ -147,7 +149,7 @@
 				class={[
 					viewportClass,
 					'bg-background transition-[max-width] duration-200',
-					padded && 'p-8'
+					padded && 'p-frame'
 				]}
 			>
 				{@render children()}

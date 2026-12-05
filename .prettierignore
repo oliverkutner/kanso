@@ -7,3 +7,10 @@ bun.lockb
 
 # Miscellaneous
 /static/
+/benchmarks/
+
+# Agent tooling: vendored skills, their lockfile, and local Claude settings and worktrees
+/.agents/
+/.gemini/
+/.claude/
+skills-lock.json

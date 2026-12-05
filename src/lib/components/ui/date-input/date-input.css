@@ -1,0 +1,97 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	:is([data-slot='date-input'], [data-slot='time-input']) {
+		display: inline-flex;
+		align-self: flex-start;
+		align-items: center;
+		gap: 0;
+		width: fit-content;
+		min-width: 0;
+		height: calc(var(--spacing-unit) * 9);
+		padding-inline: calc(var(--spacing-unit) * 2.5);
+		border: var(--border-width) solid var(--input);
+		border-radius: var(--radius-md);
+		background-color: var(--background);
+		color: var(--foreground);
+		font-family: inherit;
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+		transition: border-color 120ms ease;
+
+		&:has(:focus-visible) {
+			outline: 2px solid var(--ring);
+			outline-offset: -1px;
+			border-color: var(--ring);
+		}
+
+		&:is([data-invalid], :has([aria-invalid='true'])) {
+			border-color: var(--destructive-text);
+		}
+
+		&:is([data-disabled], :has(input:disabled)) {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	:is([data-slot='date-input-segment'], [data-slot='time-input-segment']) {
+		&[data-type='literal'] {
+			padding-inline: 0;
+			color: var(--muted-foreground);
+			white-space: pre;
+		}
+
+		&:not([data-type='literal']) {
+			width: calc(2ch + 4px);
+			height: calc(var(--spacing-unit) * 6);
+			padding: 0 2px;
+			border: 0;
+			border-radius: var(--radius-sm);
+			background: transparent;
+			color: inherit;
+			font: inherit;
+			text-align: center;
+			caret-color: transparent;
+			outline: none;
+
+			&::placeholder {
+				color: var(--muted-foreground);
+			}
+
+			&::selection {
+				background: transparent;
+			}
+
+			&:focus {
+				background-color: var(--primary);
+				color: var(--primary-foreground);
+
+				&::placeholder,
+				&::selection {
+					color: var(--primary-foreground);
+				}
+			}
+		}
+
+		&[data-type='year'] {
+			width: calc(4ch + 4px);
+		}
+
+		&[data-type='dayPeriod'] {
+			width: calc(2.4ch + 4px);
+		}
+
+		&[data-empty] {
+			color: var(--muted-foreground);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is([data-slot='date-input'], [data-slot='time-input']) {
+			transition: none;
+		}
+	}
+}

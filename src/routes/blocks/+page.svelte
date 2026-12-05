@@ -4,76 +4,53 @@
 	import AnalyticsChartBlock from '#lib/blocks/AnalyticsChartBlock.svelte';
 	import CrudTableBlock from '#lib/blocks/CrudTableBlock.svelte';
 	import DashboardBlock from '#lib/blocks/DashboardBlock.svelte';
-	import { BLOCK_CATALOG } from '#lib/blocks/catalog.js';
+	import { BLOCK_CATALOG, type BlockEntry } from '#lib/blocks/catalog.js';
+	import ScaledPreview from '#lib/docs/ScaledPreview.svelte';
+
+	/* Full layouts fill the frame and are cropped; single blocks sit on the page with a margin. */
+	const preview: Record<BlockEntry['slug'], { width: number; inset: number; maxHeight?: number }> =
+		{
+			dashboard: { width: 1120, inset: 0, maxHeight: 520 },
+			analytics: { width: 720, inset: 28 },
+			tables: { width: 760, inset: 28 },
+			agents: { width: 640, inset: 28 }
+		};
 </script>
 
 <svelte:head>
 	<title>Blocks — Kanso UI</title>
 </svelte:head>
 
-<div class="grid grid-cols-1 gap-4 p-4 md:grid-cols-2 lg:p-6 xl:grid-cols-3">
+<h1 class="sr-only">Blocks</h1>
+
+<ul class="columns-1 gap-4 p-(--page-x) md:columns-2 lg:gap-6 xl:columns-3">
 	{#each BLOCK_CATALOG as block (block.slug)}
-		<a
-			href={resolve('/blocks/[slug]', { slug: block.slug })}
-			class={[
-				'group flex flex-col overflow-hidden rounded-lg border border-border/80 bg-background transition-colors hover:border-foreground/30',
-				block.tall && 'xl:row-span-2'
-			]}
+		<li
+			class="group relative mb-4 break-inside-avoid overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-colors hover:border-foreground/40 lg:mb-6"
 		>
-			<div
-				class={[
-					'relative w-full flex-1 overflow-hidden border-b border-border/60 bg-background',
-					block.tall ? 'min-h-[420px]' : 'h-[260px]'
-				]}
-			>
-				{#if block.slug === 'dashboard'}
-					<div
-						class="pointer-events-none absolute top-0 left-0 w-[1120px] origin-top-left scale-[0.42] select-none sm:scale-[0.46]"
-						aria-hidden="true"
-					>
+			<div class="bg-background">
+				<ScaledPreview {...preview[block.slug]}>
+					{#if block.slug === 'dashboard'}
 						<DashboardBlock />
-					</div>
-				{:else if block.slug === 'analytics'}
-					<div
-						class="pointer-events-none absolute top-4 left-4 w-[680px] origin-top-left scale-[0.58] select-none"
-						aria-hidden="true"
-					>
+					{:else if block.slug === 'analytics'}
 						<AnalyticsChartBlock />
-					</div>
-				{:else if block.slug === 'tables'}
-					<div
-						class="pointer-events-none absolute top-4 left-4 w-[680px] origin-top-left scale-[0.58] select-none"
-						aria-hidden="true"
-					>
+					{:else if block.slug === 'tables'}
 						<CrudTableBlock />
-					</div>
-				{:else if block.slug === 'agents'}
-					<div
-						class="pointer-events-none absolute top-6 left-4 w-[580px] origin-top-left scale-[0.68] select-none"
-						aria-hidden="true"
-					>
+					{:else if block.slug === 'agents'}
 						<AgentCommandBarBlock />
-					</div>
-				{/if}
-				<div
-					class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-background/90 to-transparent"
-					aria-hidden="true"
-				></div>
+					{/if}
+				</ScaledPreview>
 			</div>
 
-			<div class="flex items-center justify-between bg-sidebar/80 px-4 py-3">
-				<div class="flex flex-col gap-0.5">
-					<span class="text-sm font-medium text-foreground group-hover:underline">
-						{block.category}
-					</span>
-					<span class="text-xs text-muted-foreground">{block.countLabel}</span>
-				</div>
-				<span
-					class="font-mono text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
+			<div class="flex flex-col border-t border-border px-4 py-3 text-sm">
+				<a
+					href={resolve('/blocks/[slug]', { slug: block.slug })}
+					class="text-foreground after:absolute after:inset-0"
 				>
-					Open →
-				</span>
+					{block.name}
+				</a>
+				<p class="text-muted-foreground">{block.category}</p>
 			</div>
-		</a>
+		</li>
 	{/each}
-</div>
+</ul>
