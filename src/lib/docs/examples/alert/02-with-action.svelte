@@ -15,7 +15,7 @@
 	<AlertTriangleIcon aria-hidden="true" />
 	<Alert.Title>Your trial ends in 3 days</Alert.Title>
 	<Alert.Description>Add a payment method to keep your projects and team seats.</Alert.Description>
-	<div class="mt-2 flex gap-2">
+	<div class="mt-2 flex flex-wrap gap-2">
 		<Button data-size="sm">Add payment method</Button>
 		<Button data-variant="ghost" data-size="sm">Remind me later</Button>
 	</div>

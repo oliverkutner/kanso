@@ -48,6 +48,12 @@
 		line-height: 1.5;
 	}
 
+	/* Title and description read as one header: the 6px gap of Card, Dialog and Drawer
+	   headers, not the 12px between the panel's blocks. */
+	[data-slot='popover-title'] + [data-slot='popover-description'] {
+		margin-top: calc(var(--spacing-unit) * -1.5);
+	}
+
 	/* The arrow is a turned square on the edge that faces the trigger. ui-sdk places it along
 	   that edge and sets data-side; the panel stops clipping so the point can show. */
 	[data-slot='popover-content']:has(> [data-slot='popover-arrow']) {
