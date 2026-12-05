@@ -1,7 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import type { GuideRef, PartRef, UiSdkReference } from './ui-sdk-types.js';
+import type {
+	AccessibilityRef,
+	GuideRef,
+	PartRef,
+	StylingHook,
+	UiSdkReference
+} from './ui-sdk-types.js';
 
 /*
  * Reads the docs and type declarations that ship inside @ui-sdk/svelte, so every component
@@ -153,7 +159,130 @@ export function getUiSdkReference(
 		});
 	}
 
-	return { entry: uiSdkEntry, href, version, parts, guides };
+	return {
+		entry: uiSdkEntry,
+		href,
+		version,
+		parts,
+		guides,
+		composition: compositionTrees(markdown, aliases, namespace),
+		accessibility: accessibility(markdown)
+	};
+}
+
+/* The body of one `## Title` section, up to the next h2. */
+function section(markdown: string, title: string): string {
+	const start = markdown.indexOf(`\n## ${title}\n`);
+	if (start === -1) return '';
+	const body = markdown.slice(start + title.length + 5);
+	const end = body.search(/\n## /);
+	return end === -1 ? body : body.slice(0, end);
+}
+
+function plainText(markdown: string): string {
+	return markdown
+		.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+		.replace(/\s+/g, ' ')
+		.trim();
+}
+
+/* ui-sdk's ```text trees, with each export renamed to what Kanso's index.ts calls it. */
+function compositionTrees(
+	markdown: string,
+	aliases: Map<string, string>,
+	namespace: string | null
+): string[] {
+	const names = [...aliases.keys()].sort((a, b) => b.length - a.length);
+	const rename = (tree: string) =>
+		names.length === 0
+			? tree
+			: tree.replace(new RegExp(`\\b(${names.join('|')})\\b`, 'g'), (name) => {
+					const alias = aliases.get(name)!;
+					return namespace ? `${namespace}.${alias}` : alias;
+				});
+	return [...section(markdown, 'Composition').matchAll(/```text\n([\s\S]*?)```/g)].map((m) =>
+		rename(m[1].trimEnd())
+	);
+}
+
+function accessibility(markdown: string): AccessibilityRef | null {
+	const body = section(markdown, 'Accessibility');
+	if (!body) return null;
+	const [intro, ...rest] = body.split(/\n### /);
+	const keyboardBlock = rest.find((block) => block.startsWith('Keyboard')) ?? '';
+	const keyboard = keyboardBlock
+		.split('\n')
+		.filter((line) => line.startsWith('|') && !/^\|\s*-/.test(line))
+		.slice(1)
+		.map((line) =>
+			line
+				.split('|')
+				.slice(1, -1)
+				.map((cell) => plainText(cell))
+		)
+		.filter((cells) => cells.length >= 2)
+		.map(([keys, does]) => ({ keys, does }));
+	const firstParagraph = (text: string) =>
+		plainText(
+			text
+				.trim()
+				.split(/\n\s*\n/)
+				.find((p) => p.trim() && !p.trim().startsWith('|')) ?? ''
+		);
+	return {
+		summary: firstParagraph(intro),
+		keyboardNote: firstParagraph(keyboardBlock.replace(/^Keyboard\n/, '')),
+		keyboard
+	};
+}
+
+/*
+ * Reads a component's own stylesheets: every part it styles (a top-level rule that starts
+ * with [data-slot='…']) and the state attributes ([data-open], [data-pressed]…) its rules react to.
+ * Compound selectors such as [data-slot='drawer-content'][data-sidebar] restyle another
+ * component's part, so they are left out.
+ */
+export function getStylingHooks(slug: string): StylingHook[] {
+	const dir = path.join(uiDir, slug);
+	if (!fs.existsSync(dir)) return [];
+	const hooks = new Map<string, Set<string>>();
+	for (const name of fs.readdirSync(dir).filter((file) => file.endsWith('.css'))) {
+		let current: string[] = [];
+		let selecting = false;
+		for (const line of fs.readFileSync(path.join(dir, name), 'utf8').split('\n')) {
+			const topLevel = /^\t[^\t}]/.test(line);
+			if (topLevel && !selecting) {
+				current = [];
+				selecting = !line.includes('{');
+				if (line.trimStart().startsWith('@')) continue;
+			} else if (topLevel && selecting) {
+				selecting = !line.includes('{');
+			}
+			if (topLevel) {
+				for (const match of line.matchAll(/\[data-slot='([^']+)'\](?!\[)/g)) {
+					current.push(match[1]);
+					if (!hooks.has(match[1])) hooks.set(match[1], new Set());
+				}
+				continue;
+			}
+			for (const match of line.matchAll(/\[data-([a-z-]+)(?:='[^']*')?\]/g)) {
+				if (['slot', 'variant', 'size'].includes(match[1])) continue;
+				for (const slot of current) hooks.get(slot)!.add(`data-${match[1]}`);
+			}
+		}
+	}
+	/* dialog.css also styles alert-dialog-*: those parts are listed on Alert Dialog's page. */
+	const others = fs
+		.readdirSync(uiDir, { withFileTypes: true })
+		.filter((entry) => entry.isDirectory() && entry.name !== slug)
+		.map((entry) => entry.name);
+	const ownedElsewhere = (slot: string) =>
+		others.some(
+			(other) => other.length > slug.length && (slot === other || slot.startsWith(`${other}-`))
+		);
+	return [...hooks]
+		.filter(([slot]) => !ownedElsewhere(slot))
+		.map(([slot, states]) => ({ slot, states: [...states].sort() }));
 }
 
 /* Parts Kanso adds itself (plain Svelte files), e.g. Card.Header or Dialog.Footer. */

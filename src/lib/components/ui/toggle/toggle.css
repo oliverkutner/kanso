@@ -41,9 +41,13 @@
 			outline-offset: 2px;
 		}
 
+		/* Pressed must read apart from hover (--muted), so it mixes in more foreground than
+		   --accent does. The border never changes: in a group every segment keeps the same edge. */
+		--toggle-on: color-mix(in oklch, var(--foreground) 12%, var(--background));
+
 		&[data-pressed] {
-			background-color: var(--accent);
-			color: var(--accent-foreground);
+			background-color: var(--toggle-on);
+			color: var(--foreground);
 		}
 
 		&[data-variant='outline'] {
@@ -55,9 +59,8 @@
 			}
 
 			&[data-pressed] {
-				border-color: var(--input);
-				background-color: var(--accent);
-				color: var(--accent-foreground);
+				background-color: var(--toggle-on);
+				color: var(--foreground);
 			}
 		}
 

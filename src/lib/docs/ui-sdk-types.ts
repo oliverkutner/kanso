@@ -14,10 +14,32 @@ export interface GuideRef {
 	href: string;
 }
 
+export interface KeyboardRow {
+	keys: string;
+	does: string;
+}
+
+export interface AccessibilityRef {
+	/** The section's opening paragraph, markdown links reduced to their text. */
+	summary: string;
+	/** The paragraph under "Keyboard", if any. */
+	keyboardNote: string;
+	keyboard: KeyboardRow[];
+}
+
 export interface UiSdkReference {
 	entry: string;
 	href: string;
 	version: string;
 	parts: PartRef[];
 	guides: GuideRef[];
+	/** ui-sdk's composition trees, renamed to the names Kanso exports (e.g. Toggle.Root). */
+	composition: string[];
+	accessibility: AccessibilityRef | null;
+}
+
+/** One styled part: its data-slot and the state attributes its CSS reacts to. */
+export interface StylingHook {
+	slot: string;
+	states: string[];
 }
