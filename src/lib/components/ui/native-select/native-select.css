@@ -24,7 +24,7 @@
 		}
 
 		&:has(> [data-slot='native-select']:disabled) {
-			opacity: 0.5;
+			opacity: var(--disabled-opacity, 0.5);
 		}
 	}
 

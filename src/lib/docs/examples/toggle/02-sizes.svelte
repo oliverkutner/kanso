@@ -1,5 +1,8 @@
 <script module lang="ts">
-	export const meta = { title: 'Sizes', description: 'sm, default, and lg via data-size.' };
+	export const meta = {
+		title: 'Sizes',
+		description: 'Small, default and large, set with data-size.'
+	};
 </script>
 
 <script lang="ts">

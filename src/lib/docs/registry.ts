@@ -74,7 +74,7 @@ export const COMPONENTS: ComponentDoc[] = [
   <Alert.Description>Missing required environment variable.</Alert.Description>
 </Alert.Root>`,
 		aiNotes:
-			'Renders role="alert" so assistive technology and agents read urgent notices immediately.'
+			'Renders role="alert" so assistive technology and agents read urgent notices immediately. Put a Lucide icon as the first child, with no wrapper or size classes: the alert gives it its own column.'
 	},
 	{
 		slug: 'alert-dialog',

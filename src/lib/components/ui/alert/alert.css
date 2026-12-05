@@ -30,6 +30,26 @@
 			border-color: color-mix(in oklab, var(--alert-tone) 45%, var(--border));
 			color: var(--alert-tone);
 		}
+
+		/* A leading icon gets its own column; title, description and actions line up beside it. */
+		&:has(> svg) {
+			display: grid;
+			grid-template-columns: 1rem minmax(0, 1fr);
+			column-gap: calc(var(--spacing-unit) * 2.5);
+			row-gap: calc(var(--spacing-unit) * 1);
+			align-items: start;
+
+			& > svg {
+				grid-row: span 2;
+				width: 1rem;
+				height: 1rem;
+				margin-top: 0.125rem;
+			}
+
+			& > :not(svg) {
+				grid-column: 2;
+			}
+		}
 	}
 
 	[data-slot='alert-title'] {

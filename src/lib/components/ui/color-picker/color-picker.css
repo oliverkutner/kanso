@@ -29,7 +29,7 @@
 		touch-action: none;
 
 		&[data-disabled] {
-			opacity: 0.5;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 	}
@@ -54,7 +54,7 @@
 		}
 
 		&[data-disabled] {
-			opacity: 0.5;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 	}

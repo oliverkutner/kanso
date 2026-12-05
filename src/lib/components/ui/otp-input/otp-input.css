@@ -9,7 +9,7 @@
 		gap: calc(var(--spacing-unit) * 2);
 
 		&[data-disabled] {
-			opacity: 0.5;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 	}

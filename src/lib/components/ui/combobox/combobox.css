@@ -42,7 +42,7 @@
 		}
 
 		&:is([data-disabled], :disabled) {
-			opacity: 0.5;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 	}
@@ -96,7 +96,7 @@
 		}
 
 		&[data-disabled] {
-			opacity: 0.45;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 	}
