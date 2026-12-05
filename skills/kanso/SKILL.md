@@ -48,7 +48,7 @@ Kanso is a CSS-first, zero-radius monochrome UI kit for Svelte 5, SvelteKit 3, a
 
 ## Utilities
 
-- `#lib/form.js`: `fieldProps`, `textControlProps`, `selectControlProps` for `@formisch/svelte` + `valibot`.
+- `#lib/form.js`: `fieldProps`, `textControlProps`, `selectControlProps`, `radioGroupControlProps`, `checkedControlProps`, `checkboxGroupControlProps`, `numberControlProps`, `dateControlProps` for `@formisch/svelte` + `valibot`. Spread `fieldProps(field)` on `Field.Root` and the matching helper on the control; show `<Field.Error match>{field.errors[0]}</Field.Error>`. Guide: /docs/forms.
 - `#lib/shortcuts.js`: `useShortcut`, `useShortcutHint`, `formatShortcut`, `registerShortcut`.
 - `#lib/async-options.js`: `useAsyncOptions`, `createAsyncOptions`.
 - `#lib/utils.js`: `WithElementRef`, `Styled`, `copyToClipboard`, `formatBytes`, `debounce`.

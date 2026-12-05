@@ -18,6 +18,7 @@
 					| '/docs/installation'
 					| '/docs/theming'
 					| '/docs/utilities'
+					| '/docs/forms'
 					| '/docs/agents'
 					| '/docs/benchmarks';
 		  }

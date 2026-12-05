@@ -22,8 +22,9 @@
 		},
 		{
 			file: 'form',
-			summary: 'Spreads @formisch/svelte field state onto Kanso fields and controls.',
-			exports: 'fieldProps, textControlProps, selectControlProps'
+			summary: 'Spreads @formisch/svelte field state onto Kanso fields and controls. See Forms.',
+			exports:
+				'fieldProps, textControlProps, selectControlProps, radioGroupControlProps, checkedControlProps, checkboxGroupControlProps, numberControlProps, dateControlProps'
 		},
 		{
 			file: 'shortcuts',
@@ -167,7 +168,7 @@
 				<DocsPageActions
 					markdown={pageMarkdown}
 					prev={{ label: 'Theming', route: '/docs/theming' }}
-					next={{ label: 'AI & Agents', route: '/docs/agents' }}
+					next={{ label: 'Forms', route: '/docs/forms' }}
 				/>
 			</div>
 			<p class="text-base leading-relaxed text-muted-foreground">

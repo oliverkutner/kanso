@@ -26,6 +26,7 @@ export const DOC_SECTIONS = [
 	{ title: 'Installation', href: '/docs/installation' },
 	{ title: 'Theming', href: '/docs/theming' },
 	{ title: 'Utilities', href: '/docs/utilities' },
+	{ title: 'Forms', href: '/docs/forms' },
 	{ title: 'AI & Agents', href: '/docs/agents' },
 	{ title: 'Benchmarks', href: '/docs/benchmarks' },
 	{ title: 'llms.txt', href: '/llms.txt' }

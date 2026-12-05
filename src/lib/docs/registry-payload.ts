@@ -157,6 +157,8 @@ export function buildLlmsFullText(
 	const sections = [
 		rawSkillMd.trim(),
 		'',
+		'Forms guide (Formisch + Valibot, one example per control, server validation, arrays, remote form()): /docs/forms',
+		'',
 		'---',
 		'',
 		`# Full Component Reference (${COMPONENTS.length} Components)`,

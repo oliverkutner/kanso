@@ -56,6 +56,7 @@
 		{ label: 'Installation', href: '/docs/installation' },
 		{ label: 'Theming', href: '/docs/theming' },
 		{ label: 'Utilities', href: '/docs/utilities' },
+		{ label: 'Forms', href: '/docs/forms' },
 		{ label: 'AI & Agents', href: '/docs/agents' },
 		{ label: 'Benchmarks', href: '/docs/benchmarks' }
 	] as const;

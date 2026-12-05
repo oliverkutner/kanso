@@ -122,7 +122,7 @@ ${agentFiles.map((f) => `- [${f.name}](${f.href}): ${f.text}`).join('\n')}`;
 				<h1 class="text-3xl font-semibold tracking-tight">AI & Agents</h1>
 				<DocsPageActions
 					markdown={pageMarkdown}
-					prev={{ label: 'Utilities', route: '/docs/utilities' }}
+					prev={{ label: 'Forms', route: '/docs/forms' }}
 					next={{ label: 'Benchmarks', route: '/docs/benchmarks' }}
 				/>
 			</div>
