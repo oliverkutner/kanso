@@ -140,7 +140,7 @@ export const COMPONENTS: ComponentDoc[] = [
   </Autocomplete.Content>
 </Autocomplete.Root>`,
 		aiNotes:
-			'Use Autocomplete for free-text suggestions; use Combobox when values must match an option.'
+			'Use Autocomplete for free-text suggestions; use Combobox when values must match an option. Put Input, Clear and Trigger in one <div> (not a Field): the input keeps room for whichever buttons are mounted. Clear and Trigger draw their own X and chevron when left empty.'
 	},
 	{
 		slug: 'avatar',
@@ -460,7 +460,7 @@ export const COMPONENTS: ComponentDoc[] = [
   </Combobox.Content>
 </Combobox.Root>`,
 		aiNotes:
-			'Name the input with Combobox.Label or aria-label so agents can search and select via setValue.'
+			'Name the input with Combobox.Label or aria-label so agents can search and select via setValue. Put Input, Clear and Trigger in one <div> (not a Field): the input keeps room for whichever buttons are mounted. Clear and Trigger draw their own X and chevron when left empty.'
 	},
 	{
 		slug: 'command',
@@ -1094,7 +1094,8 @@ export const COMPONENTS: ComponentDoc[] = [
     <Popover.Close data-variant="default">Close</Popover.Close>
   </Popover.Content>
 </Popover.Root>`,
-		aiNotes: 'Uses Popover.Title to name the dialog region for screen readers and agents.'
+		aiNotes:
+			'Uses Popover.Title to name the dialog region for screen readers and agents. An Arrow makes the panel stop clipping, so put scrolling on an inner element if the body can overflow.'
 	},
 	{
 		slug: 'progress',
@@ -1256,7 +1257,7 @@ export const COMPONENTS: ComponentDoc[] = [
   </Select.Content>
 </Select.Root>`,
 		aiNotes:
-			'Pass items on Select.Root so SSR and agent.snapshot() know labels before the popup opens.'
+			"Pass items on Select.Root so SSR and agent.snapshot() know labels before the popup opens. Select.Clear goes beside the trigger, never inside it: wrap Trigger and Clear in a <div> and the CSS draws Clear over the trigger's end. Scroll arrows go inside Select.List; the list then scrolls instead of the panel."
 	},
 	{
 		slug: 'separator',

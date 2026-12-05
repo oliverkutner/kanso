@@ -1,7 +1,8 @@
 <script module lang="ts">
 	export const meta = {
 		title: 'Links with Descriptions',
-		description: 'A two-column panel of described links, the usual product or docs menu.'
+		description:
+			'A two-column panel of described links, the usual product or docs menu. The indicator bar slides under the open trigger.'
 	};
 </script>
 
@@ -37,5 +38,6 @@
 			<NavigationMenu.Link href={resolve('/docs/components')}>Components</NavigationMenu.Link>
 		</NavigationMenu.Item>
 	</NavigationMenu.List>
+	<NavigationMenu.Indicator />
 	<NavigationMenu.Viewport />
 </NavigationMenu.Root>

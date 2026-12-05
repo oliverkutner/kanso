@@ -141,6 +141,39 @@
 		justify-content: center;
 	}
 
+	/* A bar under the open trigger, or the current page's link; ui-sdk measures the item. */
+	[data-slot='navigation-menu-indicator'] {
+		position: absolute;
+		bottom: calc(var(--active-item-bottom) - var(--spacing-unit) * 1);
+		left: var(--active-item-left);
+		width: var(--active-item-width);
+		height: 2px;
+		border-radius: calc(var(--radius) * 999);
+		background-color: var(--foreground);
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			left 200ms ease,
+			width 200ms ease,
+			opacity 140ms ease;
+
+		&[data-visible] {
+			opacity: 1;
+		}
+
+		&[data-orientation='vertical'] {
+			top: var(--active-item-top);
+			bottom: auto;
+			left: calc(var(--active-item-left) - var(--spacing-unit) * 1);
+			width: 2px;
+			height: var(--active-item-height);
+			transition:
+				top 200ms ease,
+				height 200ms ease,
+				opacity 140ms ease;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		[data-slot='navigation-menu-trigger'],
 		[data-slot='navigation-menu-trigger']::after,

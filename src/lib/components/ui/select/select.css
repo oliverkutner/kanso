@@ -187,6 +187,178 @@
 		background-color: var(--border);
 	}
 
+	/* Clear sits beside the trigger, since a button can't hold a button. Wrap the two in an
+	   element: Clear is drawn over the trigger's end, just before the chevron, which moves
+	   over to leave it room. */
+	:not([data-slot='field']):has(> [data-slot='select-trigger'] + [data-slot='select-clear']) {
+		display: flex;
+		align-items: center;
+
+		& > [data-slot='select-trigger'] {
+			flex: 1;
+
+			&::after,
+			& > svg:last-child {
+				margin-inline-start: calc(var(--spacing-unit) * 7);
+			}
+		}
+	}
+
+	[data-slot='select-clear'] {
+		position: relative;
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--spacing-unit) * 7);
+		height: calc(var(--spacing-unit) * 7);
+		/* Back over the trigger by the chevron, its padding and a little air; the end margin
+		   gives that space back so the row keeps its width. */
+		margin-inline: calc(var(--spacing-unit) * -14) calc(var(--spacing-unit) * 7);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--muted-foreground);
+		cursor: pointer;
+
+		&[hidden] {
+			display: none;
+		}
+
+		& > svg {
+			width: 0.875rem;
+			height: 0.875rem;
+		}
+
+		&:not(:has(> svg))::after {
+			content: '';
+			width: 0.875rem;
+			height: 0.875rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+		}
+
+		&:hover:not([data-disabled]) {
+			color: var(--foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+
+		&[data-disabled] {
+			opacity: var(--disabled-opacity, 0.5);
+			cursor: not-allowed;
+		}
+	}
+
+	/* Shown only while the list can scroll their way; they stick to the list's edges. */
+	:is([data-slot='select-scroll-up-arrow'], [data-slot='select-scroll-down-arrow']) {
+		position: sticky;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: calc(var(--spacing-unit) * 6);
+		background-color: var(--popover);
+		color: var(--muted-foreground);
+		cursor: default;
+
+		&[hidden] {
+			display: none;
+		}
+
+		& > svg {
+			width: 1rem;
+			height: 1rem;
+		}
+
+		&:not(:has(> svg))::before {
+			content: '';
+			width: 1rem;
+			height: 1rem;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+		}
+	}
+
+	[data-slot='select-scroll-up-arrow'] {
+		top: 0;
+
+		&::before {
+			rotate: 180deg;
+		}
+	}
+
+	[data-slot='select-scroll-down-arrow'] {
+		bottom: 0;
+	}
+
+	[data-slot='select-empty']:not(:empty) {
+		padding: calc(var(--spacing-unit) * 4) calc(var(--spacing-unit) * 2.5);
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+		text-align: center;
+	}
+
+	/* With an arrow (or scroll arrows) the list scrolls instead of the panel: ui-sdk watches the
+	   list's scroll position, and the panel must not clip the arrow. */
+	[data-slot='select-content']:has(
+		> [data-slot='select-arrow'],
+		> [data-slot='select-list']
+			> :is([data-slot='select-scroll-up-arrow'], [data-slot='select-scroll-down-arrow'])
+	) {
+		display: flex;
+		flex-direction: column;
+		overflow: visible;
+
+		& > [data-slot='select-list'] {
+			min-height: 0;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+		}
+	}
+
+	/* A turned square on the edge that faces the input; ui-sdk places it and sets data-side. */
+	[data-slot='select-arrow'] {
+		--arrow-size: 0.625rem;
+		--arrow-edge: calc(var(--arrow-size) / -2 - var(--border-width));
+		width: var(--arrow-size);
+		height: var(--arrow-size);
+		border: var(--border-width) solid var(--border);
+		background-color: inherit;
+		rotate: 45deg;
+		pointer-events: none;
+
+		&[data-side='bottom'] {
+			top: var(--arrow-edge);
+			border-right-color: transparent;
+			border-bottom-color: transparent;
+		}
+
+		&[data-side='top'] {
+			bottom: var(--arrow-edge);
+			border-left-color: transparent;
+			border-top-color: transparent;
+		}
+
+		&[data-side='right'] {
+			left: var(--arrow-edge);
+			border-top-color: transparent;
+			border-right-color: transparent;
+		}
+
+		&[data-side='left'] {
+			right: var(--arrow-edge);
+			border-bottom-color: transparent;
+			border-left-color: transparent;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		[data-slot='select-content'] {
 			transition: none;

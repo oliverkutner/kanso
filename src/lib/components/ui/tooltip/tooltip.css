@@ -61,6 +61,38 @@
 		}
 	}
 
+	/* The arrow is a turned square on the edge that faces the trigger. ui-sdk places it along
+	   that edge and sets data-side; the panel stops clipping so the point can show. */
+	[data-slot='tooltip-content']:has(> [data-slot='tooltip-arrow']) {
+		overflow: visible;
+	}
+
+	[data-slot='tooltip-arrow'] {
+		--arrow-size: 0.625rem;
+		--arrow-edge: calc(var(--arrow-size) / -2);
+		width: var(--arrow-size);
+		height: var(--arrow-size);
+		background-color: inherit;
+		rotate: 45deg;
+		pointer-events: none;
+
+		&[data-side='bottom'] {
+			top: var(--arrow-edge);
+		}
+
+		&[data-side='top'] {
+			bottom: var(--arrow-edge);
+		}
+
+		&[data-side='right'] {
+			left: var(--arrow-edge);
+		}
+
+		&[data-side='left'] {
+			right: var(--arrow-edge);
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		[data-slot='tooltip-content'] {
 			transition: none;

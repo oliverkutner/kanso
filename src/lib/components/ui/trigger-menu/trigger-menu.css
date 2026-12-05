@@ -96,6 +96,22 @@
 		color: var(--muted-foreground);
 	}
 
+	/* Ghost text for the arguments still to type; ui-sdk puts it at the caret. */
+	[data-slot='trigger-menu-hint'] {
+		color: var(--muted-foreground);
+		font: inherit;
+		white-space: pre;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	[data-slot='trigger-menu-separator'] {
+		height: var(--border-width);
+		margin-inline: calc(var(--spacing-unit) * -1);
+		margin-block: calc(var(--spacing-unit) * 1);
+		background-color: var(--border);
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		[data-slot='trigger-menu-input'],
 		[data-slot='trigger-menu-content'] {

@@ -1,8 +1,8 @@
 <script module lang="ts">
 	export const meta = {
-		title: 'Rotate and Flip',
+		title: 'Zoom, Rotate and Flip',
 		description:
-			'The crop turns with the image, so it keeps the same part of the photo. R rotates from the keyboard.'
+			'Zoom is a range input under the photo. The crop turns with the image, so it keeps the same part of the photo; R rotates from the keyboard.'
 	};
 </script>
 
@@ -27,6 +27,7 @@
 			<ImageCropper.Handle position="sw" />
 			<ImageCropper.Handle position="se" />
 		</ImageCropper.Viewport>
+		<ImageCropper.Zoom aria-label="Zoom" />
 		<div class="flex gap-2">
 			<ImageCropper.Rotate data-variant="outline" data-size="sm">
 				<RotateCwIcon aria-hidden="true" />
