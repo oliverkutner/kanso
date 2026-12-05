@@ -30,7 +30,9 @@
 		}
 	}
 
+	/* Grows when a Field stretches the group, so the buttons stay at its ends. */
 	[data-slot='number-input-control'] {
+		flex: 1 0 auto;
 		width: 5.5rem;
 		min-width: 0;
 		padding-inline: calc(var(--spacing-unit) * 3);
