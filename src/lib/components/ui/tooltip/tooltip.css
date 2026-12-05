@@ -3,14 +3,15 @@
 @layer ui-sdk, theme, base, components, utilities;
 
 @layer components {
-	/* With data-variant or data-size the trigger takes the button recipe instead (button.css). */
+	/* With data-variant or data-size the trigger takes the button recipe instead (button.css).
+	   Bare, it keeps Button's default measurements, so the two line up side by side. */
 	[data-slot='tooltip-trigger']:where(:not([data-variant], [data-size])) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: calc(var(--spacing-unit) * 1.5);
+		gap: calc(var(--spacing-unit) * 2);
 		height: calc(var(--spacing-unit) * 9);
-		padding-inline: calc(var(--spacing-unit) * 3.5);
+		padding-inline: calc(var(--spacing-unit) * 4);
 		border: var(--border-width) solid var(--border);
 		border-radius: var(--radius-md);
 		background-color: var(--background);
@@ -18,6 +19,7 @@
 		font-family: inherit;
 		font-size: 0.875rem;
 		font-weight: 500;
+		line-height: 1;
 		cursor: pointer;
 
 		& svg {

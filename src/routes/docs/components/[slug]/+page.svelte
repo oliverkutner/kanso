@@ -258,7 +258,9 @@
 				{/if}
 				{#if data.doc.variants?.length}
 					<div class="flex flex-wrap items-center gap-2">
-						<span class="mr-1 font-mono text-xs text-muted-foreground">data-variant</span>
+						<span class="mr-1 font-mono text-xs text-muted-foreground">
+							data-variant{#if data.doc.variantsOn?.length}{` on ${data.doc.variantsOn.join(', ')}`}{/if}
+						</span>
 						{#each data.doc.variants as v (v)}
 							<Badge data-variant="outline" class="font-mono">{v}</Badge>
 						{/each}
@@ -266,7 +268,9 @@
 				{/if}
 				{#if data.doc.sizes?.length}
 					<div class="flex flex-wrap items-center gap-2">
-						<span class="mr-1 font-mono text-xs text-muted-foreground">data-size</span>
+						<span class="mr-1 font-mono text-xs text-muted-foreground">
+							data-size{#if data.doc.sizesOn?.length}{` on ${data.doc.sizesOn.join(', ')}`}{/if}
+						</span>
 						{#each data.doc.sizes as s (s)}
 							<Badge data-variant="outline" class="font-mono">{s}</Badge>
 						{/each}

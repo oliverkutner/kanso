@@ -1,54 +1,68 @@
-# sv
+# Kanso
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Kanso (簡素) means simplicity. It is a set of Svelte 5 components you copy into your project:
+behavior from [@ui-sdk/svelte](https://ui-sdk.dev), styles in plain CSS layers, and one typed
+style API your coding agent can't get wrong.
 
-## Creating a project
+- **Plain CSS, no merge runtime.** Component styles live in `@layer components`, so any Tailwind
+  class you add wins by the cascade. No `cn()`, tailwind-merge or tailwind-variants.
+- **Behavior you don't maintain.** Interactive parts are @ui-sdk/svelte, re-exported with a CSS file
+  next to them. Keyboard, focus, ARIA, `bind:` and right-to-left come from ui-sdk.
+- **One style API.** Components are styled only through `data-slot`, `data-variant` and
+  `data-size`, and the allowed values are typed.
+- **Readable by agents.** At runtime through `createAgent()` and WebMCP; at coding time through
+  `/llms.txt`, a Markdown version of every component page (`/docs/components/<name>.md`) and an
+  agent skill.
+- **Monochrome and square.** Neutral OKLCH tokens and `--radius: 0px` by default.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Use it in your project
 
-```sh
-# create a new project
-npx sv create my-app
+The CLI isn't on npm yet. Clone Kanso once and alias it:
+
+```bash
+git clone https://github.com/oliverkutner/kanso ~/kanso
+alias kanso="node ~/kanso/bin/kanso.mjs"
 ```
 
-To recreate this project with the same configuration:
+Then, in your SvelteKit project:
 
-```sh
-# recreate this project
-pnpm dlx sv@1.7.1 create --template minimal --types ts --add eslint prettier sveltekit-adapter="adapter:vercel" devtools="plugins:rolldown,vite,vitest" tailwindcss="plugins:none" storybook ai-tools="ide:claude-code,gemini+delivery:plugin+tools:mcp,svelte-code-writer,svelte-core-bestpractices,svelte-file-editor+mcpSetup:remote+agentsMd:yes+optInSkills:none" experimental="features:async,remoteFunctions,forkPreloads" --install pnpm kanso
+```bash
+pnpm add @ui-sdk/core @ui-sdk/svelte @lucide/svelte @fontsource-variable/inter @fontsource-variable/geist-mono
+kanso init                         # tokens, types, utils and the agent skill
+kanso add button dialog select     # copies each component, plus the CSS it shares
 ```
 
-## Adding features
+```svelte
+<script lang="ts">
+	import { Button } from '#lib/components/ui/button/index.js';
+</script>
 
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
+<Button data-variant="outline" data-size="sm">Save</Button>
 ```
 
-For example, to add Tailwind CSS:
+The docs site covers [installation](src/routes/docs/installation/+page.svelte), theming and every
+component with live examples.
 
-```sh
-npx sv add tailwindcss
+## Work on Kanso
+
+```bash
+pnpm install
+pnpm dev               # docs site on http://localhost:5173
+pnpm lint              # prettier + eslint
+pnpm check             # svelte-check
+pnpm test:registry     # every data-variant / data-size used matches the contract
+pnpm build
 ```
 
-## Developing
+| Path                                | What's there                                                   |
+| ----------------------------------- | -------------------------------------------------------------- |
+| `src/lib/components/ui/<name>/`     | One component: `index.ts`, its CSS, and any plain Svelte parts |
+| `src/lib/components/ui/contract.ts` | Allowed `data-variant` / `data-size` values per `data-slot`    |
+| `src/lib/docs/registry.ts`          | Docs metadata: description, files, usage, notes for agents     |
+| `src/lib/docs/examples/<name>/`     | Examples; `00-demo.svelte` is the page's preview               |
+| `bin/kanso.mjs`                     | The `kanso` CLI (`init`, `add`)                                |
+| `benchmarks/`                       | Size and runtime comparisons with shadcn-svelte and daisyUI    |
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## License
 
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
+[MIT](LICENSE)

@@ -11,6 +11,10 @@ export interface ComponentDoc {
 	files: string[];
 	variants?: string[];
 	sizes?: string[];
+	/* The data-slots that take variants / sizes, when it isn't the component's root
+	   (Dialog's values belong to its trigger and close buttons). */
+	variantsOn?: string[];
+	sizesOn?: string[];
 	usage: string;
 	aiNotes: string;
 }
@@ -74,7 +78,7 @@ export const COMPONENTS: ComponentDoc[] = [
   <Alert.Description>Missing required environment variable.</Alert.Description>
 </Alert.Root>`,
 		aiNotes:
-			'Renders role="alert" so assistive technology and agents read urgent notices immediately. Put a Lucide icon as the first child, with no wrapper or size classes: the alert gives it its own column.'
+			'destructive and warning render role="alert", so screen readers read them at once; the other variants render role="status", announced without interrupting. Pass role to override. Put a Lucide icon as the first child, with no wrapper or size classes: the alert gives it its own column.'
 	},
 	{
 		slug: 'alert-dialog',
@@ -89,7 +93,9 @@ export const COMPONENTS: ComponentDoc[] = [
 			'dialog/dialog.css'
 		],
 		variants: [...SLOT_CONTRACT['dialog-trigger'].variants],
+		variantsOn: ['alert-dialog-trigger', 'alert-dialog-close'],
 		sizes: [...SLOT_CONTRACT['dialog-trigger'].sizes],
+		sizesOn: ['alert-dialog-trigger', 'alert-dialog-close'],
 		usage: `<script lang="ts">
   import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
 </script>
@@ -537,7 +543,9 @@ export const COMPONENTS: ComponentDoc[] = [
 			'dialog/index.ts'
 		],
 		variants: [...SLOT_CONTRACT['dialog-trigger'].variants],
+		variantsOn: ['dialog-trigger', 'dialog-close'],
 		sizes: [...SLOT_CONTRACT['dialog-trigger'].sizes],
+		sizesOn: ['dialog-trigger', 'dialog-close'],
 		usage: `<script lang="ts">
   import * as Dialog from '#lib/components/ui/dialog/index.js';
 </script>
@@ -569,7 +577,9 @@ export const COMPONENTS: ComponentDoc[] = [
 			'drawer/index.ts'
 		],
 		variants: [...SLOT_CONTRACT['drawer-trigger'].variants],
+		variantsOn: ['drawer-trigger', 'drawer-close'],
 		sizes: [...SLOT_CONTRACT['drawer-trigger'].sizes],
+		sizesOn: ['drawer-trigger', 'drawer-close'],
 		usage: `<script lang="ts">
   import * as Drawer from '#lib/components/ui/drawer/index.js';
 </script>
@@ -669,6 +679,7 @@ export const COMPONENTS: ComponentDoc[] = [
 			'empty/index.ts'
 		],
 		variants: [...SLOT_CONTRACT['empty-media'].variants],
+		variantsOn: ['empty-media'],
 		usage: `<script lang="ts">
   import { Button } from '#lib/components/ui/button/index.js';
   import * as Empty from '#lib/components/ui/empty/index.js';
@@ -885,6 +896,7 @@ export const COMPONENTS: ComponentDoc[] = [
 		uiSdkEntry: '@ui-sdk/svelte/meter',
 		files: ['meter/meter.css', 'meter/index.ts'],
 		variants: [...SLOT_CONTRACT['meter-indicator'].variants],
+		variantsOn: ['meter-indicator'],
 		usage: `<script lang="ts">
   import * as Meter from '#lib/components/ui/meter/index.js';
 </script>
@@ -1270,6 +1282,7 @@ export const COMPONENTS: ComponentDoc[] = [
 		],
 		variants: [...SLOT_CONTRACT.sidebar.variants],
 		sizes: [...SLOT_CONTRACT['sidebar-menu-button'].sizes],
+		sizesOn: ['sidebar-menu-button'],
 		usage: `<script lang="ts">
   import * as Sidebar from '#lib/components/ui/sidebar/index.js';
   import HouseIcon from '@lucide/svelte/icons/house';
@@ -1681,6 +1694,10 @@ export function allComponentsToMarkdown(): string {
 	return lines.join('\n');
 }
 
+/* " on `dialog-trigger`, `dialog-close`" when the values belong to parts, not the root. */
+const on = (slots?: string[]) =>
+	slots?.length ? ` on ${slots.map((slot) => `\`${slot}\``).join(', ')}` : '';
+
 export function componentToMarkdown(
 	doc: ComponentDoc,
 	examples: readonly { title: string; description: string; code: string }[] = [],
@@ -1696,10 +1713,10 @@ export function componentToMarkdown(
 		`- Files: ${doc.files.map((f) => `src/lib/components/ui/${f}`).join(', ')}`
 	];
 	if (doc.variants?.length) {
-		lines.push(`- Variants (\`data-variant\`): ${doc.variants.join(', ')}`);
+		lines.push(`- Variants (\`data-variant\`${on(doc.variantsOn)}): ${doc.variants.join(', ')}`);
 	}
 	if (doc.sizes?.length) {
-		lines.push(`- Sizes (\`data-size\`): ${doc.sizes.join(', ')}`);
+		lines.push(`- Sizes (\`data-size\`${on(doc.sizesOn)}): ${doc.sizes.join(', ')}`);
 	}
 	lines.push('', '## Usage', '', '```svelte', doc.usage, '```');
 	for (const tree of uiSdk?.composition ?? []) {

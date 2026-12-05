@@ -37,6 +37,8 @@ export interface RegistryItemPayload {
 	registryDependencies: string[];
 	variants?: string[];
 	sizes?: string[];
+	variantsOn?: string[];
+	sizesOn?: string[];
 	aiNotes: string;
 	usage: string;
 	files: RegistryFile[];
@@ -100,6 +102,8 @@ export function buildRegistryItem(slug: string): RegistryItemPayload | undefined
 		registryDependencies: getRegistryDependencies(doc),
 		variants: doc.variants,
 		sizes: doc.sizes,
+		variantsOn: doc.variantsOn,
+		sizesOn: doc.sizesOn,
 		aiNotes: doc.aiNotes,
 		usage: doc.usage,
 		files
@@ -137,6 +141,8 @@ export function buildRegistryIndex() {
 			registryDependencies: getRegistryDependencies(doc),
 			variants: doc.variants,
 			sizes: doc.sizes,
+			variantsOn: doc.variantsOn,
+			sizesOn: doc.sizesOn,
 			files: doc.files.map((f) => `src/lib/components/ui/${f}`),
 			url: `/r/${doc.slug}.json`
 		}))
