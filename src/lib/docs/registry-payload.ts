@@ -55,7 +55,9 @@ const REGISTRY_DEPS: Record<string, string[]> = {
 	'date-picker': ['calendar'],
 	menubar: ['dropdown-menu'],
 	'dropdown-menu': ['button'],
-	'time-input': ['date-input']
+	'time-input': ['date-input'],
+	/* Phones get the Drawer; its Trigger is a Button. */
+	sidebar: ['drawer', 'button', 'collapsible']
 };
 
 function getNpmDependencies(doc: ComponentDoc): string[] {

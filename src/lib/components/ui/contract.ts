@@ -34,6 +34,8 @@ export const SLOT_CONTRACT = {
 	'native-select': { variants: [], sizes: ['default', 'sm', 'lg'] },
 	'popover-trigger': BUTTON,
 	'popover-close': BUTTON,
+	sidebar: { variants: ['default', 'floating', 'inset'], sizes: [] },
+	'sidebar-menu-button': { variants: ['default', 'outline'], sizes: ['default', 'sm', 'lg'] },
 	'select-trigger': { variants: [], sizes: ['default', 'sm', 'lg'] },
 	spinner: { variants: [], sizes: ['default', 'sm', 'lg'] },
 	'tabs-list': { variants: ['default', 'underline'], sizes: [] },

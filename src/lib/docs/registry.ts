@@ -1273,6 +1273,62 @@ export const COMPONENTS: ComponentDoc[] = [
 		aiNotes: 'Pass orientation="vertical" for inline dividers.'
 	},
 	{
+		slug: 'sidebar',
+		name: 'Sidebar',
+		description:
+			'A collapsible app-shell sidebar: an icon rail or off-canvas column on desktop, a Drawer on phones.',
+		kind: 'presentational',
+		isNew: true,
+		files: [
+			'sidebar/sidebar.css',
+			'sidebar/context.svelte.ts',
+			'sidebar/sidebar-provider.svelte',
+			'sidebar/sidebar.svelte',
+			'sidebar/sidebar-header.svelte',
+			'sidebar/sidebar-content.svelte',
+			'sidebar/sidebar-footer.svelte',
+			'sidebar/sidebar-group.svelte',
+			'sidebar/sidebar-group-label.svelte',
+			'sidebar/sidebar-menu.svelte',
+			'sidebar/sidebar-menu-item.svelte',
+			'sidebar/sidebar-menu-button.svelte',
+			'sidebar/sidebar-trigger.svelte',
+			'sidebar/sidebar-inset.svelte',
+			'sidebar/index.ts'
+		],
+		variants: [...SLOT_CONTRACT.sidebar.variants],
+		sizes: [...SLOT_CONTRACT['sidebar-menu-button'].sizes],
+		usage: `<script lang="ts">
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+  import HouseIcon from '@lucide/svelte/icons/house';
+</script>
+
+<Sidebar.Provider>
+  <Sidebar.Root collapsible="icon">
+    <Sidebar.Header>Acme</Sidebar.Header>
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Platform</Sidebar.GroupLabel>
+        <Sidebar.Menu>
+          <Sidebar.MenuItem>
+            <Sidebar.MenuButton href="/" isActive>
+              <HouseIcon aria-hidden="true" />
+              <span>Home</span>
+            </Sidebar.MenuButton>
+          </Sidebar.MenuItem>
+        </Sidebar.Menu>
+      </Sidebar.Group>
+    </Sidebar.Content>
+    <Sidebar.Footer>Signed in as Ada</Sidebar.Footer>
+  </Sidebar.Root>
+  <Sidebar.Inset>
+    <header><Sidebar.Trigger /></header>
+  </Sidebar.Inset>
+</Sidebar.Provider>`,
+		aiNotes:
+			'Sidebar.Trigger reports aria-expanded and aria-controls; Cmd/Ctrl+B toggles it (keyboardShortcut={false} turns that off). Below 768px Sidebar.Root renders as a left or right Drawer; use useSidebar().openMobile to close it after navigating. Put the label of every MenuButton in a <span> so the icon rail keeps its accessible name.'
+	},
+	{
 		slug: 'skeleton',
 		name: 'Skeleton',
 		description: 'Placeholder block shown while asynchronous content is loading.',

@@ -24,7 +24,11 @@
 			shadcn: 'Aspect Ratio, Typography',
 			kanso: 'Tailwind utilities such as aspect-video and text-sm'
 		},
-		{ shadcn: 'Sidebar', kanso: 'Not yet — use the dashboard block layout' }
+		{
+			shadcn: 'Sidebar',
+			kanso: 'Sidebar — same parts; collapsible="offcanvas | icon", a Drawer on phones',
+			slug: 'sidebar'
+		}
 	];
 
 	const newComponents = getNewComponents();

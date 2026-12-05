@@ -1,0 +1,315 @@
+/* The full layer order, repeated in every component file: whichever stylesheet
+   loads first fixes the order, so Tailwind's reset can never outrank components. */
+@layer ui-sdk, theme, base, components, utilities;
+
+@layer components {
+	[data-slot='sidebar-provider'] {
+		--sidebar-width: 16rem;
+		--sidebar-width-icon: calc(var(--spacing-unit) * 12);
+		--sidebar-width-mobile: 18rem;
+		--sidebar-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+		display: flex;
+		width: 100%;
+		min-height: 100svh;
+
+		&:has(> [data-slot='sidebar'][data-variant='inset']) {
+			background-color: var(--sidebar);
+		}
+	}
+
+	/* The desktop column. Sticky and capped at the viewport, so a long page scrolls past it. */
+	[data-slot='sidebar'] {
+		position: sticky;
+		top: 0;
+		display: flex;
+		flex-shrink: 0;
+		width: var(--sidebar-width);
+		max-height: 100svh;
+		overflow: hidden;
+		border-inline-end: var(--border-width) solid var(--sidebar-border);
+		background-color: var(--sidebar);
+		color: var(--sidebar-foreground);
+		transition:
+			width 200ms var(--sidebar-ease),
+			padding 200ms var(--sidebar-ease),
+			border-color 200ms ease;
+
+		&[data-side='right'] {
+			order: 1;
+			justify-content: flex-end;
+			border-inline-end: 0;
+			border-inline-start: var(--border-width) solid var(--sidebar-border);
+		}
+
+		&[data-collapsible='offcanvas'][data-state='collapsed'] {
+			width: 0;
+			border-inline-width: 0;
+		}
+
+		&[data-collapsible='icon'][data-state='collapsed'] {
+			width: var(--sidebar-width-icon);
+		}
+
+		&[data-variant='floating'],
+		&[data-variant='inset'] {
+			border: 0;
+			background-color: transparent;
+			padding: calc(var(--spacing-unit) * 2);
+
+			&[data-collapsible='offcanvas'][data-state='collapsed'] {
+				padding: 0;
+			}
+
+			&[data-collapsible='icon'][data-state='collapsed'] {
+				width: calc(var(--sidebar-width-icon) + var(--spacing-unit) * 4);
+			}
+		}
+
+		&[data-variant='floating'] > [data-slot='sidebar-inner'] {
+			border: var(--border-width) solid var(--sidebar-border);
+			border-radius: var(--radius-lg);
+			background-color: var(--sidebar);
+			box-shadow: var(--shadow-popover);
+		}
+	}
+
+	/* Fixed width while offcanvas slides, so labels never reflow mid-animation. */
+	[data-slot='sidebar-inner'] {
+		display: flex;
+		flex-direction: column;
+		flex-shrink: 0;
+		width: var(--sidebar-width);
+		min-width: 0;
+		min-height: 0;
+
+		:is([data-collapsible='icon'], [data-collapsible='none']) > & {
+			flex: 1;
+			width: auto;
+		}
+
+		[data-slot='drawer-content'] > & {
+			flex: 1;
+			width: auto;
+		}
+	}
+
+	/* The mobile drawer: same parts, full height, sidebar colors. [data-side] outranks drawer.css's side widths. */
+	[data-slot='drawer-content'][data-sidebar='mobile'][data-side] {
+		gap: 0;
+		width: var(--sidebar-width-mobile, 18rem);
+		max-width: calc(100vw - 3rem);
+		padding: 0;
+		background-color: var(--sidebar);
+		color: var(--sidebar-foreground);
+	}
+
+	[data-slot='sidebar-header'],
+	[data-slot='sidebar-footer'] {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 2);
+		padding: calc(var(--spacing-unit) * 2);
+	}
+
+	[data-slot='sidebar-content'] {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-height: 0;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+
+		[data-collapsible='icon'][data-state='collapsed'] & {
+			overflow-y: hidden;
+		}
+	}
+
+	[data-slot='sidebar-group'] {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 1);
+		min-width: 0;
+		padding: calc(var(--spacing-unit) * 2);
+	}
+
+	[data-slot='sidebar-group-label'] {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 2);
+		height: calc(var(--spacing-unit) * 8);
+		padding-inline: calc(var(--spacing-unit) * 2);
+		color: var(--muted-foreground);
+		font-size: 0.75rem;
+		font-weight: 500;
+		white-space: nowrap;
+		transition:
+			margin 200ms var(--sidebar-ease),
+			opacity 200ms ease;
+
+		/* The rail has no room for labels: fold them away, keep the icons aligned. */
+		[data-collapsible='icon'][data-state='collapsed'] & {
+			margin-top: calc(var(--spacing-unit) * -8);
+			opacity: 0;
+		}
+
+		/* A Collapsible.Trigger inside the label takes the label's look, not the bordered default. */
+		& > [data-slot='collapsible-trigger'] {
+			flex: 1;
+			height: 100%;
+			margin-inline: calc(var(--spacing-unit) * -2);
+			padding-inline: calc(var(--spacing-unit) * 2);
+			border: 0;
+			border-radius: var(--radius-md);
+			background-color: transparent;
+			color: inherit;
+			font-size: inherit;
+			font-weight: inherit;
+		}
+	}
+
+	[data-slot='sidebar-menu'] {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--spacing-unit) * 1);
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	[data-slot='sidebar-menu-item'] {
+		position: relative;
+		min-width: 0;
+	}
+
+	[data-slot='sidebar-menu-button'] {
+		--smb-h: calc(var(--spacing-unit) * 8);
+
+		display: flex;
+		align-items: center;
+		gap: calc(var(--spacing-unit) * 2);
+		width: 100%;
+		height: var(--smb-h);
+		padding: calc(var(--spacing-unit) * 2);
+		overflow: hidden;
+		border: 0;
+		border-radius: var(--radius-md);
+		background-color: transparent;
+		color: inherit;
+		font-family: inherit;
+		font-size: 0.875rem;
+		line-height: 1.25;
+		text-align: start;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		outline: none;
+		transition:
+			width 200ms var(--sidebar-ease),
+			background-color 120ms ease;
+
+		&:hover:not(:disabled, [aria-disabled='true']) {
+			background-color: var(--accent);
+			color: var(--accent-foreground);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ring);
+			outline-offset: -2px;
+		}
+
+		&:disabled,
+		&[aria-disabled='true'] {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		&[data-active] {
+			background-color: var(--accent);
+			color: var(--accent-foreground);
+			font-weight: 500;
+		}
+
+		& > svg {
+			width: 1rem;
+			height: 1rem;
+			flex-shrink: 0;
+		}
+
+		& > span:last-child {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		&[data-variant='outline'] {
+			box-shadow: inset 0 0 0 var(--border-width) var(--sidebar-border);
+			background-color: var(--background);
+		}
+
+		&[data-size='sm'] {
+			--smb-h: calc(var(--spacing-unit) * 7);
+			font-size: 0.75rem;
+		}
+
+		&[data-size='lg'] {
+			--smb-h: calc(var(--spacing-unit) * 12);
+
+			& > svg {
+				width: 1.25rem;
+				height: 1.25rem;
+			}
+		}
+
+		/* On the icon rail every size becomes the same 32px square, so it fits the rail;
+		   the label stays in the DOM for the button's accessible name. */
+		[data-collapsible='icon'][data-state='collapsed'] & {
+			--smb-h: calc(var(--spacing-unit) * 8);
+			width: var(--smb-h);
+			padding: calc((var(--smb-h) - 1rem) / 2);
+		}
+
+		[data-collapsible='icon'][data-state='collapsed'] &[data-size='lg'] {
+			padding: calc((var(--smb-h) - 1.25rem) / 2);
+		}
+	}
+
+	[data-slot='sidebar-inset'] {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+		background-color: var(--background);
+
+		[data-slot='sidebar-provider']:has(> [data-slot='sidebar'][data-variant='inset']) > & {
+			margin: calc(var(--spacing-unit) * 2);
+			margin-inline-start: 0;
+			border: var(--border-width) solid var(--border);
+			border-radius: var(--radius-lg);
+		}
+	}
+
+	/* Before hydration (and with JS off) phones get no desktop column; the trigger opens the drawer. */
+	@media (max-width: 767px) {
+		[data-slot='sidebar']:not([data-collapsible='none']) {
+			display: none;
+		}
+
+		[data-slot='sidebar-provider']:has(> [data-slot='sidebar'][data-variant='inset'])
+			> [data-slot='sidebar-inset'] {
+			margin-inline-start: calc(var(--spacing-unit) * 2);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is(
+			[data-slot='sidebar'],
+			[data-slot='sidebar-group-label'],
+			[data-slot='sidebar-menu-button']
+		) {
+			transition: none;
+		}
+	}
+}
