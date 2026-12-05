@@ -9,7 +9,7 @@
 	import { createForm, Field as FormField, Form, setErrors } from '@formisch/svelte';
 	import * as v from 'valibot';
 	import { fieldProps, textControlProps } from '#lib/form.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton } from '#lib/components/ui/button/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import * as Input from '#lib/components/ui/input/index.js';
 
@@ -56,6 +56,6 @@
 		{/snippet}
 	</FormField>
 
-	<Button type="submit" pending={form.isSubmitting}>Claim username</Button>
+	<ActionButton type="submit" disabled={form.isSubmitting}>Claim username</ActionButton>
 	{#if claimed}<output class="text-sm text-muted-foreground">@{claimed} is yours.</output>{/if}
 </Form>

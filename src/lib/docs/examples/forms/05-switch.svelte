@@ -9,7 +9,7 @@
 	import { createForm, Field as FormField, Form } from '@formisch/svelte';
 	import * as v from 'valibot';
 	import { checkedControlProps, fieldProps } from '#lib/form.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton } from '#lib/components/ui/button/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import * as Switch from '#lib/components/ui/switch/index.js';
 
@@ -37,6 +37,6 @@
 		{/snippet}
 	</FormField>
 
-	<Button type="submit">Save</Button>
+	<ActionButton type="submit">Save security settings</ActionButton>
 	{#if saved}<output class="text-sm text-muted-foreground">Security settings saved.</output>{/if}
 </Form>

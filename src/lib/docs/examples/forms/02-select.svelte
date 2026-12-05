@@ -9,7 +9,7 @@
 	import { createForm, Field as FormField, Form } from '@formisch/svelte';
 	import * as v from 'valibot';
 	import { fieldProps, selectControlProps } from '#lib/form.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton } from '#lib/components/ui/button/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
 
@@ -54,6 +54,6 @@
 		{/snippet}
 	</FormField>
 
-	<Button type="submit">Deploy</Button>
+	<ActionButton type="submit">Deploy</ActionButton>
 	{#if chosen}<output class="text-sm text-muted-foreground">Deploying to {chosen}.</output>{/if}
 </Form>

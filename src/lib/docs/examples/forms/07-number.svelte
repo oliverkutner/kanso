@@ -10,7 +10,7 @@
 	import { createForm, Field as FormField, Form } from '@formisch/svelte';
 	import * as v from 'valibot';
 	import { fieldProps, numberControlProps } from '#lib/form.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton } from '#lib/components/ui/button/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import * as NumberInput from '#lib/components/ui/number-input/index.js';
 
@@ -48,6 +48,6 @@
 		{/snippet}
 	</FormField>
 
-	<Button type="submit">Update plan</Button>
+	<ActionButton type="submit">Update plan</ActionButton>
 	{#if seats !== null}<output class="text-sm text-muted-foreground">{seats} seats.</output>{/if}
 </Form>

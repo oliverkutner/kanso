@@ -9,7 +9,7 @@
 	import { createForm, Field as FormField, Form } from '@formisch/svelte';
 	import * as v from 'valibot';
 	import { checkedControlProps, fieldProps } from '#lib/form.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton } from '#lib/components/ui/button/index.js';
 	import * as Checkbox from '#lib/components/ui/checkbox/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 
@@ -59,6 +59,6 @@
 		{/snippet}
 	</FormField>
 
-	<Button type="submit">Continue</Button>
+	<ActionButton type="submit">Continue</ActionButton>
 	{#if result}<output class="font-mono text-xs text-muted-foreground">{result}</output>{/if}
 </Form>

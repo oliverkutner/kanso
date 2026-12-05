@@ -17,7 +17,7 @@
 	} from '@formisch/svelte';
 	import * as v from 'valibot';
 	import { fieldProps, textControlProps } from '#lib/form.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton } from '#lib/components/ui/button/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import * as Input from '#lib/components/ui/input/index.js';
 
@@ -70,7 +70,7 @@
 								</Field.Root>
 							{/snippet}
 						</FormField>
-						<Button
+						<ActionButton
 							type="button"
 							data-variant="ghost"
 							data-size="icon"
@@ -78,7 +78,7 @@
 							onclick={() => remove(form, { path: ['links'], at: index })}
 						>
 							<XIcon />
-						</Button>
+						</ActionButton>
 					</div>
 				{/each}
 				{#if fieldArray.errors}
@@ -89,15 +89,15 @@
 	</FieldArray>
 
 	<div class="flex flex-wrap gap-2">
-		<Button
+		<ActionButton
 			type="button"
 			data-variant="outline"
 			onclick={() =>
 				insert(form, { path: ['links'], initialInput: { label: '', url: 'https://' } })}
 		>
 			Add link
-		</Button>
-		<Button type="submit">Save links</Button>
+		</ActionButton>
+		<ActionButton type="submit">Save links</ActionButton>
 	</div>
 	{#if saved}<output class="text-sm text-muted-foreground">Saved {saved} links.</output>{/if}
 </Form>

@@ -9,7 +9,7 @@
 	import { createForm, Field as FormField, Form } from '@formisch/svelte';
 	import * as v from 'valibot';
 	import { dateControlProps, fieldProps } from '#lib/form.js';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import { ActionButton } from '#lib/components/ui/button/index.js';
 	import * as DateInput from '#lib/components/ui/date-input/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import * as TimeInput from '#lib/components/ui/time-input/index.js';
@@ -50,6 +50,6 @@
 		</FormField>
 	</div>
 
-	<Button type="submit">Book meeting</Button>
+	<ActionButton type="submit">Book meeting</ActionButton>
 	{#if booked}<output class="text-sm text-muted-foreground">Booked for {booked}.</output>{/if}
 </Form>
