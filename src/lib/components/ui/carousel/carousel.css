@@ -11,32 +11,41 @@
 		width: 100%;
 	}
 
+	/* The viewport is only the window the slides scroll in: slides bring their own surface (a Card,
+	   an image), so one-per-view and several-per-view look the same. */
 	[data-slot='carousel-viewport'] {
 		width: 100%;
+		min-width: 0;
 		overflow: hidden;
 		scrollbar-width: none;
-		border: var(--border-width) solid var(--border);
 		border-radius: var(--radius-md);
-		background-color: var(--card);
 
 		&::-webkit-scrollbar {
 			display: none;
 		}
 	}
 
+	/* --carousel-per-view sets how many slides show at once (1 by default) and --carousel-gap the
+	   space between them; each slide's basis takes the gaps out, as ui-sdk asks. */
 	[data-slot='carousel-content'] {
-		display: flex;
-		gap: 0;
+		--carousel-gap: calc(var(--spacing-unit) * 4);
+		display: var(--carousel-display, flex);
+		gap: var(--carousel-gap);
 
 		&[data-orientation='vertical'] {
 			flex-direction: column;
+			height: 100%;
 		}
 	}
 
 	[data-slot='carousel-item'] {
-		flex: 0 0 100%;
+		flex: 0 0
+			calc(
+				(100% - (var(--carousel-per-view, 1) - 1) * var(--carousel-gap)) /
+					var(--carousel-per-view, 1)
+			);
 		min-width: 0;
-		padding: calc(var(--spacing-unit) * 6);
+		min-height: 0;
 	}
 
 	:is(
@@ -72,7 +81,7 @@
 		}
 
 		&[data-disabled] {
-			opacity: 0.4;
+			opacity: var(--disabled-opacity, 0.5);
 			cursor: not-allowed;
 		}
 
@@ -97,10 +106,16 @@
 			}
 		}
 
-		&:has(> svg:only-child) {
+		&[aria-label]:has(> svg:only-child) {
 			width: calc(var(--spacing-unit) * 8);
 			padding: 0;
 		}
+	}
+
+	/* Icon-only means labelled: svg:only-child ignores text, so "icon + Pause" would match too. */
+	[data-slot='carousel-play-toggle'][aria-label]:has(> svg:only-child) {
+		width: calc(var(--spacing-unit) * 8);
+		padding: 0;
 	}
 
 	[data-slot='carousel-previous']:empty::before {

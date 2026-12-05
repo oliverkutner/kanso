@@ -32,7 +32,7 @@
 
 	[data-slot='table-footer'] {
 		border-top: var(--border-width) solid var(--border);
-		background-color: var(--muted);
+		background-color: color-mix(in oklch, var(--muted) 50%, transparent);
 		font-weight: 500;
 	}
 
@@ -40,12 +40,13 @@
 		border-bottom: var(--border-width) solid var(--border);
 		transition: background-color 120ms ease;
 
+		/* Accent, not muted: the header and footer already use muted, and a selection must stand out. */
 		&[data-state='selected'] {
-			background-color: var(--muted);
+			background-color: var(--accent);
 		}
 	}
 
-	[data-slot='table-body'] [data-slot='table-row']:hover {
+	[data-slot='table-body'] [data-slot='table-row']:hover:not([data-state='selected']) {
 		background-color: color-mix(in oklch, var(--muted) 65%, transparent);
 	}
 

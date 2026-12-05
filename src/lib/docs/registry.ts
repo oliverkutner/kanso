@@ -338,7 +338,8 @@ export const COMPONENTS: ComponentDoc[] = [
 	{
 		slug: 'carousel',
 		name: 'Carousel',
-		description: 'Scroll-snap slide carousel with keyboard controls, indicators, and play toggle.',
+		description:
+			'Slides in a scroll-snap row, paged by buttons, indicators, swipes or arrow keys, with optional autoplay.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/carousel',
 		isNew: true,
@@ -360,7 +361,8 @@ export const COMPONENTS: ComponentDoc[] = [
     <Carousel.Next>Next</Carousel.Next>
   </div>
 </Carousel.Root>`,
-		aiNotes: 'Always set aria-label on Carousel.Root so screen readers and agents can page slides.'
+		aiNotes:
+			'Always set aria-label on Carousel.Root, and aria-label on icon-only Previous, Next and each Indicator (page={n}, 1-based). Slides bring their own surface (a Card, an image); show several with --carousel-per-view on the root and page them with slidesPerPage. Autoplay is defaultPlaying plus interval, with a PlayToggle.'
 	},
 	{
 		slug: 'checkbox',
@@ -1404,7 +1406,8 @@ export const COMPONENTS: ComponentDoc[] = [
 	{
 		slug: 'table',
 		name: 'Table',
-		description: 'Responsive architectural data table primitives ready for TanStack Table.',
+		description:
+			'A styled native table: header, body, footer, caption and rows, in a container that scrolls sideways when narrow.',
 		kind: 'presentational',
 		isNew: true,
 		files: [
@@ -1437,7 +1440,8 @@ export const COMPONENTS: ComponentDoc[] = [
     </Table.Row>
   </Table.Body>
 </Table.Root>`,
-		aiNotes: 'Pairs directly with @tanstack/table-core in Svelte 5 runes.'
+		aiNotes:
+			'Plain <table> elements, so render TanStack Table (or any rows) straight into them. Mark a selected row with data-state="selected"; right-align numbers with text-right and tabular-nums. Table.Root wraps the <table> in a scrolling container, so wide tables never stretch the page.'
 	},
 	{
 		slug: 'tabs',

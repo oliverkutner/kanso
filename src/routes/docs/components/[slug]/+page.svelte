@@ -171,10 +171,12 @@
 							</tr>
 						</thead>
 						<tbody>
-							{#each data.kansoParts as part (part)}
+							{#each data.kansoParts as part (part.name)}
 								<tr class="border-t border-border">
-									<td class="px-3 py-2 font-mono text-xs whitespace-nowrap">{part}</td>
-									<td class="px-3 py-2 text-xs text-muted-foreground">Kanso, plain Svelte</td>
+									<td class="px-3 py-2 font-mono text-xs whitespace-nowrap">{part.name}</td>
+									<td class="px-3 py-2 font-mono text-xs text-muted-foreground">
+										{part.renders ?? 'Kanso, plain Svelte'}
+									</td>
 								</tr>
 							{/each}
 							{#each data.uiSdk?.parts ?? [] as part (part.uiSdk)}

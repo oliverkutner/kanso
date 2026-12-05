@@ -1,6 +1,6 @@
 <script module lang="ts">
 	export const meta = {
-		title: 'Footer and selected row',
+		title: 'Footer and Selected Row',
 		description: 'Table.Footer for totals; data-state="selected" highlights a row.'
 	};
 </script>

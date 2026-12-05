@@ -285,17 +285,30 @@ export function getStylingHooks(slug: string): StylingHook[] {
 		.map(([slot, states]) => ({ slot, states: [...states].sort() }));
 }
 
-/* Parts Kanso adds itself (plain Svelte files), e.g. Card.Header or Dialog.Footer. */
-export function getKansoParts(slug: string, namespace: string | null): string[] {
+/* Parts Kanso adds itself (plain Svelte files), e.g. Card.Header or Dialog.Footer, with the
+   elements each renders: every tag that carries a data-slot, outermost first. */
+export function getKansoParts(
+	slug: string,
+	namespace: string | null
+): { name: string; renders: string | null }[] {
 	const file = path.join(uiDir, slug, 'index.ts');
 	if (!fs.existsSync(file)) return [];
 	const source = fs.readFileSync(file, 'utf8');
-	const names: string[] = [];
+	const parts: { name: string; renders: string | null }[] = [];
 	for (const match of source.matchAll(
-		/export\s+\{\s*default\s+as\s+(\w+)\s*\}\s+from\s+'\.\/[^']+\.svelte'/g
+		/export\s+\{\s*default\s+as\s+(\w+)\s*\}\s+from\s+'\.\/([^']+\.svelte)'/g
 	)) {
-		names.push(match[1]);
+		const component = fs.readFileSync(path.join(uiDir, slug, match[2]), 'utf8');
+		const tags = [...component.matchAll(/<([a-z][\w-]*)\b[^>]*?\bdata-slot=/g)].map(
+			(tag) => `<${tag[1]}>`
+		);
+		parts.push({ name: match[1], renders: tags.length ? [...new Set(tags)].join(' › ') : null });
 	}
-	for (const match of source.matchAll(/export\s+const\s+(\w+)\s*=\s*Raw\w+/g)) names.push(match[1]);
-	return names.map((name) => (namespace ? `${namespace}.${name}` : name));
+	for (const match of source.matchAll(/export\s+const\s+(\w+)\s*=\s*Raw\w+/g)) {
+		parts.push({ name: match[1], renders: null });
+	}
+	return parts.map((part) => ({
+		...part,
+		name: namespace ? `${namespace}.${part.name}` : part.name
+	}));
 }
