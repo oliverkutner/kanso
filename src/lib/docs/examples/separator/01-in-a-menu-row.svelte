@@ -11,7 +11,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 </script>
 
-<div class="flex h-9 items-center gap-1 rounded-md border border-border px-1">
+<div class="flex items-center gap-1 rounded-md border border-border p-1">
 	<Button data-variant="ghost" data-size="sm">Cut</Button>
 	<Button data-variant="ghost" data-size="sm">Copy</Button>
 	<Separator orientation="vertical" class="mx-1 my-1.5" />
