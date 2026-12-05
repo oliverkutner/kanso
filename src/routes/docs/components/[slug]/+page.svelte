@@ -202,7 +202,7 @@
 				</div>
 			{/if}
 			{#if data.uiSdk?.guides.length}
-				<div class="flex flex-col gap-2">
+				<div class="mt-4 flex flex-col gap-3">
 					<h3 class="text-base font-semibold tracking-tight">More patterns on ui-sdk.dev</h3>
 					<p class="text-sm leading-relaxed text-muted-foreground">
 						Behavior guides that need no extra styling. The Kanso CSS already covers their parts.
@@ -226,7 +226,7 @@
 				</div>
 			{/if}
 
-			<div id="styling" class="flex scroll-mt-20 flex-col gap-3">
+			<div id="styling" class="mt-4 flex scroll-mt-20 flex-col gap-3">
 				<h3 class="text-base font-semibold tracking-tight">Styling</h3>
 				<p class="text-sm leading-relaxed text-muted-foreground">
 					Target a part by its <code>data-slot</code>; Tailwind classes always win over the
@@ -273,7 +273,7 @@
 			</div>
 
 			{#if a11y}
-				<div id="accessibility" class="flex scroll-mt-20 flex-col gap-3">
+				<div id="accessibility" class="mt-4 flex scroll-mt-20 flex-col gap-3">
 					<h3 class="text-base font-semibold tracking-tight">Accessibility</h3>
 					{#if a11y.summary}
 						<p class="text-sm leading-relaxed text-muted-foreground">
@@ -317,7 +317,7 @@
 			{/if}
 
 			<p
-				class="rounded-md border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground"
+				class="mt-4 rounded-md border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground"
 			>
 				<strong class="font-medium text-foreground">For agents:</strong>
 				{data.doc.aiNotes}
