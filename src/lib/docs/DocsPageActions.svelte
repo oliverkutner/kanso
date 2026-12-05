@@ -27,6 +27,8 @@
 		markdown: string;
 		copyMessage?: string;
 		usageCode?: string;
+		/** A component slug: adds "View as Markdown", linking to /docs/components/<slug>.md. */
+		markdownSlug?: string;
 		prev?: DocsNavTarget;
 		next?: DocsNavTarget;
 	}
@@ -35,6 +37,7 @@
 		markdown,
 		copyMessage = 'Page copied as Markdown',
 		usageCode,
+		markdownSlug,
 		prev,
 		next
 	}: Props = $props();
@@ -74,6 +77,15 @@
 				<DropdownMenu.Item onSelect={copyPage}>Copy as Markdown</DropdownMenu.Item>
 				{#if usageCode}
 					<DropdownMenu.Item onSelect={copyUsage}>Copy usage example</DropdownMenu.Item>
+				{/if}
+				{#if markdownSlug}
+					<DropdownMenu.Item>
+						{#snippet render({ props })}
+							<a {...props} href={resolve('/docs/components/[slug].md', { slug: markdownSlug })}>
+								View as Markdown
+							</a>
+						{/snippet}
+					</DropdownMenu.Item>
 				{/if}
 				<DropdownMenu.Item>
 					{#snippet render({ props })}

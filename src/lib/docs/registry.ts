@@ -1,4 +1,4 @@
-import type { UiSdkReference } from './ui-sdk-types.js';
+import type { StylingHook, UiSdkReference } from './ui-sdk-types.js';
 import { SLOT_CONTRACT } from '#lib/components/ui/contract.js';
 
 export interface ComponentDoc {
@@ -1720,7 +1720,8 @@ export function allComponentsToMarkdown(): string {
 export function componentToMarkdown(
 	doc: ComponentDoc,
 	examples: readonly { title: string; description: string; code: string }[] = [],
-	uiSdk?: UiSdkReference | null
+	uiSdk?: UiSdkReference | null,
+	styling: readonly StylingHook[] = []
 ): string {
 	const lines = [
 		`# ${doc.name}`,
@@ -1736,18 +1737,11 @@ export function componentToMarkdown(
 	if (doc.sizes?.length) {
 		lines.push(`- Sizes (\`data-size\`): ${doc.sizes.join(', ')}`);
 	}
-	lines.push(
-		'',
-		'## Usage',
-		'',
-		'```svelte',
-		doc.usage,
-		'```',
-		'',
-		'## AI & Accessibility',
-		'',
-		doc.aiNotes
-	);
+	lines.push('', '## Usage', '', '```svelte', doc.usage, '```');
+	for (const tree of uiSdk?.composition ?? []) {
+		lines.push('', 'Anatomy:', '', '```svelte', tree, '```');
+	}
+	lines.push('', '## Notes for agents', '', doc.aiNotes);
 	for (const example of examples) {
 		lines.push('', `## Example: ${example.title}`, '');
 		if (example.description) lines.push(example.description, '');
@@ -1762,5 +1756,19 @@ export function componentToMarkdown(
 			lines.push('', 'More patterns:', ...uiSdk.guides.map((g) => `- ${g.title}: ${g.href}`));
 		}
 	}
-	return lines.join('\n');
+	if (styling.length) {
+		lines.push('', '## Styling hooks', '');
+		for (const hook of styling) {
+			lines.push(
+				`- \`[data-slot='${hook.slot}']\`${hook.states.length ? `: ${hook.states.join(', ')}` : ''}`
+			);
+		}
+	}
+	const a11y = uiSdk?.accessibility;
+	if (a11y && (a11y.summary || a11y.keyboard.length)) {
+		lines.push('', '## Accessibility', '');
+		if (a11y.summary) lines.push(a11y.summary, '');
+		for (const row of a11y.keyboard) lines.push(`- ${row.keys}: ${row.does}`);
+	}
+	return lines.join('\n') + '\n';
 }

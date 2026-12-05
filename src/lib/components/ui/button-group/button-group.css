@@ -19,6 +19,21 @@
 			border-end-end-radius: 0;
 		}
 
+		/* A separator is the seam itself: no overlap on it or on the item after it. */
+		& > [data-slot='button-group-separator'],
+		& > [data-slot='button-group-separator'] + * {
+			margin-inline-start: 0;
+		}
+
+		/* Nested groups sit apart: a gap between them, joined edges only inside each. */
+		&:has(> [data-slot='button-group']) {
+			gap: calc(var(--spacing-unit) * 2);
+
+			& > :not(:first-child) {
+				margin-inline-start: 0;
+			}
+		}
+
 		& > :is(:focus-visible, :focus-within, :hover) {
 			position: relative;
 			z-index: 1;

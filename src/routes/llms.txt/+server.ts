@@ -16,6 +16,7 @@ export const GET: RequestHandler = () => {
 		'- [Benchmarks](/docs/benchmarks): Reproducible Vite 8, SSR, class-merge, and runtime AI agent benchmarks vs. shadcn-svelte and daisyUI',
 		'- [llms-full.txt](/llms-full.txt): Complete usage reference for all components in one file',
 		'- [registry.json](/registry.json): Machine-readable registry index + core setup files',
+		"- `/docs/components/<slug>.md`: One component's docs as Markdown (usage, anatomy, every example, styling hooks, keyboard)",
 		'- `/r/<slug>.json`: Raw source files + dependency graph for any single component',
 		'',
 		'## Unified Component Contract',
@@ -39,7 +40,7 @@ export const GET: RequestHandler = () => {
 		]
 			.filter(Boolean)
 			.join(' · ');
-		lines.push(`- [${c.name}](/docs/components/${c.slug}): ${c.description} (${meta})`);
+		lines.push(`- [${c.name}](/docs/components/${c.slug}.md): ${c.description} (${meta})`);
 	}
 
 	return new Response(lines.join('\n') + '\n', {

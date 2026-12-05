@@ -20,8 +20,8 @@
 	<Tabs.Panel value="preview">
 		<div
 			class={[
-				'flex w-full flex-wrap items-center justify-center-safe gap-4 overflow-x-auto rounded-lg border border-border bg-background p-6 sm:p-10',
-				hero ? 'min-h-[280px] sm:min-h-[360px]' : 'min-h-40'
+				'flex w-full flex-wrap items-center justify-center-safe gap-4 overflow-x-auto rounded-lg border border-border bg-background p-6 sm:p-8',
+				hero ? 'min-h-60 sm:min-h-72' : 'min-h-40'
 			]}
 		>
 			<example.component />
