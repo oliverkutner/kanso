@@ -1,7 +1,8 @@
 <script module lang="ts">
 	export const meta = {
 		title: 'Vertical in a toolbar row',
-		description: 'A vertical Separator stretches to the row height.'
+		description:
+			'A vertical Separator stretches to the row height. Inset it with my-* margins; a fixed h-* stops the stretch and pins the line to the top.'
 	};
 </script>
 
@@ -13,6 +14,6 @@
 <div class="flex h-9 items-center gap-1 rounded-md border border-border px-1">
 	<Button data-variant="ghost" data-size="sm">Cut</Button>
 	<Button data-variant="ghost" data-size="sm">Copy</Button>
-	<Separator orientation="vertical" class="mx-1 h-5" />
+	<Separator orientation="vertical" class="mx-1 my-1.5" />
 	<Button data-variant="ghost" data-size="sm">Paste</Button>
 </div>

@@ -1270,7 +1270,8 @@ export const COMPONENTS: ComponentDoc[] = [
 </script>
 
 <Separator />`,
-		aiNotes: 'Pass orientation="vertical" for inline dividers.'
+		aiNotes:
+			'Pass orientation="vertical" for inline dividers. A vertical separator stretches to its flex row; shorten it with my-* margins, never a fixed h-*, which stops the stretch and pins it to the top of the row.'
 	},
 	{
 		slug: 'sidebar',
