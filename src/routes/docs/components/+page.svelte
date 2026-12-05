@@ -35,7 +35,7 @@
 	const firstComponent = COMPONENTS[0];
 	const pageMarkdown = allComponentsToMarkdown();
 	const tocItems = [
-		{ id: 'new', label: 'New' },
+		...(newComponents.length ? [{ id: 'new', label: 'New' }] : []),
 		{ id: 'all', label: 'All components' },
 		{ id: 'shadcn', label: 'Coming from shadcn-svelte' }
 	];

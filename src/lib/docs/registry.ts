@@ -82,7 +82,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'A modal dialog that interrupts the user and expects an explicit confirmation.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/alert-dialog',
-		isNew: true,
 		files: [
 			'alert-dialog/alert-dialog-header.svelte',
 			'alert-dialog/alert-dialog-footer.svelte',
@@ -122,7 +121,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Free-text input with live suggestion list filtering and keyboard navigation.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/autocomplete',
-		isNew: true,
 		files: ['autocomplete/autocomplete.css', 'autocomplete/index.ts'],
 		usage: `<script lang="ts">
   import * as Autocomplete from '#lib/components/ui/autocomplete/index.js';
@@ -184,7 +182,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		name: 'Breadcrumb',
 		description: 'Displays the path to the current resource using a hierarchy of links.',
 		kind: 'presentational',
-		isNew: true,
 		files: [
 			'breadcrumb/breadcrumb.css',
 			'breadcrumb/breadcrumb.svelte',
@@ -251,7 +248,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		name: 'Button Group',
 		description: 'Joins related buttons, inputs, or labels into a single bordered bar.',
 		kind: 'presentational',
-		isNew: true,
 		files: [
 			'button-group/button-group.css',
 			'button-group/button-group.svelte',
@@ -277,7 +273,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Accessible month-grid date picker supporting single, multiple, and range modes.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/calendar',
-		isNew: true,
 		files: ['calendar/calendar.css', 'calendar/index.ts'],
 		usage: `<script lang="ts">
   import * as Calendar from '#lib/components/ui/calendar/index.js';
@@ -342,7 +337,6 @@ export const COMPONENTS: ComponentDoc[] = [
 			'Slides in a scroll-snap row, paged by buttons, indicators, swipes or arrow keys, with optional autoplay.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/carousel',
-		isNew: true,
 		files: ['carousel/carousel.css', 'carousel/index.ts'],
 		usage: `<script lang="ts">
   import * as Carousel from '#lib/components/ui/carousel/index.js';
@@ -407,7 +401,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: '2D color area, channel sliders, swatches, and CSS color input.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/color-picker',
-		isNew: true,
 		files: ['color-picker/color-picker.css', 'color-picker/index.ts'],
 		usage: `<script lang="ts">
   import * as ColorPicker from '#lib/components/ui/color-picker/index.js';
@@ -434,7 +427,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Searchable autocomplete input paired with a filterable option list.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/combobox',
-		isNew: true,
 		files: ['combobox/combobox.css', 'combobox/index.ts'],
 		usage: `<script lang="ts">
   import * as Combobox from '#lib/components/ui/combobox/index.js';
@@ -470,7 +462,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Keyboard-first command menu with search filtering, groups, and shortcuts.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/command',
-		isNew: true,
 		files: ['command/command.css', 'command/index.ts'],
 		usage: `<script lang="ts">
   import * as Command from '#lib/components/ui/command/index.js';
@@ -501,7 +492,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Locale-ordered segmented date input returning plain ISO YYYY-MM-DD strings.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/date-input',
-		isNew: true,
 		files: ['date-input/date-input.css', 'date-input/index.ts'],
 		usage: `<script lang="ts">
   import * as Field from '#lib/components/ui/field/index.js';
@@ -521,7 +511,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Segmented date input paired with a top-layer calendar popup and presets.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/date-picker',
-		isNew: true,
 		files: ['date-picker/date-picker.css', 'date-picker/index.ts'],
 		usage: `<script lang="ts">
   import * as DatePicker from '#lib/components/ui/date-picker/index.js';
@@ -573,7 +562,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'A draggable slide-over sheet anchored to any edge of the screen.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/drawer',
-		isNew: true,
 		files: [
 			'drawer/drawer.css',
 			'drawer/drawer-header.svelte',
@@ -670,7 +658,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		name: 'Empty',
 		description: 'Structured empty-state container with icon slot, copy, and primary actions.',
 		kind: 'presentational',
-		isNew: true,
 		files: [
 			'empty/empty.css',
 			'empty/empty.svelte',
@@ -704,7 +691,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Connects a form control to its label, description, and validation errors.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/field',
-		isNew: true,
 		files: ['field/field.css', 'field/index.ts'],
 		usage: `<script lang="ts">
   import * as Field from '#lib/components/ui/field/index.js';
@@ -726,7 +712,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Drag-and-drop, paste, and browse file uploader with validation and file list.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/file-input',
-		isNew: true,
 		files: ['file-input/file-input.css', 'file-input/index.ts'],
 		usage: `<script lang="ts">
   import * as FileInput from '#lib/components/ui/file-input/index.js';
@@ -747,7 +732,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Preview additional details when hovering or focusing a link.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/hover-card',
-		isNew: true,
 		files: ['hover-card/hover-card.css', 'hover-card/index.ts'],
 		usage: `<script lang="ts">
   import * as HoverCard from '#lib/components/ui/hover-card/index.js';
@@ -769,7 +753,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Interactive image crop selection with aspect ratio, handles, zoom, and rotation.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/image-cropper',
-		isNew: true,
 		files: ['image-cropper/image-cropper.css', 'image-cropper/index.ts'],
 		usage: `<script lang="ts">
   import * as ImageCropper from '#lib/components/ui/image-cropper/index.js';
@@ -831,7 +814,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Accessible control label that links to native and custom ui-sdk controls.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/label',
-		isNew: true,
 		files: ['label/label.css', 'label/index.ts'],
 		usage: `<script lang="ts">
   import { Label } from '#lib/components/ui/label/index.js';
@@ -851,7 +833,6 @@ export const COMPONENTS: ComponentDoc[] = [
 			'Always-visible single or multi-select option list with roving keyboard navigation.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/listbox',
-		isNew: true,
 		files: ['listbox/listbox.css', 'listbox/index.ts'],
 		usage: `<script lang="ts">
   import * as Listbox from '#lib/components/ui/listbox/index.js';
@@ -871,7 +852,6 @@ export const COMPONENTS: ComponentDoc[] = [
 			'Horizontal application menu bar connecting DropdownMenu instances with one tab stop.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/menubar',
-		isNew: true,
 		files: ['menubar/menubar.css', 'menubar/index.ts'],
 		usage: `<script lang="ts">
   import * as Menubar from '#lib/components/ui/menubar/index.js';
@@ -903,7 +883,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Displays a scalar measurement within a known range, such as quota or storage.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/meter',
-		isNew: true,
 		files: ['meter/meter.css', 'meter/index.ts'],
 		variants: [...SLOT_CONTRACT['meter-indicator'].variants],
 		usage: `<script lang="ts">
@@ -927,7 +906,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description:
 			'A styled native <select>: the OS picker on phones, autofill and form posts with zero JavaScript.',
 		kind: 'presentational',
-		isNew: true,
 		files: [
 			'native-select/native-select.css',
 			'native-select/native-select.svelte',
@@ -953,7 +931,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Top-level site navigation bar with animated shared viewport panels.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/navigation-menu',
-		isNew: true,
 		files: ['navigation-menu/navigation-menu.css', 'navigation-menu/index.ts'],
 		usage: `<script lang="ts">
   import * as NavigationMenu from '#lib/components/ui/navigation-menu/index.js';
@@ -979,7 +956,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Locale-formatted numeric input with increment/decrement steppers and scrubbing.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/number-input',
-		isNew: true,
 		files: ['number-input/number-input.css', 'number-input/index.ts'],
 		usage: `<script lang="ts">
   import * as NumberInput from '#lib/components/ui/number-input/index.js';
@@ -1000,7 +976,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'One-time verification code input with paste, autofill, and active caret.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/otp-input',
-		isNew: true,
 		files: ['otp-input/otp-input.css', 'otp-input/index.ts'],
 		usage: `<script lang="ts">
   import * as OTPInput from '#lib/components/ui/otp-input/index.js';
@@ -1027,7 +1002,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Accessible page navigation with previous, next, and automatic ellipsis ranges.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/pagination',
-		isNew: true,
 		files: ['pagination/pagination.css', 'pagination/index.ts'],
 		usage: `<script lang="ts">
   import * as Pagination from '#lib/components/ui/pagination/index.js';
@@ -1062,7 +1036,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Password field with built-in visibility toggle and Caps Lock state.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/password-input',
-		isNew: true,
 		files: ['password-input/password-input.css', 'password-input/index.ts'],
 		usage: `<script lang="ts">
   import * as PasswordInput from '#lib/components/ui/password-input/index.js';
@@ -1149,7 +1122,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Accessible star rating control with keyboard navigation and hover preview.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/rating',
-		isNew: true,
 		files: ['rating/rating.css', 'rating/index.ts'],
 		usage: `<script lang="ts">
   import StarIcon from '@lucide/svelte/icons/star';
@@ -1170,7 +1142,6 @@ export const COMPONENTS: ComponentDoc[] = [
 			'Split-pane resizable panels with pointer drag, keyboard stepping, and persistence.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/resizable',
-		isNew: true,
 		files: ['resizable/resizable.css', 'resizable/index.ts'],
 		usage: `<script lang="ts">
   import * as Resizable from '#lib/components/ui/resizable/index.js';
@@ -1190,7 +1161,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Native scrolling container with styled hover scrollbars and overflow variables.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/scroll-area',
-		isNew: true,
 		files: ['scroll-area/scroll-area.css', 'scroll-area/index.ts'],
 		usage: `<script lang="ts">
   import * as ScrollArea from '#lib/components/ui/scroll-area/index.js';
@@ -1215,7 +1185,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Mutually exclusive option switcher with a sliding background indicator.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/segmented-control',
-		isNew: true,
 		files: ['segmented-control/segmented-control.css', 'segmented-control/index.ts'],
 		usage: `<script lang="ts">
   import * as SegmentedControl from '#lib/components/ui/segmented-control/index.js';
@@ -1282,7 +1251,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description:
 			'A collapsible app-shell sidebar: an icon rail or off-canvas column on desktop, a Drawer on phones.',
 		kind: 'presentational',
-		isNew: true,
 		files: [
 			'sidebar/sidebar.css',
 			'sidebar/context.svelte.ts',
@@ -1409,7 +1377,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description:
 			'A styled native table: header, body, footer, caption and rows, in a container that scrolls sideways when narrow.',
 		kind: 'presentational',
-		isNew: true,
 		files: [
 			'table/table.css',
 			'table/table.svelte',
@@ -1486,7 +1453,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Locale-formatted segmented time input returning 24-hour HH:MM strings.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/time-input',
-		isNew: true,
 		files: ['time-input/index.ts'],
 		usage: `<script lang="ts">
   import * as Field from '#lib/components/ui/field/index.js';
@@ -1505,7 +1471,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Chronological activity feed or deployment history with arrow-key navigation.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/timeline',
-		isNew: true,
 		files: ['timeline/timeline.css', 'timeline/index.ts'],
 		usage: `<script lang="ts">
   import * as Timeline from '#lib/components/ui/timeline/index.js';
@@ -1529,7 +1494,6 @@ export const COMPONENTS: ComponentDoc[] = [
 			'Top-layer stacked notifications with actions, swipe dismissal, and screen reader announcements.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/toast',
-		isNew: true,
 		files: ['toast/toast.css', 'toast/index.ts'],
 		usage: `<script lang="ts">
   import * as Toast from '#lib/components/ui/toast/index.js';
@@ -1580,7 +1544,6 @@ export const COMPONENTS: ComponentDoc[] = [
 			'Rich inline prompt/text editor mixing plain text with removable structured tokens.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/token-input',
-		isNew: true,
 		files: ['token-input/token-input.css', 'token-input/index.ts'],
 		usage: `<script lang="ts">
   import * as TokenInput from '#lib/components/ui/token-input/index.js';
@@ -1602,7 +1565,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Single tab-stop action bar grouping buttons, toggles, and separators.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/toolbar',
-		isNew: true,
 		files: ['toolbar/toolbar.css', 'toolbar/index.ts'],
 		usage: `<script lang="ts">
   import * as Toolbar from '#lib/components/ui/toolbar/index.js';
@@ -1622,7 +1584,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Hierarchical file or outline browser with expandable branches and selection.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/tree',
-		isNew: true,
 		files: ['tree/tree.css', 'tree/index.ts'],
 		usage: `<script lang="ts">
   import * as Tree from '#lib/components/ui/tree/index.js';
@@ -1649,7 +1610,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Caret-anchored suggestion popup triggered by characters like @, /, or #.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/trigger-menu',
-		isNew: true,
 		files: ['trigger-menu/trigger-menu.css', 'trigger-menu/index.ts'],
 		usage: `<script lang="ts">
   import * as TriggerMenu from '#lib/components/ui/trigger-menu/index.js';
@@ -1672,7 +1632,6 @@ export const COMPONENTS: ComponentDoc[] = [
 		description: 'Hierarchical trace and request timing waterfall with shared time axis.',
 		kind: 'ui-sdk',
 		uiSdkEntry: '@ui-sdk/svelte/waterfall',
-		isNew: true,
 		files: ['waterfall/waterfall.css', 'waterfall/index.ts'],
 		usage: `<script lang="ts">
   import * as Waterfall from '#lib/components/ui/waterfall/index.js';
